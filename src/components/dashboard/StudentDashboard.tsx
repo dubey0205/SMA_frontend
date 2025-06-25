@@ -1,0 +1,438 @@
+import React from 'react';
+import {
+  Box,
+  Grid,
+  Card,
+  CardContent,
+  Typography,
+  Avatar,
+  Button,
+  Chip,
+  List,
+  ListItem,
+  ListItemAvatar,
+  ListItemText,
+  LinearProgress,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Paper,
+  Badge,
+} from '@mui/material';
+import {
+  School,
+  Assignment,
+  Schedule,
+  Assessment,
+  TrendingUp,
+  CheckCircle,
+  Warning,
+  CalendarToday,
+  Book,
+  Grade,
+} from '@mui/icons-material';
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell,
+} from 'recharts';
+
+const StudentDashboard: React.FC = () => {
+  // Mock data
+  const currentGrades = [
+    { subject: 'Mathematics', grade: 'A+', percentage: 95, color: '#10b981' },
+    { subject: 'Physics', grade: 'A', percentage: 88, color: '#3b82f6' },
+    { subject: 'Chemistry', grade: 'B+', percentage: 82, color: '#f59e0b' },
+    { subject: 'English', grade: 'A-', percentage: 87, color: '#ef4444' },
+    { subject: 'History', grade: 'A', percentage: 89, color: '#8b5cf6' },
+  ];
+
+  const attendanceData = [
+    { month: 'Jan', present: 22, absent: 2, late: 1 },
+    { month: 'Feb', present: 20, absent: 3, late: 2 },
+    { month: 'Mar', present: 23, absent: 1, late: 1 },
+    { month: 'Apr', present: 21, absent: 2, late: 2 },
+    { month: 'May', present: 22, absent: 1, late: 2 },
+    { month: 'Jun', present: 24, absent: 0, late: 1 },
+  ];
+
+  const upcomingAssignments = [
+    {
+      id: '1',
+      title: 'Algebra Quiz',
+      subject: 'Mathematics',
+      dueDate: 'Tomorrow',
+      status: 'pending',
+    },
+    {
+      id: '2',
+      title: 'Physics Lab Report',
+      subject: 'Physics',
+      dueDate: 'Next Week',
+      status: 'in-progress',
+    },
+    {
+      id: '3',
+      title: 'Chemistry Project',
+      subject: 'Chemistry',
+      dueDate: '2 weeks',
+      status: 'not-started',
+    },
+  ];
+
+  const todaySchedule = [
+    { time: '8:00 AM', subject: 'Mathematics', teacher: 'Mr. Johnson', room: '101' },
+    { time: '9:00 AM', subject: 'Physics', teacher: 'Mrs. Smith', room: '205' },
+    { time: '10:00 AM', subject: 'Chemistry', teacher: 'Dr. Brown', room: 'Lab 3' },
+    { time: '11:00 AM', subject: 'English', teacher: 'Ms. Davis', room: '102' },
+  ];
+
+  const quickStats = [
+    {
+      title: 'Current GPA',
+      value: '3.8',
+      icon: <Grade />,
+      color: '#10b981',
+    },
+    {
+      title: 'Attendance',
+      value: '94.2%',
+      icon: <Assessment />,
+      color: '#3b82f6',
+    },
+    {
+      title: 'Pending Assignments',
+      value: '3',
+      icon: <Assignment />,
+      color: '#f59e0b',
+    },
+    {
+      title: 'Classes Today',
+      value: '4',
+      icon: <Schedule />,
+      color: '#ef4444',
+    },
+  ];
+
+  const attendanceSummary = [
+    { status: 'Present', count: 132, color: '#10b981' },
+    { status: 'Absent', count: 9, color: '#ef4444' },
+    { status: 'Late', count: 9, color: '#f59e0b' },
+  ];
+
+  return (
+    <Box sx={{ p: 3 }}>
+      <Box sx={{ mb: 4 }}>
+        <Typography variant="h4" component="h1" gutterBottom fontWeight="bold">
+          Student Dashboard
+        </Typography>
+        <Typography variant="body1" color="text.secondary">
+          Welcome back! Here's your academic overview for today.
+        </Typography>
+      </Box>
+
+      {/* Quick Stats */}
+      <Grid container spacing={3} sx={{ mb: 4 }}>
+        {quickStats.map((stat, index) => (
+          <Grid item xs={12} sm={6} md={3} key={index}>
+            <Card>
+              <CardContent>
+                <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                  <Avatar
+                    sx={{
+                      bgcolor: stat.color,
+                      width: 48,
+                      height: 48,
+                      mr: 2,
+                    }}
+                  >
+                    {stat.icon}
+                  </Avatar>
+                  <Box>
+                    <Typography variant="h4" component="div" fontWeight="bold">
+                      {stat.value}
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      {stat.title}
+                    </Typography>
+                  </Box>
+                </Box>
+              </CardContent>
+            </Card>
+          </Grid>
+        ))}
+      </Grid>
+
+      {/* Current Grades */}
+      <Grid container spacing={3} sx={{ mb: 4 }}>
+        <Grid item xs={12} lg={8}>
+          <Card>
+            <CardContent>
+              <Typography variant="h6" fontWeight="bold" gutterBottom>
+                Current Grades
+              </Typography>
+              <TableContainer>
+                <Table>
+                  <TableHead>
+                    <TableRow>
+                      <TableCell>Subject</TableCell>
+                      <TableCell>Grade</TableCell>
+                      <TableCell>Percentage</TableCell>
+                      <TableCell>Progress</TableCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {currentGrades.map((grade) => (
+                      <TableRow key={grade.subject}>
+                        <TableCell>
+                          <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                            <Avatar
+                              sx={{
+                                bgcolor: grade.color,
+                                width: 32,
+                                height: 32,
+                                mr: 2,
+                                fontSize: '0.75rem',
+                              }}
+                            >
+                              {grade.subject.charAt(0)}
+                            </Avatar>
+                            <Typography variant="body2" fontWeight="bold">
+                              {grade.subject}
+                            </Typography>
+                          </Box>
+                        </TableCell>
+                        <TableCell>
+                          <Chip
+                            label={grade.grade}
+                            size="small"
+                            sx={{
+                              bgcolor: grade.color,
+                              color: 'white',
+                              fontWeight: 'bold',
+                            }}
+                          />
+                        </TableCell>
+                        <TableCell>
+                          <Typography variant="body2" fontWeight="bold">
+                            {grade.percentage}%
+                          </Typography>
+                        </TableCell>
+                        <TableCell>
+                          <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                            <Box sx={{ width: '100%', mr: 1 }}>
+                              <LinearProgress
+                                variant="determinate"
+                                value={grade.percentage}
+                                sx={{
+                                  height: 8,
+                                  borderRadius: 4,
+                                  bgcolor: 'grey.200',
+                                  '& .MuiLinearProgress-bar': {
+                                    bgcolor: grade.color,
+                                  },
+                                }}
+                              />
+                            </Box>
+                            <Box sx={{ minWidth: 35 }}>
+                              <Typography variant="body2" color="text.secondary">
+                                {grade.percentage}%
+                              </Typography>
+                            </Box>
+                          </Box>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </TableContainer>
+            </CardContent>
+          </Card>
+        </Grid>
+
+        {/* Attendance Summary */}
+        <Grid item xs={12} lg={4}>
+          <Card>
+            <CardContent>
+              <Typography variant="h6" fontWeight="bold" gutterBottom>
+                Attendance Summary
+              </Typography>
+              <ResponsiveContainer width="100%" height={200}>
+                <PieChart>
+                  <Pie
+                    data={attendanceSummary}
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={40}
+                    outerRadius={80}
+                    paddingAngle={5}
+                    dataKey="count"
+                  >
+                    {attendanceSummary.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.color} />
+                    ))}
+                  </Pie>
+                  <Tooltip />
+                </PieChart>
+              </ResponsiveContainer>
+              <Box sx={{ mt: 2 }}>
+                {attendanceSummary.map((item) => (
+                  <Box
+                    key={item.status}
+                    sx={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      mb: 1,
+                    }}
+                  >
+                    <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                      <Box
+                        sx={{
+                          width: 12,
+                          height: 12,
+                          borderRadius: '50%',
+                          bgcolor: item.color,
+                          mr: 1,
+                        }}
+                      />
+                      <Typography variant="body2">{item.status}</Typography>
+                    </Box>
+                    <Typography variant="body2" fontWeight="bold">
+                      {item.count}
+                    </Typography>
+                  </Box>
+                ))}
+              </Box>
+            </CardContent>
+          </Card>
+        </Grid>
+      </Grid>
+
+      {/* Attendance Chart */}
+      <Grid container spacing={3} sx={{ mb: 4 }}>
+        <Grid item xs={12}>
+          <Card>
+            <CardContent>
+              <Typography variant="h6" fontWeight="bold" gutterBottom>
+                Attendance Trends
+              </Typography>
+              <ResponsiveContainer width="100%" height={300}>
+                <LineChart data={attendanceData}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="month" />
+                  <YAxis />
+                  <Tooltip />
+                  <Line
+                    type="monotone"
+                    dataKey="present"
+                    stroke="#10b981"
+                    strokeWidth={3}
+                    name="Present"
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="absent"
+                    stroke="#ef4444"
+                    strokeWidth={3}
+                    name="Absent"
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="late"
+                    stroke="#f59e0b"
+                    strokeWidth={3}
+                    name="Late"
+                  />
+                </LineChart>
+              </ResponsiveContainer>
+            </CardContent>
+          </Card>
+        </Grid>
+      </Grid>
+
+      {/* Today's Schedule and Upcoming Assignments */}
+      <Grid container spacing={3}>
+        <Grid item xs={12} md={6}>
+          <Card>
+            <CardContent>
+              <Typography variant="h6" fontWeight="bold" gutterBottom>
+                Today's Schedule
+              </Typography>
+              <List>
+                {todaySchedule.map((classItem, index) => (
+                  <ListItem key={index} sx={{ px: 0 }}>
+                    <ListItemAvatar>
+                      <Avatar sx={{ bgcolor: 'primary.main' }}>
+                        <Book />
+                      </Avatar>
+                    </ListItemAvatar>
+                    <ListItemText
+                      primary={classItem.subject}
+                      secondary={`${classItem.time} • ${classItem.teacher} • Room ${classItem.room}`}
+                    />
+                  </ListItem>
+                ))}
+              </List>
+            </CardContent>
+          </Card>
+        </Grid>
+
+        <Grid item xs={12} md={6}>
+          <Card>
+            <CardContent>
+              <Typography variant="h6" fontWeight="bold" gutterBottom>
+                Upcoming Assignments
+              </Typography>
+              <List>
+                {upcomingAssignments.map((assignment) => (
+                  <ListItem key={assignment.id} sx={{ px: 0 }}>
+                    <ListItemAvatar>
+                      <Avatar
+                        sx={{
+                          bgcolor:
+                            assignment.status === 'pending' ? 'warning.main' :
+                            assignment.status === 'in-progress' ? 'info.main' : 'grey.500',
+                        }}
+                      >
+                        <Assignment />
+                      </Avatar>
+                    </ListItemAvatar>
+                    <ListItemText
+                      primary={assignment.title}
+                      secondary={`${assignment.subject} • Due: ${assignment.dueDate}`}
+                    />
+                    <Chip
+                      label={assignment.status}
+                      size="small"
+                      color={
+                        assignment.status === 'pending' ? 'warning' :
+                        assignment.status === 'in-progress' ? 'info' : 'default'
+                      }
+                      variant="outlined"
+                    />
+                  </ListItem>
+                ))}
+              </List>
+              <Button variant="outlined" fullWidth sx={{ mt: 2 }}>
+                View All Assignments
+              </Button>
+            </CardContent>
+          </Card>
+        </Grid>
+      </Grid>
+    </Box>
+  );
+};
+
+export default StudentDashboard; 
