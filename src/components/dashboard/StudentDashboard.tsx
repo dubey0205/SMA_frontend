@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   Box,
-  Grid,
   Card,
   CardContent,
   Typography,
@@ -19,18 +18,11 @@ import {
   TableContainer,
   TableHead,
   TableRow,
-  Paper,
-  Badge,
 } from '@mui/material';
 import {
-  School,
   Assignment,
   Schedule,
   Assessment,
-  TrendingUp,
-  CheckCircle,
-  Warning,
-  CalendarToday,
   Book,
   Grade,
 } from '@mui/icons-material';
@@ -142,9 +134,9 @@ const StudentDashboard: React.FC = () => {
       </Box>
 
       {/* Quick Stats */}
-      <Grid container spacing={3} sx={{ mb: 4 }}>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3, mb: 4 }}>
         {quickStats.map((stat, index) => (
-          <Grid item xs={12} sm={6} md={3} key={index}>
+          <Box key={index} sx={{ flex: '1 1 250px', minWidth: 0 }}>
             <Card>
               <CardContent>
                 <Box sx={{ display: 'flex', alignItems: 'center' }}>
@@ -169,13 +161,13 @@ const StudentDashboard: React.FC = () => {
                 </Box>
               </CardContent>
             </Card>
-          </Grid>
+          </Box>
         ))}
-      </Grid>
+      </Box>
 
       {/* Current Grades */}
-      <Grid container spacing={3} sx={{ mb: 4 }}>
-        <Grid item xs={12} lg={8}>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3, mb: 4 }}>
+        <Box sx={{ flex: '1 1 600px', minWidth: 0 }}>
           <Card>
             <CardContent>
               <Typography variant="h6" fontWeight="bold" gutterBottom>
@@ -258,10 +250,10 @@ const StudentDashboard: React.FC = () => {
               </TableContainer>
             </CardContent>
           </Card>
-        </Grid>
+        </Box>
 
         {/* Attendance Summary */}
-        <Grid item xs={12} lg={4}>
+        <Box sx={{ flex: '1 1 300px', minWidth: 0 }}>
           <Card>
             <CardContent>
               <Typography variant="h6" fontWeight="bold" gutterBottom>
@@ -316,54 +308,52 @@ const StudentDashboard: React.FC = () => {
               </Box>
             </CardContent>
           </Card>
-        </Grid>
-      </Grid>
+        </Box>
+      </Box>
 
       {/* Attendance Chart */}
-      <Grid container spacing={3} sx={{ mb: 4 }}>
-        <Grid item xs={12}>
-          <Card>
-            <CardContent>
-              <Typography variant="h6" fontWeight="bold" gutterBottom>
-                Attendance Trends
-              </Typography>
-              <ResponsiveContainer width="100%" height={300}>
-                <LineChart data={attendanceData}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="month" />
-                  <YAxis />
-                  <Tooltip />
-                  <Line
-                    type="monotone"
-                    dataKey="present"
-                    stroke="#10b981"
-                    strokeWidth={3}
-                    name="Present"
-                  />
-                  <Line
-                    type="monotone"
-                    dataKey="absent"
-                    stroke="#ef4444"
-                    strokeWidth={3}
-                    name="Absent"
-                  />
-                  <Line
-                    type="monotone"
-                    dataKey="late"
-                    stroke="#f59e0b"
-                    strokeWidth={3}
-                    name="Late"
-                  />
-                </LineChart>
-              </ResponsiveContainer>
-            </CardContent>
-          </Card>
-        </Grid>
-      </Grid>
+      <Box sx={{ mb: 4 }}>
+        <Card>
+          <CardContent>
+            <Typography variant="h6" fontWeight="bold" gutterBottom>
+              Attendance Trends
+            </Typography>
+            <ResponsiveContainer width="100%" height={300}>
+              <LineChart data={attendanceData}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="month" />
+                <YAxis />
+                <Tooltip />
+                <Line
+                  type="monotone"
+                  dataKey="present"
+                  stroke="#10b981"
+                  strokeWidth={3}
+                  name="Present"
+                />
+                <Line
+                  type="monotone"
+                  dataKey="absent"
+                  stroke="#ef4444"
+                  strokeWidth={3}
+                  name="Absent"
+                />
+                <Line
+                  type="monotone"
+                  dataKey="late"
+                  stroke="#f59e0b"
+                  strokeWidth={3}
+                  name="Late"
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+      </Box>
 
       {/* Today's Schedule and Upcoming Assignments */}
-      <Grid container spacing={3}>
-        <Grid item xs={12} md={6}>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3 }}>
+        <Box sx={{ flex: '1 1 400px', minWidth: 0 }}>
           <Card>
             <CardContent>
               <Typography variant="h6" fontWeight="bold" gutterBottom>
@@ -386,9 +376,9 @@ const StudentDashboard: React.FC = () => {
               </List>
             </CardContent>
           </Card>
-        </Grid>
+        </Box>
 
-        <Grid item xs={12} md={6}>
+        <Box sx={{ flex: '1 1 400px', minWidth: 0 }}>
           <Card>
             <CardContent>
               <Typography variant="h6" fontWeight="bold" gutterBottom>
@@ -429,8 +419,28 @@ const StudentDashboard: React.FC = () => {
               </Button>
             </CardContent>
           </Card>
-        </Grid>
-      </Grid>
+        </Box>
+      </Box>
+
+      <Button
+        variant="outlined"
+        fullWidth
+        startIcon={<Assessment />}
+        sx={{
+          py: 2,
+          backgroundColor: '#fff',
+          color: 'primary.main',
+          borderColor: 'primary.main',
+          fontWeight: 600,
+          boxShadow: '0 2px 8px rgba(27,38,59,0.06)',
+          '&:hover': {
+            backgroundColor: '#e3f0ff',
+            borderColor: 'primary.dark',
+          },
+        }}
+      >
+        Quick Action
+      </Button>
     </Box>
   );
 };

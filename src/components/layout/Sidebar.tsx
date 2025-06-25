@@ -238,16 +238,17 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle }) => {
             }}
             sx={{
               pl: 2 + level * 2,
-              backgroundColor: isActive ? 'primary.light' : 'transparent',
-              color: isActive ? 'primary.contrastText' : 'inherit',
+              backgroundColor: isActive ? '#fff' : 'transparent',
+              color: isActive ? theme.palette.primary.main : 'inherit',
               '&:hover': {
-                backgroundColor: isActive ? 'primary.light' : 'action.hover',
+                backgroundColor: isActive ? '#fff' : 'action.hover',
               },
+              fontWeight: isActive ? 700 : 400,
             }}
           >
             <ListItemIcon
               sx={{
-                color: isActive ? 'primary.contrastText' : 'inherit',
+                color: isActive ? theme.palette.primary.main : 'inherit',
                 minWidth: 40,
               }}
             >
@@ -256,7 +257,8 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle }) => {
             <ListItemText
               primary={item.title}
               primaryTypographyProps={{
-                fontWeight: isActive ? 600 : 400,
+                fontWeight: isActive ? 700 : 400,
+                color: isActive ? theme.palette.primary.main : 'inherit',
               }}
             />
             {hasChildren && (
@@ -325,10 +327,10 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle }) => {
           </Avatar>
           <Box>
             <Typography variant="subtitle2" fontWeight="bold">
-              {user?.firstName} {user?.lastName}
+              {user?.firstName ?? ''} {user?.lastName ?? ''}
             </Typography>
             <Typography variant="caption" color="text.secondary">
-              {user?.role?.charAt(0).toUpperCase() + user?.role?.slice(1)}
+              {(user?.role ? user.role.charAt(0).toUpperCase() + user.role.slice(1) : '')}
             </Typography>
           </Box>
         </Box>

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   Box,
-  Grid,
   Card,
   CardContent,
   Typography,
@@ -191,9 +190,9 @@ const ParentDashboard: React.FC = () => {
       </Box>
 
       {/* Quick Stats */}
-      <Grid container spacing={3} sx={{ mb: 4 }}>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3, mb: 4 }}>
         {quickStats.map((stat, index) => (
-          <Grid item xs={12} sm={6} md={3} key={index}>
+          <Box key={index} sx={{ flex: '1 1 250px', minWidth: 0 }}>
             <Card>
               <CardContent>
                 <Box sx={{ display: 'flex', alignItems: 'center' }}>
@@ -218,282 +217,290 @@ const ParentDashboard: React.FC = () => {
                 </Box>
               </CardContent>
             </Card>
-          </Grid>
+          </Box>
         ))}
-      </Grid>
+      </Box>
 
       {/* Children Overview */}
-      <Grid container spacing={3} sx={{ mb: 4 }}>
-        <Grid item xs={12}>
-          <Card>
-            <CardContent>
-              <Typography variant="h6" fontWeight="bold" gutterBottom>
-                My Children
-              </Typography>
-              <Grid container spacing={2}>
-                {children.map((child) => (
-                  <Grid item xs={12} md={6} key={child.id}>
-                    <Card
-                      variant="outlined"
-                      sx={{
-                        cursor: 'pointer',
-                        borderColor: selectedChild === child.id ? 'primary.main' : 'divider',
-                        '&:hover': { borderColor: 'primary.main' },
-                      }}
-                      onClick={() => setSelectedChild(child.id)}
-                    >
-                      <CardContent>
-                        <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-                          <Avatar
-                            sx={{
-                              bgcolor: 'primary.main',
-                              width: 56,
-                              height: 56,
-                              mr: 2,
-                              fontSize: '1.25rem',
-                            }}
-                          >
-                            {child.avatar}
-                          </Avatar>
-                          <Box sx={{ flexGrow: 1 }}>
-                            <Typography variant="h6" fontWeight="bold">
-                              {child.name}
-                            </Typography>
-                            <Typography variant="body2" color="text.secondary">
-                              {child.grade} • Age {child.age}
-                            </Typography>
-                          </Box>
+      <Box sx={{ mb: 4 }}>
+        <Card>
+          <CardContent>
+            <Typography variant="h6" fontWeight="bold" gutterBottom>
+              My Children
+            </Typography>
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2 }}>
+              {children.map((child) => (
+                <Box key={child.id} sx={{ flex: '1 1 300px', minWidth: 0 }}>
+                  <Card
+                    variant="outlined"
+                    sx={{
+                      cursor: 'pointer',
+                      borderColor: selectedChild === child.id ? 'primary.main' : 'divider',
+                      '&:hover': { borderColor: 'primary.main' },
+                    }}
+                    onClick={() => setSelectedChild(child.id)}
+                  >
+                    <CardContent>
+                      <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
+                        <Avatar
+                          sx={{
+                            bgcolor: 'primary.main',
+                            width: 56,
+                            height: 56,
+                            mr: 2,
+                            fontSize: '1.25rem',
+                          }}
+                        >
+                          {child.avatar}
+                        </Avatar>
+                        <Box sx={{ flexGrow: 1 }}>
+                          <Typography variant="h6" fontWeight="bold">
+                            {child.name}
+                          </Typography>
+                          <Typography variant="body2" color="text.secondary">
+                            {child.grade} • Age {child.age}
+                          </Typography>
                         </Box>
-                        <Grid container spacing={2}>
-                          <Grid item xs={6}>
-                            <Box sx={{ textAlign: 'center' }}>
-                              <Typography variant="h5" fontWeight="bold" color="primary.main">
-                                {child.gpa}
-                              </Typography>
-                              <Typography variant="caption" color="text.secondary">
-                                GPA
-                              </Typography>
-                            </Box>
-                          </Grid>
-                          <Grid item xs={6}>
-                            <Box sx={{ textAlign: 'center' }}>
-                              <Typography variant="h5" fontWeight="bold" color="success.main">
-                                {child.attendance}%
-                              </Typography>
-                              <Typography variant="caption" color="text.secondary">
-                                Attendance
-                              </Typography>
-                            </Box>
-                          </Grid>
-                        </Grid>
-                      </CardContent>
-                    </Card>
-                  </Grid>
-                ))}
-              </Grid>
-            </CardContent>
-          </Card>
-        </Grid>
-      </Grid>
+                      </Box>
+                      <Box sx={{ display: 'flex', gap: 2 }}>
+                        <Box sx={{ flex: 1, textAlign: 'center' }}>
+                          <Typography variant="h5" fontWeight="bold" color="primary.main">
+                            {child.gpa}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary">
+                            GPA
+                          </Typography>
+                        </Box>
+                        <Box sx={{ flex: 1, textAlign: 'center' }}>
+                          <Typography variant="h5" fontWeight="bold" color="success.main">
+                            {child.attendance}%
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary">
+                            Attendance
+                          </Typography>
+                        </Box>
+                      </Box>
+                    </CardContent>
+                  </Card>
+                </Box>
+              ))}
+            </Box>
+          </CardContent>
+        </Card>
+      </Box>
 
       {/* Academic Performance Chart */}
-      <Grid container spacing={3} sx={{ mb: 4 }}>
-        <Grid item xs={12}>
-          <Card>
-            <CardContent>
-              <Typography variant="h6" fontWeight="bold" gutterBottom>
-                Academic Performance Overview
-              </Typography>
-              <ResponsiveContainer width="100%" height={300}>
-                <LineChart data={academicPerformance}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="month" />
-                  <YAxis />
-                  <Tooltip />
-                  <Line
-                    type="monotone"
-                    dataKey="gpa"
-                    stroke="#3b82f6"
-                    strokeWidth={3}
-                    name="GPA"
-                  />
-                  <Line
-                    type="monotone"
-                    dataKey="attendance"
-                    stroke="#10b981"
-                    strokeWidth={3}
-                    name="Attendance %"
-                  />
-                </LineChart>
-              </ResponsiveContainer>
-            </CardContent>
-          </Card>
-        </Grid>
-      </Grid>
+      <Box sx={{ mb: 4 }}>
+        <Card>
+          <CardContent>
+            <Typography variant="h6" fontWeight="bold" gutterBottom>
+              Academic Performance Overview
+            </Typography>
+            <ResponsiveContainer width="100%" height={300}>
+              <LineChart data={academicPerformance}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="month" />
+                <YAxis />
+                <Tooltip />
+                <Line
+                  type="monotone"
+                  dataKey="gpa"
+                  stroke="#3b82f6"
+                  strokeWidth={3}
+                  name="GPA"
+                />
+                <Line
+                  type="monotone"
+                  dataKey="attendance"
+                  stroke="#10b981"
+                  strokeWidth={3}
+                  name="Attendance %"
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+      </Box>
 
       {/* Fee Payments Chart */}
-      <Grid container spacing={3} sx={{ mb: 4 }}>
-        <Grid item xs={12}>
-          <Card>
-            <CardContent>
-              <Typography variant="h6" fontWeight="bold" gutterBottom>
-                Fee Payment Overview
-              </Typography>
-              <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={feePayments}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="month" />
-                  <YAxis />
-                  <Tooltip />
-                  <Bar dataKey="paid" fill="#10b981" name="Paid" />
-                  <Bar dataKey="pending" fill="#f59e0b" name="Pending" />
-                </BarChart>
-              </ResponsiveContainer>
-            </CardContent>
-          </Card>
-        </Grid>
-      </Grid>
+      <Box sx={{ mb: 4 }}>
+        <Card>
+          <CardContent>
+            <Typography variant="h6" fontWeight="bold" gutterBottom>
+              Fee Payment Overview
+            </Typography>
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart data={feePayments}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="month" />
+                <YAxis />
+                <Tooltip />
+                <Bar dataKey="paid" fill="#10b981" name="Paid" />
+                <Bar dataKey="pending" fill="#f59e0b" name="Pending" />
+              </BarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+      </Box>
 
       {/* Detailed Information Tabs */}
-      <Grid container spacing={3}>
-        <Grid item xs={12}>
-          <Card>
-            <CardContent>
-              <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 3 }}>
-                <Tabs value={tabValue} onChange={handleTabChange}>
-                  <Tab label="Recent Grades" />
-                  <Tab label="Upcoming Exams" />
-                  <Tab label="Fee History" />
-                </Tabs>
-              </Box>
+      <Box>
+        <Card>
+          <CardContent>
+            <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 3 }}>
+              <Tabs value={tabValue} onChange={handleTabChange}>
+                <Tab label="Recent Grades" />
+                <Tab label="Upcoming Exams" />
+                <Tab label="Fee History" />
+              </Tabs>
+            </Box>
 
-              {/* Recent Grades Tab */}
-              {tabValue === 0 && (
-                <TableContainer>
-                  <Table>
-                    <TableHead>
-                      <TableRow>
-                        <TableCell>Subject</TableCell>
-                        <TableCell>Grade</TableCell>
-                        <TableCell>Percentage</TableCell>
-                        <TableCell>Date</TableCell>
+            {/* Recent Grades Tab */}
+            {tabValue === 0 && (
+              <TableContainer>
+                <Table>
+                  <TableHead>
+                    <TableRow>
+                      <TableCell>Subject</TableCell>
+                      <TableCell>Grade</TableCell>
+                      <TableCell>Percentage</TableCell>
+                      <TableCell>Date</TableCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {recentGrades.map((grade) => (
+                      <TableRow key={grade.subject}>
+                        <TableCell>
+                          <Typography variant="body2" fontWeight="bold">
+                            {grade.subject}
+                          </Typography>
+                        </TableCell>
+                        <TableCell>
+                          <Chip
+                            label={grade.grade}
+                            size="small"
+                            sx={{
+                              bgcolor: grade.percentage >= 90 ? '#10b981' : '#3b82f6',
+                              color: 'white',
+                              fontWeight: 'bold',
+                            }}
+                          />
+                        </TableCell>
+                        <TableCell>
+                          <Typography variant="body2" fontWeight="bold">
+                            {grade.percentage}%
+                          </Typography>
+                        </TableCell>
+                        <TableCell>
+                          <Typography variant="body2" color="text.secondary">
+                            {grade.date}
+                          </Typography>
+                        </TableCell>
                       </TableRow>
-                    </TableHead>
-                    <TableBody>
-                      {recentGrades.map((grade) => (
-                        <TableRow key={grade.subject}>
-                          <TableCell>
-                            <Typography variant="body2" fontWeight="bold">
-                              {grade.subject}
-                            </Typography>
-                          </TableCell>
-                          <TableCell>
-                            <Chip
-                              label={grade.grade}
-                              size="small"
-                              sx={{
-                                bgcolor: grade.percentage >= 90 ? '#10b981' : '#3b82f6',
-                                color: 'white',
-                                fontWeight: 'bold',
-                              }}
-                            />
-                          </TableCell>
-                          <TableCell>
-                            <Typography variant="body2" fontWeight="bold">
-                              {grade.percentage}%
-                            </Typography>
-                          </TableCell>
-                          <TableCell>
-                            <Typography variant="body2" color="text.secondary">
-                              {grade.date}
-                            </Typography>
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </TableContainer>
-              )}
+                    ))}
+                  </TableBody>
+                </Table>
+              </TableContainer>
+            )}
 
-              {/* Upcoming Exams Tab */}
-              {tabValue === 1 && (
-                <List>
-                  {upcomingExams.map((exam) => (
-                    <ListItem key={exam.id} sx={{ px: 0 }}>
-                      <ListItemAvatar>
-                        <Avatar sx={{ bgcolor: 'warning.main' }}>
-                          <Assessment />
-                        </Avatar>
-                      </ListItemAvatar>
-                      <ListItemText
-                        primary={exam.title}
-                        secondary={`${exam.subject} • ${exam.date} at ${exam.time}`}
-                      />
-                      <Chip
-                        label="Upcoming"
-                        size="small"
-                        color="warning"
-                        variant="outlined"
-                      />
-                    </ListItem>
-                  ))}
-                </List>
-              )}
+            {/* Upcoming Exams Tab */}
+            {tabValue === 1 && (
+              <List>
+                {upcomingExams.map((exam) => (
+                  <ListItem key={exam.id} sx={{ px: 0 }}>
+                    <ListItemAvatar>
+                      <Avatar sx={{ bgcolor: 'warning.main' }}>
+                        <Assessment />
+                      </Avatar>
+                    </ListItemAvatar>
+                    <ListItemText
+                      primary={exam.title}
+                      secondary={`${exam.subject} • ${exam.date} at ${exam.time}`}
+                    />
+                    <Chip
+                      label="Upcoming"
+                      size="small"
+                      color="warning"
+                      variant="outlined"
+                    />
+                  </ListItem>
+                ))}
+              </List>
+            )}
 
-              {/* Fee History Tab */}
-              {tabValue === 2 && (
-                <TableContainer>
-                  <Table>
-                    <TableHead>
-                      <TableRow>
-                        <TableCell>Fee Type</TableCell>
-                        <TableCell>Amount</TableCell>
-                        <TableCell>Due Date</TableCell>
-                        <TableCell>Status</TableCell>
-                        <TableCell>Payment Date</TableCell>
+            {/* Fee History Tab */}
+            {tabValue === 2 && (
+              <TableContainer>
+                <Table>
+                  <TableHead>
+                    <TableRow>
+                      <TableCell>Fee Type</TableCell>
+                      <TableCell>Amount</TableCell>
+                      <TableCell>Due Date</TableCell>
+                      <TableCell>Status</TableCell>
+                      <TableCell>Payment Date</TableCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {feeHistory.map((fee) => (
+                      <TableRow key={fee.id}>
+                        <TableCell>
+                          <Typography variant="body2" fontWeight="bold">
+                            {fee.type}
+                          </Typography>
+                        </TableCell>
+                        <TableCell>
+                          <Typography variant="body2" fontWeight="bold">
+                            ${fee.amount}
+                          </Typography>
+                        </TableCell>
+                        <TableCell>
+                          <Typography variant="body2" color="text.secondary">
+                            {new Date(fee.dueDate).toLocaleDateString()}
+                          </Typography>
+                        </TableCell>
+                        <TableCell>
+                          <Chip
+                            label={fee.status}
+                            size="small"
+                            color={fee.status === 'paid' ? 'success' : 'warning'}
+                            variant="outlined"
+                          />
+                        </TableCell>
+                        <TableCell>
+                          <Typography variant="body2" color="text.secondary">
+                            {fee.paymentDate ? new Date(fee.paymentDate).toLocaleDateString() : '-'}
+                          </Typography>
+                        </TableCell>
                       </TableRow>
-                    </TableHead>
-                    <TableBody>
-                      {feeHistory.map((fee) => (
-                        <TableRow key={fee.id}>
-                          <TableCell>
-                            <Typography variant="body2" fontWeight="bold">
-                              {fee.type}
-                            </Typography>
-                          </TableCell>
-                          <TableCell>
-                            <Typography variant="body2" fontWeight="bold">
-                              ${fee.amount}
-                            </Typography>
-                          </TableCell>
-                          <TableCell>
-                            <Typography variant="body2" color="text.secondary">
-                              {new Date(fee.dueDate).toLocaleDateString()}
-                            </Typography>
-                          </TableCell>
-                          <TableCell>
-                            <Chip
-                              label={fee.status}
-                              size="small"
-                              color={fee.status === 'paid' ? 'success' : 'warning'}
-                              variant="outlined"
-                            />
-                          </TableCell>
-                          <TableCell>
-                            <Typography variant="body2" color="text.secondary">
-                              {fee.paymentDate ? new Date(fee.paymentDate).toLocaleDateString() : '-'}
-                            </Typography>
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </TableContainer>
-              )}
-            </CardContent>
-          </Card>
-        </Grid>
-      </Grid>
+                    ))}
+                  </TableBody>
+                </Table>
+              </TableContainer>
+            )}
+          </CardContent>
+        </Card>
+      </Box>
+
+      <Button
+        variant="outlined"
+        fullWidth
+        startIcon={<Assessment />}
+        sx={{
+          py: 2,
+          backgroundColor: '#fff',
+          color: 'primary.main',
+          borderColor: 'primary.main',
+          fontWeight: 600,
+          boxShadow: '0 2px 8px rgba(27,38,59,0.06)',
+          '&:hover': {
+            backgroundColor: '#e3f0ff',
+            borderColor: 'primary.dark',
+          },
+        }}
+      >
+        Quick Action
+      </Button>
     </Box>
   );
 };

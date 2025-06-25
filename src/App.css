@@ -205,11 +205,11 @@ body {
   .MuiDrawer-root,
   .MuiButton-root {
     display: none !important;
-  }
-  
+}
+
   .MuiCard-root {
     box-shadow: none !important;
     border: 1px solid #e2e8f0 !important;
-  }
+}
 }
 

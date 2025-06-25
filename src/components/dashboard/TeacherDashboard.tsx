@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   Box,
-  Grid,
   Card,
   CardContent,
   Typography,
@@ -13,29 +12,16 @@ import {
   ListItemAvatar,
   ListItemText,
   ListItemSecondaryAction,
-  IconButton,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Paper,
   LinearProgress,
-  Badge,
 } from '@mui/material';
 import {
   Class,
   People,
   Assessment,
   Schedule,
-  CheckCircle,
-  Cancel,
   Schedule as ScheduleIcon,
   Assignment,
-  TrendingUp,
   Notifications,
-  MoreVert,
 } from '@mui/icons-material';
 import {
   LineChart,
@@ -45,8 +31,6 @@ import {
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
-  BarChart,
-  Bar,
 } from 'recharts';
 
 const TeacherDashboard: React.FC = () => {
@@ -154,9 +138,9 @@ const TeacherDashboard: React.FC = () => {
       </Box>
 
       {/* Quick Stats */}
-      <Grid container spacing={3} sx={{ mb: 4 }}>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3, mb: 4 }}>
         {quickStats.map((stat, index) => (
-          <Grid item xs={12} sm={6} md={3} key={index}>
+          <Box key={index} sx={{ flex: '1 1 250px', minWidth: 0 }}>
             <Card>
               <CardContent>
                 <Box sx={{ display: 'flex', alignItems: 'center' }}>
@@ -181,13 +165,13 @@ const TeacherDashboard: React.FC = () => {
                 </Box>
               </CardContent>
             </Card>
-          </Grid>
+          </Box>
         ))}
-      </Grid>
+      </Box>
 
       {/* Classes Overview */}
-      <Grid container spacing={3} sx={{ mb: 4 }}>
-        <Grid item xs={12} lg={8}>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3, mb: 4 }}>
+        <Box sx={{ flex: '1 1 600px', minWidth: 0 }}>
           <Card>
             <CardContent>
               <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
@@ -198,9 +182,9 @@ const TeacherDashboard: React.FC = () => {
                   View All Classes
                 </Button>
               </Box>
-              <Grid container spacing={2}>
+              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2 }}>
                 {classes.map((cls) => (
-                  <Grid item xs={12} md={4} key={cls.id}>
+                  <Box key={cls.id} sx={{ flex: '1 1 300px', minWidth: 0 }}>
                     <Card
                       variant="outlined"
                       sx={{
@@ -240,15 +224,15 @@ const TeacherDashboard: React.FC = () => {
                         </Box>
                       </CardContent>
                     </Card>
-                  </Grid>
+                  </Box>
                 ))}
-              </Grid>
+              </Box>
             </CardContent>
           </Card>
-        </Grid>
+        </Box>
 
         {/* Recent Attendance */}
-        <Grid item xs={12} lg={4}>
+        <Box sx={{ flex: '1 1 300px', minWidth: 0 }}>
           <Card>
             <CardContent>
               <Typography variant="h6" fontWeight="bold" gutterBottom>
@@ -285,47 +269,45 @@ const TeacherDashboard: React.FC = () => {
               </Button>
             </CardContent>
           </Card>
-        </Grid>
-      </Grid>
+        </Box>
+      </Box>
 
       {/* Performance Chart */}
-      <Grid container spacing={3} sx={{ mb: 4 }}>
-        <Grid item xs={12}>
-          <Card>
-            <CardContent>
-              <Typography variant="h6" fontWeight="bold" gutterBottom>
-                Class Performance Overview
-              </Typography>
-              <ResponsiveContainer width="100%" height={300}>
-                <LineChart data={studentPerformance}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="month" />
-                  <YAxis />
-                  <Tooltip />
-                  <Line
-                    type="monotone"
-                    dataKey="average"
-                    stroke="#3b82f6"
-                    strokeWidth={3}
-                    name="Average Grade"
-                  />
-                  <Line
-                    type="monotone"
-                    dataKey="attendance"
-                    stroke="#10b981"
-                    strokeWidth={3}
-                    name="Attendance %"
-                  />
-                </LineChart>
-              </ResponsiveContainer>
-            </CardContent>
-          </Card>
-        </Grid>
-      </Grid>
+      <Box sx={{ mb: 4 }}>
+        <Card>
+          <CardContent>
+            <Typography variant="h6" fontWeight="bold" gutterBottom>
+              Class Performance Overview
+            </Typography>
+            <ResponsiveContainer width="100%" height={300}>
+              <LineChart data={studentPerformance}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="month" />
+                <YAxis />
+                <Tooltip />
+                <Line
+                  type="monotone"
+                  dataKey="average"
+                  stroke="#3b82f6"
+                  strokeWidth={3}
+                  name="Average Grade"
+                />
+                <Line
+                  type="monotone"
+                  dataKey="attendance"
+                  stroke="#10b981"
+                  strokeWidth={3}
+                  name="Attendance %"
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+      </Box>
 
       {/* Upcoming Assignments */}
-      <Grid container spacing={3}>
-        <Grid item xs={12} md={6}>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3 }}>
+        <Box sx={{ flex: '1 1 400px', minWidth: 0 }}>
           <Card>
             <CardContent>
               <Typography variant="h6" fontWeight="bold" gutterBottom>
@@ -363,27 +345,38 @@ const TeacherDashboard: React.FC = () => {
               </Button>
             </CardContent>
           </Card>
-        </Grid>
+        </Box>
 
         {/* Quick Actions */}
-        <Grid item xs={12} md={6}>
+        <Box sx={{ flex: '1 1 400px', minWidth: 0 }}>
           <Card>
             <CardContent>
               <Typography variant="h6" fontWeight="bold" gutterBottom>
                 Quick Actions
               </Typography>
-              <Grid container spacing={2}>
-                <Grid item xs={6}>
+              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2 }}>
+                <Box sx={{ flex: '1 1 150px', minWidth: 0 }}>
                   <Button
                     variant="outlined"
                     fullWidth
                     startIcon={<Assessment />}
-                    sx={{ py: 2 }}
+                    sx={{
+                      py: 2,
+                      backgroundColor: '#fff',
+                      color: 'primary.main',
+                      borderColor: 'primary.main',
+                      fontWeight: 600,
+                      boxShadow: '0 2px 8px rgba(27,38,59,0.06)',
+                      '&:hover': {
+                        backgroundColor: '#e3f0ff',
+                        borderColor: 'primary.dark',
+                      },
+                    }}
                   >
                     Mark Attendance
                   </Button>
-                </Grid>
-                <Grid item xs={6}>
+                </Box>
+                <Box sx={{ flex: '1 1 150px', minWidth: 0 }}>
                   <Button
                     variant="outlined"
                     fullWidth
@@ -392,8 +385,8 @@ const TeacherDashboard: React.FC = () => {
                   >
                     Grade Assignments
                   </Button>
-                </Grid>
-                <Grid item xs={6}>
+                </Box>
+                <Box sx={{ flex: '1 1 150px', minWidth: 0 }}>
                   <Button
                     variant="outlined"
                     fullWidth
@@ -402,8 +395,8 @@ const TeacherDashboard: React.FC = () => {
                   >
                     Schedule Class
                   </Button>
-                </Grid>
-                <Grid item xs={6}>
+                </Box>
+                <Box sx={{ flex: '1 1 150px', minWidth: 0 }}>
                   <Button
                     variant="outlined"
                     fullWidth
@@ -412,12 +405,12 @@ const TeacherDashboard: React.FC = () => {
                   >
                     Send Message
                   </Button>
-                </Grid>
-              </Grid>
+                </Box>
+              </Box>
             </CardContent>
           </Card>
-        </Grid>
-      </Grid>
+        </Box>
+      </Box>
     </Box>
   );
 };

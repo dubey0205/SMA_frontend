@@ -12,7 +12,10 @@ interface LayoutProps {
 
 const Layout: React.FC<LayoutProps> = ({ children }) => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    const stored = localStorage.getItem('isDarkMode');
+    return stored ? JSON.parse(stored) : false;
+  });
   const themeInstance = isDarkMode ? darkTheme : theme;
   const themeHook = useTheme();
   const isMobile = useMediaQuery(themeHook.breakpoints.down('md'));
@@ -22,7 +25,10 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   };
 
   const handleThemeToggle = () => {
-    setIsDarkMode(!isDarkMode);
+    setIsDarkMode((prev: boolean) => {
+      localStorage.setItem('isDarkMode', JSON.stringify(!prev));
+      return !prev;
+    });
   };
 
   return (

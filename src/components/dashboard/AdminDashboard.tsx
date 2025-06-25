@@ -1,19 +1,10 @@
 import React from 'react';
 import {
   Box,
-  Grid,
   Card,
   CardContent,
   Typography,
   Avatar,
-  LinearProgress,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Paper,
   Chip,
   IconButton,
   Button,
@@ -149,9 +140,9 @@ const AdminDashboard: React.FC = () => {
       </Box>
 
       {/* Stats Cards */}
-      <Grid container spacing={3} sx={{ mb: 4 }}>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3, mb: 4 }}>
         {statsCards.map((card, index) => (
-          <Grid item xs={12} sm={6} md={3} key={index}>
+          <Box key={index} sx={{ flex: '1 1 250px', minWidth: 0 }}>
             <Card sx={{ height: '100%' }}>
               <CardContent>
                 <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
@@ -193,14 +184,14 @@ const AdminDashboard: React.FC = () => {
                 </Box>
               </CardContent>
             </Card>
-          </Grid>
+          </Box>
         ))}
-      </Grid>
+      </Box>
 
       {/* Charts Section */}
-      <Grid container spacing={3} sx={{ mb: 4 }}>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3, mb: 4 }}>
         {/* Attendance Chart */}
-        <Grid item xs={12} lg={8}>
+        <Box sx={{ flex: '1 1 600px', minWidth: 0 }}>
           <Card>
             <CardContent>
               <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
@@ -235,10 +226,10 @@ const AdminDashboard: React.FC = () => {
               </ResponsiveContainer>
             </CardContent>
           </Card>
-        </Grid>
+        </Box>
 
         {/* Grade Distribution */}
-        <Grid item xs={12} lg={4}>
+        <Box sx={{ flex: '1 1 300px', minWidth: 0 }}>
           <Card>
             <CardContent>
               <Typography variant="h6" fontWeight="bold" gutterBottom>
@@ -293,40 +284,38 @@ const AdminDashboard: React.FC = () => {
               </Box>
             </CardContent>
           </Card>
-        </Grid>
-      </Grid>
+        </Box>
+      </Box>
 
       {/* Fee Collection Chart */}
-      <Grid container spacing={3} sx={{ mb: 4 }}>
-        <Grid item xs={12}>
-          <Card>
-            <CardContent>
-              <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
-                <Typography variant="h6" fontWeight="bold">
-                  Fee Collection Overview
-                </Typography>
-                <Button variant="outlined" size="small" startIcon={<Add />}>
-                  Add Payment
-                </Button>
-              </Box>
-              <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={feeCollectionData}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="month" />
-                  <YAxis />
-                  <Tooltip />
-                  <Bar dataKey="collected" fill="#10b981" name="Collected" />
-                  <Bar dataKey="pending" fill="#f59e0b" name="Pending" />
-                </BarChart>
-              </ResponsiveContainer>
-            </CardContent>
-          </Card>
-        </Grid>
-      </Grid>
+      <Box sx={{ mb: 4 }}>
+        <Card>
+          <CardContent>
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
+              <Typography variant="h6" fontWeight="bold">
+                Fee Collection Overview
+              </Typography>
+              <Button variant="outlined" size="small" startIcon={<Add />}>
+                Add Payment
+              </Button>
+            </Box>
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart data={feeCollectionData}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="month" />
+                <YAxis />
+                <Tooltip />
+                <Bar dataKey="collected" fill="#10b981" name="Collected" />
+                <Bar dataKey="pending" fill="#f59e0b" name="Pending" />
+              </BarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+      </Box>
 
       {/* Recent Activities */}
-      <Grid container spacing={3}>
-        <Grid item xs={12} md={6}>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3 }}>
+        <Box sx={{ flex: '1 1 400px', minWidth: 0 }}>
           <Card>
             <CardContent>
               <Typography variant="h6" fontWeight="bold" gutterBottom>
@@ -377,27 +366,46 @@ const AdminDashboard: React.FC = () => {
               </Box>
             </CardContent>
           </Card>
-        </Grid>
+        </Box>
 
         {/* Quick Actions */}
-        <Grid item xs={12} md={6}>
+        <Box sx={{ flex: '1 1 400px', minWidth: 0 }}>
           <Card>
             <CardContent>
               <Typography variant="h6" fontWeight="bold" gutterBottom>
                 Quick Actions
               </Typography>
-              <Grid container spacing={2}>
-                <Grid item xs={6}>
+              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2 }}>
+                <Box sx={{ flex: '1 1 150px', minWidth: 0 }}>
                   <Button
                     variant="outlined"
                     fullWidth
                     startIcon={<Add />}
-                    sx={{ py: 2 }}
+                    sx={{
+                      py: 2,
+                      backgroundColor: '#fff !important',
+                      color: '#1B263B !important',
+                      borderColor: '#1B263B !important',
+                      fontWeight: 700,
+                      fontSize: '1.1rem',
+                      borderRadius: 16,
+                      boxShadow: '0 2px 8px rgba(27,38,59,0.08)',
+                      transition: 'background 0.2s, color 0.2s, box-shadow 0.2s',
+                      '& .MuiButton-startIcon': {
+                        color: '#1B263B !important',
+                      },
+                      '&:hover': {
+                        backgroundColor: '#e3f0ff !important',
+                        color: '#1B263B !important',
+                        borderColor: '#3A86FF !important',
+                        boxShadow: '0 4px 16px rgba(58,134,255,0.10)',
+                      },
+                    }}
                   >
                     Add Student
                   </Button>
-                </Grid>
-                <Grid item xs={6}>
+                </Box>
+                <Box sx={{ flex: '1 1 150px', minWidth: 0 }}>
                   <Button
                     variant="outlined"
                     fullWidth
@@ -406,8 +414,8 @@ const AdminDashboard: React.FC = () => {
                   >
                     Create Class
                   </Button>
-                </Grid>
-                <Grid item xs={6}>
+                </Box>
+                <Box sx={{ flex: '1 1 150px', minWidth: 0 }}>
                   <Button
                     variant="outlined"
                     fullWidth
@@ -416,8 +424,8 @@ const AdminDashboard: React.FC = () => {
                   >
                     Schedule Exam
                   </Button>
-                </Grid>
-                <Grid item xs={6}>
+                </Box>
+                <Box sx={{ flex: '1 1 150px', minWidth: 0 }}>
                   <Button
                     variant="outlined"
                     fullWidth
@@ -426,12 +434,12 @@ const AdminDashboard: React.FC = () => {
                   >
                     Fee Structure
                   </Button>
-                </Grid>
-              </Grid>
+                </Box>
+              </Box>
             </CardContent>
           </Card>
-        </Grid>
-      </Grid>
+        </Box>
+      </Box>
     </Box>
   );
 };
