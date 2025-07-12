@@ -5,6 +5,16 @@ import Layout from './components/layout/Layout';
 import LoginForm from './components/auth/LoginForm';
 import Dashboard from './components/dashboard/Dashboard';
 import OnboardingForm from './components/onboarding/OnboardingForm';
+import UserManagement from './components/users/UserManagement';
+import StudentList from './components/students/StudentList';
+import TeacherList from './components/teachers/TeacherList';
+import Analytics from './components/analytics/Analytics';
+import Settings from './components/settings/Settings';
+import SchoolManagement from './components/school/SchoolManagement';
+import AttendanceManagement from './components/attendance/AttendanceManagement';
+import ClassList from './components/classes/ClassList';
+import GradeManagement from './components/grades/GradeManagement';
+import AssignmentManagement from './components/assignments/AssignmentManagement';
 import './App.css';
 
 // Protected Route Component
@@ -12,7 +22,7 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
   const { isAuthenticated, loading } = useAuth();
 
   if (loading) {
-    return (
+  return (
       <div style={{ 
         display: 'flex', 
         justifyContent: 'center', 
@@ -34,7 +44,7 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
             borderRadius: '50%', 
             animation: 'spin 1s linear infinite' 
           }}></div>
-        </div>
+      </div>
       </div>
     );
   }
@@ -60,6 +70,147 @@ const AppContent: React.FC = () => {
             <ProtectedRoute>
               <Layout>
                 <Dashboard />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/users"
+          element={
+            <ProtectedRoute>
+              <Layout>
+                <UserManagement />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/students"
+          element={
+            <ProtectedRoute>
+              <Layout>
+                <StudentList />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/teachers"
+          element={
+            <ProtectedRoute>
+              <Layout>
+                <TeacherList />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/analytics"
+          element={
+            <ProtectedRoute>
+              <Layout>
+                <Analytics />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/settings"
+          element={
+            <ProtectedRoute>
+              <Layout>
+                <Settings />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/school"
+          element={
+            <ProtectedRoute>
+              <Layout>
+                <SchoolManagement />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/school/classes"
+          element={
+            <ProtectedRoute>
+              <Layout>
+                <SchoolManagement />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/school/subjects"
+          element={
+            <ProtectedRoute>
+              <Layout>
+                <SchoolManagement />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/school/schedule"
+          element={
+            <ProtectedRoute>
+              <Layout>
+                <SchoolManagement />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        {/* Teacher Routes */}
+        <Route
+          path="/classes"
+          element={
+            <ProtectedRoute>
+              <Layout>
+                <ClassList />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/attendance"
+          element={
+            <ProtectedRoute>
+              <Layout>
+                <AttendanceManagement />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/grades"
+          element={
+            <ProtectedRoute>
+              <Layout>
+                <GradeManagement />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/students"
+          element={
+            <ProtectedRoute>
+              <Layout>
+                <StudentList />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/assignments"
+          element={
+            <ProtectedRoute>
+              <Layout>
+                <AssignmentManagement />
               </Layout>
             </ProtectedRoute>
           }

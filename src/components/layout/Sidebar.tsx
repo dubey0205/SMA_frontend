@@ -21,10 +21,8 @@ import {
   School,
   Assessment,
   Payment,
-  Notifications,
   Settings,
   ChevronLeft,
-  ChevronRight,
   ExpandLess,
   ExpandMore,
   Person,
@@ -32,10 +30,7 @@ import {
   Book,
   CalendarToday,
   Message,
-  Receipt,
   Analytics,
-  Security,
-  Help,
   Logout,
 } from '@mui/icons-material';
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -97,6 +92,11 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle }) => {
           path: '/users',
           icon: <People />,
           permission: 'manage_users',
+          children: [
+            { title: 'All Users', path: '/users', icon: <People /> },
+            { title: 'Students', path: '/students', icon: <Person /> },
+            { title: 'Teachers', path: '/teachers', icon: <School /> },
+          ],
         },
         {
           title: 'School Management',

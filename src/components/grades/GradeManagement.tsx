@@ -1,0 +1,458 @@
+import React, { useState } from 'react';
+import {
+  Box,
+  Card,
+  CardContent,
+  Typography,
+  Button,
+  Chip,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  FormControl,
+  InputLabel,
+  Select,
+  MenuItem,
+  TextField,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  IconButton,
+  Avatar,
+  Alert,
+  Snackbar,
+} from '@mui/material';
+import {
+  Add,
+  Edit,
+  Save,
+  Cancel,
+  Assessment,
+  Person,
+  School,
+} from '@mui/icons-material';
+import type { Student } from '../../types';
+
+interface Grade {
+  id: string;
+  studentId: string;
+  studentName: string;
+  subject: string;
+  assignment: string;
+  grade: string;
+  percentage: number;
+  maxScore: number;
+  score: number;
+  date: string;
+}
+
+const GradeManagement: React.FC = () => {
+  const [selectedClass, setSelectedClass] = useState('');
+  const [selectedSubject, setSelectedSubject] = useState('');
+  const [selectedAssignment, setSelectedAssignment] = useState('');
+  const [openDialog, setOpenDialog] = useState(false);
+  const [editingGrade, setEditingGrade] = useState<Grade | null>(null);
+  const [snackbar, setSnackbar] = useState({ open: false, message: '', severity: 'success' as 'success' | 'error' });
+
+  // Mock data
+  const classes = [
+    { id: '1', name: 'Grade 10A', subject: 'Mathematics' },
+    { id: '2', name: 'Grade 9B', subject: 'Physics' },
+    { id: '3', name: 'Grade 11C', subject: 'Chemistry' },
+  ];
+
+  const subjects = ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'History', 'English'];
+  const assignments = ['Quiz 1', 'Midterm Exam', 'Final Exam', 'Lab Report', 'Homework', 'Project'];
+
+  const students: Student[] = [
+    {
+      id: '1',
+      email: 'emma.johnson@school.com',
+      firstName: 'Emma',
+      lastName: 'Johnson',
+      role: 'student' as any,
+      isActive: true,
+      createdAt: '2024-01-15T10:00:00Z',
+      studentId: 'STU001',
+      grade: 'Grade 10',
+      section: 'A',
+      parentId: 'PAR001',
+      dateOfBirth: '2008-05-15',
+      address: '123 Main St, City',
+      emergencyContact: '+1-555-0123',
+      avatar: 'EJ',
+    },
+    {
+      id: '2',
+      email: 'mike.smith@school.com',
+      firstName: 'Mike',
+      lastName: 'Smith',
+      role: 'student' as any,
+      isActive: true,
+      createdAt: '2024-01-10T10:00:00Z',
+      studentId: 'STU002',
+      grade: 'Grade 10',
+      section: 'A',
+      parentId: 'PAR002',
+      dateOfBirth: '2009-03-22',
+      address: '456 Oak Ave, Town',
+      emergencyContact: '+1-555-0456',
+      avatar: 'MS',
+    },
+    {
+      id: '3',
+      email: 'sarah.wilson@school.com',
+      firstName: 'Sarah',
+      lastName: 'Wilson',
+      role: 'student' as any,
+      isActive: true,
+      createdAt: '2024-01-20T10:00:00Z',
+      studentId: 'STU003',
+      grade: 'Grade 10',
+      section: 'A',
+      parentId: 'PAR003',
+      dateOfBirth: '2007-08-10',
+      address: '789 Pine Rd, Village',
+      emergencyContact: '+1-555-0789',
+      avatar: 'SW',
+    },
+  ];
+
+  const grades: Grade[] = [
+    {
+      id: '1',
+      studentId: '1',
+      studentName: 'Emma Johnson',
+      subject: 'Mathematics',
+      assignment: 'Quiz 1',
+      grade: 'A',
+      percentage: 92,
+      maxScore: 100,
+      score: 92,
+      date: '2024-01-15',
+    },
+    {
+      id: '2',
+      studentId: '2',
+      studentName: 'Mike Smith',
+      subject: 'Mathematics',
+      assignment: 'Quiz 1',
+      grade: 'B+',
+      percentage: 87,
+      maxScore: 100,
+      score: 87,
+      date: '2024-01-15',
+    },
+    {
+      id: '3',
+      studentId: '3',
+      studentName: 'Sarah Wilson',
+      subject: 'Mathematics',
+      assignment: 'Quiz 1',
+      grade: 'A-',
+      percentage: 89,
+      maxScore: 100,
+      score: 89,
+      date: '2024-01-15',
+    },
+  ];
+
+  const filteredGrades = grades.filter(grade => {
+    const matchesClass = !selectedClass || grade.subject === classes.find(c => c.id === selectedClass)?.subject;
+    const matchesSubject = !selectedSubject || grade.subject === selectedSubject;
+    const matchesAssignment = !selectedAssignment || grade.assignment === selectedAssignment;
+    return matchesClass && matchesSubject && matchesAssignment;
+  });
+
+  const getGradeColor = (grade: string) => {
+    switch (grade) {
+      case 'A+':
+      case 'A':
+        return '#10b981';
+      case 'A-':
+      case 'B+':
+        return '#3b82f6';
+      case 'B':
+      case 'B-':
+        return '#f59e0b';
+      case 'C+':
+      case 'C':
+        return '#ef4444';
+      default:
+        return '#6b7280';
+    }
+  };
+
+  const handleAddGrade = () => {
+    setEditingGrade(null);
+    setOpenDialog(true);
+  };
+
+  const handleEditGrade = (grade: Grade) => {
+    setEditingGrade(grade);
+    setOpenDialog(true);
+  };
+
+  const handleSaveGrade = (gradeData: Partial<Grade>) => {
+    // Simulate saving grade
+    setSnackbar({ open: true, message: 'Grade saved successfully', severity: 'success' });
+    setOpenDialog(false);
+  };
+
+  const handleDialogClose = () => {
+    setOpenDialog(false);
+    setEditingGrade(null);
+  };
+
+  return (
+    <Box sx={{ p: 3 }}>
+      <Box sx={{ mb: 4 }}>
+        <Typography variant="h4" component="h1" gutterBottom fontWeight="bold">
+          Grade Management
+        </Typography>
+        <Typography variant="body1" color="text.secondary">
+          Manage and update student grades for your classes.
+        </Typography>
+      </Box>
+
+      {/* Filters */}
+      <Card sx={{ mb: 3 }}>
+        <CardContent>
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3, alignItems: 'center' }}>
+            <Box sx={{ flex: '1 1 250px', minWidth: 0 }}>
+              <FormControl fullWidth>
+                <InputLabel>Select Class</InputLabel>
+                <Select
+                  value={selectedClass}
+                  label="Select Class"
+                  onChange={(e) => setSelectedClass(e.target.value)}
+                >
+                  <MenuItem value="">All Classes</MenuItem>
+                  {classes.map((cls) => (
+                    <MenuItem key={cls.id} value={cls.id}>
+                      {cls.name} - {cls.subject}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            </Box>
+            <Box sx={{ flex: '1 1 200px', minWidth: 0 }}>
+              <FormControl fullWidth>
+                <InputLabel>Subject</InputLabel>
+                <Select
+                  value={selectedSubject}
+                  label="Subject"
+                  onChange={(e) => setSelectedSubject(e.target.value)}
+                >
+                  <MenuItem value="">All Subjects</MenuItem>
+                  {subjects.map((subject) => (
+                    <MenuItem key={subject} value={subject}>
+                      {subject}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            </Box>
+            <Box sx={{ flex: '1 1 200px', minWidth: 0 }}>
+              <FormControl fullWidth>
+                <InputLabel>Assignment</InputLabel>
+                <Select
+                  value={selectedAssignment}
+                  label="Assignment"
+                  onChange={(e) => setSelectedAssignment(e.target.value)}
+                >
+                  <MenuItem value="">All Assignments</MenuItem>
+                  {assignments.map((assignment) => (
+                    <MenuItem key={assignment} value={assignment}>
+                      {assignment}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            </Box>
+            <Box sx={{ flex: '1 1 150px', minWidth: 0 }}>
+              <Button
+                variant="contained"
+                fullWidth
+                startIcon={<Add />}
+                onClick={handleAddGrade}
+              >
+                Add Grade
+              </Button>
+            </Box>
+          </Box>
+        </CardContent>
+      </Card>
+
+      {/* Grades Table */}
+      <Card>
+        <CardContent>
+          <TableContainer>
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableCell>Student</TableCell>
+                  <TableCell>Subject</TableCell>
+                  <TableCell>Assignment</TableCell>
+                  <TableCell>Grade</TableCell>
+                  <TableCell>Score</TableCell>
+                  <TableCell>Percentage</TableCell>
+                  <TableCell>Date</TableCell>
+                  <TableCell>Actions</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {filteredGrades.map((grade) => (
+                  <TableRow key={grade.id}>
+                    <TableCell>
+                      <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                        <Avatar sx={{ mr: 2, bgcolor: 'primary.main' }}>
+                          <Person />
+                        </Avatar>
+                        <Typography variant="body2" fontWeight="bold">
+                          {grade.studentName}
+                        </Typography>
+                      </Box>
+                    </TableCell>
+                    <TableCell>
+                      <Typography variant="body2">{grade.subject}</Typography>
+                    </TableCell>
+                    <TableCell>
+                      <Typography variant="body2">{grade.assignment}</Typography>
+                    </TableCell>
+                    <TableCell>
+                      <Chip
+                        label={grade.grade}
+                        size="small"
+                        sx={{
+                          bgcolor: getGradeColor(grade.grade),
+                          color: 'white',
+                          fontWeight: 'bold',
+                        }}
+                      />
+                    </TableCell>
+                    <TableCell>
+                      <Typography variant="body2">
+                        {grade.score}/{grade.maxScore}
+                      </Typography>
+                    </TableCell>
+                    <TableCell>
+                      <Typography variant="body2" fontWeight="bold">
+                        {grade.percentage}%
+                      </Typography>
+                    </TableCell>
+                    <TableCell>
+                      <Typography variant="body2">{grade.date}</Typography>
+                    </TableCell>
+                    <TableCell>
+                      <IconButton
+                        size="small"
+                        onClick={() => handleEditGrade(grade)}
+                      >
+                        <Edit />
+                      </IconButton>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+        </CardContent>
+      </Card>
+
+      {/* Add/Edit Grade Dialog */}
+      <Dialog open={openDialog} onClose={handleDialogClose} maxWidth="sm" fullWidth>
+        <DialogTitle>
+          {editingGrade ? 'Edit Grade' : 'Add New Grade'}
+        </DialogTitle>
+        <DialogContent>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mt: 2 }}>
+            <FormControl fullWidth>
+              <InputLabel>Student</InputLabel>
+                             <Select
+                 value={editingGrade?.studentId || ''}
+                 label="Student"
+                 onChange={(e) => setEditingGrade(prev => prev ? { ...prev, studentId: e.target.value } : null)}
+               >
+                {students.map((student) => (
+                  <MenuItem key={student.id} value={student.id}>
+                    {student.firstName} {student.lastName}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+            <FormControl fullWidth>
+              <InputLabel>Subject</InputLabel>
+                             <Select
+                 value={editingGrade?.subject || ''}
+                 label="Subject"
+                 onChange={(e) => setEditingGrade(prev => prev ? { ...prev, subject: e.target.value } : null)}
+               >
+                {subjects.map((subject) => (
+                  <MenuItem key={subject} value={subject}>
+                    {subject}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+            <FormControl fullWidth>
+              <InputLabel>Assignment</InputLabel>
+                             <Select
+                 value={editingGrade?.assignment || ''}
+                 label="Assignment"
+                 onChange={(e) => setEditingGrade(prev => prev ? { ...prev, assignment: e.target.value } : null)}
+               >
+                 {assignments.map((assignment) => (
+                   <MenuItem key={assignment} value={assignment}>
+                     {assignment}
+                   </MenuItem>
+                 ))}
+               </Select>
+             </FormControl>
+             <TextField
+               fullWidth
+               label="Score"
+               type="number"
+               value={editingGrade?.score || ''}
+               onChange={(e) => setEditingGrade(prev => prev ? { ...prev, score: Number(e.target.value) } : null)}
+             />
+             <TextField
+               fullWidth
+               label="Max Score"
+               type="number"
+               value={editingGrade?.maxScore || ''}
+               onChange={(e) => setEditingGrade(prev => prev ? { ...prev, maxScore: Number(e.target.value) } : null)}
+             />
+          </Box>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleDialogClose}>Cancel</Button>
+          <Button
+            variant="contained"
+            startIcon={<Save />}
+            onClick={() => handleSaveGrade(editingGrade || {})}
+          >
+            Save
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* Snackbar */}
+      <Snackbar
+        open={snackbar.open}
+        autoHideDuration={6000}
+        onClose={() => setSnackbar({ ...snackbar, open: false })}
+      >
+        <Alert severity={snackbar.severity} sx={{ width: '100%' }}>
+          {snackbar.message}
+        </Alert>
+      </Snackbar>
+    </Box>
+  );
+};
+
+export default GradeManagement; 
