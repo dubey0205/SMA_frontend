@@ -25,6 +25,15 @@ const paletteBlue = {
 };
 
 export const theme = createTheme({
+  breakpoints: {
+    values: {
+      xs: 0,
+      sm: 600,
+      md: 900,
+      lg: 1200,
+      xl: 1536,
+    },
+  },
   palette: {
     mode: 'light',
     primary: {
@@ -66,14 +75,80 @@ export const theme = createTheme({
   },
   typography: {
     fontFamily: '"Inter", "Poppins", "Roboto", "Helvetica", "Arial", sans-serif',
-    h1: { fontWeight: 700, color: paletteBlue.deepBlue },
-    h2: { fontWeight: 600, color: paletteBlue.deepBlue },
-    h3: { fontWeight: 600, color: paletteBlue.deepBlue },
-    h4: { fontWeight: 600, color: paletteBlue.deepBlue },
-    h5: { fontWeight: 600, color: paletteBlue.deepBlue },
-    h6: { fontWeight: 600, color: paletteBlue.deepBlue },
-    body1: { color: paletteBlue.blueLight },
-    body2: { color: paletteBlue.blueLight },
+    h1: { 
+      fontWeight: 700, 
+      color: paletteBlue.deepBlue,
+      fontSize: '2.5rem',
+      '@media (max-width:600px)': {
+        fontSize: '2rem',
+      },
+      '@media (max-width:400px)': {
+        fontSize: '1.75rem',
+      },
+    },
+    h2: { 
+      fontWeight: 600, 
+      color: paletteBlue.deepBlue,
+      fontSize: '2rem',
+      '@media (max-width:600px)': {
+        fontSize: '1.75rem',
+      },
+      '@media (max-width:400px)': {
+        fontSize: '1.5rem',
+      },
+    },
+    h3: { 
+      fontWeight: 600, 
+      color: paletteBlue.deepBlue,
+      fontSize: '1.75rem',
+      '@media (max-width:600px)': {
+        fontSize: '1.5rem',
+      },
+      '@media (max-width:400px)': {
+        fontSize: '1.25rem',
+      },
+    },
+    h4: { 
+      fontWeight: 600, 
+      color: paletteBlue.deepBlue,
+      fontSize: '1.5rem',
+      '@media (max-width:600px)': {
+        fontSize: '1.25rem',
+      },
+      '@media (max-width:400px)': {
+        fontSize: '1.125rem',
+      },
+    },
+    h5: { 
+      fontWeight: 600, 
+      color: paletteBlue.deepBlue,
+      fontSize: '1.25rem',
+      '@media (max-width:600px)': {
+        fontSize: '1.125rem',
+      },
+    },
+    h6: { 
+      fontWeight: 600, 
+      color: paletteBlue.deepBlue,
+      fontSize: '1.125rem',
+      '@media (max-width:600px)': {
+        fontSize: '1rem',
+      },
+    },
+    body1: { 
+      color: paletteBlue.blueLight,
+      fontSize: '1rem',
+      '@media (max-width:600px)': {
+        fontSize: '0.9375rem',
+      },
+    },
+    body2: { 
+      color: paletteBlue.blueLight,
+      fontSize: '0.875rem',
+      '@media (max-width:600px)': {
+        fontSize: '0.8125rem',
+      },
+    },
     button: { textTransform: 'none', fontWeight: 600 },
   },
   shape: { borderRadius: 16 },
@@ -84,6 +159,10 @@ export const theme = createTheme({
           background: paletteBlue.sidebarLight,
           borderRight: paletteBlue.sidebarBorderLight,
           boxShadow: '0 2px 12px rgba(27,38,59,0.07)',
+          width: 280,
+          '@media (max-width:600px)': {
+            width: '100%',
+          },
         },
       },
     },
@@ -110,6 +189,9 @@ export const theme = createTheme({
           backdropFilter: 'blur(22px)',
           border: '1px solid #E0E6ED',
           boxShadow: paletteBlue.cardShadowLight,
+          '@media (max-width:600px)': {
+            borderRadius: 16,
+          },
         },
       },
     },
@@ -120,6 +202,9 @@ export const theme = createTheme({
           background: paletteBlue.surfaceLight,
           backdropFilter: 'blur(18px)',
           border: '1px solid #E0E6ED',
+          '@media (max-width:600px)': {
+            borderRadius: 12,
+          },
         },
       },
     },
@@ -140,6 +225,11 @@ export const theme = createTheme({
           background: `linear-gradient(90deg, ${paletteBlue.deepBlue} 0%, ${paletteBlue.blueLight} 100%)`,
           color: '#fff',
           boxShadow: '0 2px 8px rgba(27,38,59,0.10)',
+          '@media (max-width:600px)': {
+            borderRadius: 10,
+            fontSize: '0.875rem',
+            padding: '8px 16px',
+          },
         },
         contained: {
           background: `linear-gradient(90deg, ${paletteBlue.deepBlue} 0%, ${paletteBlue.blueAccent} 100%)`,
@@ -156,6 +246,29 @@ export const theme = createTheme({
           borderRadius: 12,
           background: 'rgba(255,255,255,0.8)',
           backdropFilter: 'blur(10px)',
+          '@media (max-width:600px)': {
+            borderRadius: 10,
+          },
+        },
+      },
+    },
+    MuiTableContainer: {
+      styleOverrides: {
+        root: {
+          '@media (max-width:600px)': {
+            '& .MuiTable-root': {
+              fontSize: '0.75rem',
+            },
+          },
+        },
+      },
+    },
+    MuiTableCell: {
+      styleOverrides: {
+        root: {
+          '@media (max-width:600px)': {
+            padding: '8px 4px',
+          },
         },
       },
     },
@@ -163,6 +276,15 @@ export const theme = createTheme({
 });
 
 export const darkTheme = createTheme({
+  breakpoints: {
+    values: {
+      xs: 0,
+      sm: 600,
+      md: 900,
+      lg: 1200,
+      xl: 1536,
+    },
+  },
   palette: {
     mode: 'dark',
     primary: {
@@ -204,14 +326,80 @@ export const darkTheme = createTheme({
   },
   typography: {
     fontFamily: '"Inter", "Poppins", "Roboto", "Helvetica", "Arial", sans-serif',
-    h1: { fontWeight: 700, color: paletteBlue.textDark },
-    h2: { fontWeight: 600, color: paletteBlue.textDark },
-    h3: { fontWeight: 600, color: paletteBlue.textDark },
-    h4: { fontWeight: 600, color: paletteBlue.textDark },
-    h5: { fontWeight: 600, color: paletteBlue.textDark },
-    h6: { fontWeight: 600, color: paletteBlue.textDark },
-    body1: { color: '#A3B1C6' },
-    body2: { color: '#A3B1C6' },
+    h1: { 
+      fontWeight: 700, 
+      color: paletteBlue.textDark,
+      fontSize: '2.5rem',
+      '@media (max-width:600px)': {
+        fontSize: '2rem',
+      },
+      '@media (max-width:400px)': {
+        fontSize: '1.75rem',
+      },
+    },
+    h2: { 
+      fontWeight: 600, 
+      color: paletteBlue.textDark,
+      fontSize: '2rem',
+      '@media (max-width:600px)': {
+        fontSize: '1.75rem',
+      },
+      '@media (max-width:400px)': {
+        fontSize: '1.5rem',
+      },
+    },
+    h3: { 
+      fontWeight: 600, 
+      color: paletteBlue.textDark,
+      fontSize: '1.75rem',
+      '@media (max-width:600px)': {
+        fontSize: '1.5rem',
+      },
+      '@media (max-width:400px)': {
+        fontSize: '1.25rem',
+      },
+    },
+    h4: { 
+      fontWeight: 600, 
+      color: paletteBlue.textDark,
+      fontSize: '1.5rem',
+      '@media (max-width:600px)': {
+        fontSize: '1.25rem',
+      },
+      '@media (max-width:400px)': {
+        fontSize: '1.125rem',
+      },
+    },
+    h5: { 
+      fontWeight: 600, 
+      color: paletteBlue.textDark,
+      fontSize: '1.25rem',
+      '@media (max-width:600px)': {
+        fontSize: '1.125rem',
+      },
+    },
+    h6: { 
+      fontWeight: 600, 
+      color: paletteBlue.textDark,
+      fontSize: '1.125rem',
+      '@media (max-width:600px)': {
+        fontSize: '1rem',
+      },
+    },
+    body1: { 
+      color: '#A3B1C6',
+      fontSize: '1rem',
+      '@media (max-width:600px)': {
+        fontSize: '0.9375rem',
+      },
+    },
+    body2: { 
+      color: '#A3B1C6',
+      fontSize: '0.875rem',
+      '@media (max-width:600px)': {
+        fontSize: '0.8125rem',
+      },
+    },
     button: { textTransform: 'none', fontWeight: 600 },
   },
   shape: { borderRadius: 16 },
@@ -222,6 +410,10 @@ export const darkTheme = createTheme({
           background: paletteBlue.sidebarDark,
           borderRight: paletteBlue.sidebarBorderDark,
           boxShadow: '0 2px 16px rgba(58,134,255,0.10)',
+          width: 280,
+          '@media (max-width:600px)': {
+            width: '100%',
+          },
         },
       },
     },
@@ -244,6 +436,9 @@ export const darkTheme = createTheme({
           backdropFilter: 'blur(26px)',
           border: '1px solid #415A77',
           boxShadow: paletteBlue.cardShadowDark,
+          '@media (max-width:600px)': {
+            borderRadius: 16,
+          },
         },
       },
     },
@@ -251,18 +446,21 @@ export const darkTheme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: 16,
-          background: 'rgba(33,47,69,0.80)',
+          background: paletteBlue.surfaceDark,
           backdropFilter: 'blur(18px)',
           border: '1px solid #415A77',
+          '@media (max-width:600px)': {
+            borderRadius: 12,
+          },
         },
       },
     },
     MuiAppBar: {
       styleOverrides: {
         root: {
-          background: paletteBlue.deepBlue,
-          color: '#fff',
-          boxShadow: '0 4px 20px rgba(58,134,255,0.10)',
+          background: paletteBlue.backgroundDark,
+          color: paletteBlue.textDark,
+          boxShadow: '0 4px 20px rgba(58,134,255,0.15)',
         },
       },
     },
@@ -271,9 +469,14 @@ export const darkTheme = createTheme({
         root: {
           borderRadius: 12,
           fontWeight: 600,
-          background: `linear-gradient(90deg, ${paletteBlue.deepBlue} 0%, ${paletteBlue.blueAccent} 100%)`,
+          background: `linear-gradient(90deg, ${paletteBlue.blueAccent} 0%, ${paletteBlue.deepBlue} 100%)`,
           color: '#fff',
-          boxShadow: '0 2px 8px rgba(58,134,255,0.10)',
+          boxShadow: '0 2px 8px rgba(58,134,255,0.15)',
+          '@media (max-width:600px)': {
+            borderRadius: 10,
+            fontSize: '0.875rem',
+            padding: '8px 16px',
+          },
         },
         contained: {
           background: `linear-gradient(90deg, ${paletteBlue.blueAccent} 0%, ${paletteBlue.deepBlue} 100%)`,
@@ -288,10 +491,35 @@ export const darkTheme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: 12,
-          background: 'rgba(33,47,69,0.6)',
+          background: 'rgba(33,47,69,0.8)',
           backdropFilter: 'blur(10px)',
+          '@media (max-width:600px)': {
+            borderRadius: 10,
+          },
+        },
+      },
+    },
+    MuiTableContainer: {
+      styleOverrides: {
+        root: {
+          '@media (max-width:600px)': {
+            '& .MuiTable-root': {
+              fontSize: '0.75rem',
+            },
+          },
+        },
+      },
+    },
+    MuiTableCell: {
+      styleOverrides: {
+        root: {
+          '@media (max-width:600px)': {
+            padding: '8px 4px',
+          },
         },
       },
     },
   },
-}); 
+});
+
+export { theme as default }; 

@@ -40,6 +40,7 @@ import { UserRole } from '../../types';
 interface SidebarProps {
   open: boolean;
   onToggle: () => void;
+  variant?: 'persistent' | 'temporary';
 }
 
 interface MenuItem {

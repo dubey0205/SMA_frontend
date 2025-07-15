@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Box, CssBaseline, useTheme, useMediaQuery } from '@mui/material';
 import { ThemeProvider } from '@mui/material/styles';
 import { Toaster } from 'react-hot-toast';
@@ -19,6 +19,16 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   const themeInstance = isDarkMode ? darkTheme : theme;
   const themeHook = useTheme();
   const isMobile = useMediaQuery(themeHook.breakpoints.down('md'));
+  const isSmallMobile = useMediaQuery(themeHook.breakpoints.down('sm'));
+
+  // Auto-close sidebar on mobile
+  useEffect(() => {
+    if (isMobile) {
+      setSidebarOpen(false);
+    } else {
+      setSidebarOpen(true);
+    }
+  }, [isMobile]);
 
   const handleSidebarToggle = () => {
     setSidebarOpen(!sidebarOpen);
@@ -35,7 +45,11 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     <ThemeProvider theme={themeInstance}>
       <CssBaseline />
       <Box sx={{ display: 'flex', minHeight: '100vh' }}>
-        <Sidebar open={sidebarOpen && !isMobile} onToggle={handleSidebarToggle} />
+        <Sidebar 
+          open={sidebarOpen} 
+          onToggle={handleSidebarToggle}
+          variant={isMobile ? 'temporary' : 'persistent'}
+        />
         <Box
           component="main"
           sx={{
@@ -43,6 +57,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             display: 'flex',
             flexDirection: 'column',
             minHeight: '100vh',
+            width: '100%',
           }}
         >
           <Header
@@ -53,12 +68,23 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
           <Box
             sx={{
               flexGrow: 1,
-              mt: { xs: 7, md: 8 },
-              ml: { xs: 0, md: sidebarOpen ? '280px' : 0 },
+              mt: { xs: 7, sm: 8, md: 8 },
+              ml: { 
+                xs: 0, 
+                md: sidebarOpen ? '280px' : 0 
+              },
+              p: { 
+                xs: 2, 
+                sm: 3, 
+                md: 3 
+              },
               transition: themeInstance.transitions.create(['margin'], {
                 easing: themeInstance.transitions.easing.sharp,
                 duration: themeInstance.transitions.duration.leavingScreen,
               }),
+              '@media (max-width:600px)': {
+                p: 1.5,
+              },
             }}
           >
             {children}
@@ -66,13 +92,16 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
         </Box>
       </Box>
       <Toaster
-        position="top-right"
+        position={isSmallMobile ? "top-center" : "top-right"}
         toastOptions={{
           duration: 4000,
           style: {
             background: themeInstance.palette.background.paper,
             color: themeInstance.palette.text.primary,
             border: `1px solid ${themeInstance.palette.divider}`,
+            borderRadius: '12px',
+            fontSize: isSmallMobile ? '0.875rem' : '1rem',
+            maxWidth: isSmallMobile ? '90vw' : '400px',
           },
         }}
       />
