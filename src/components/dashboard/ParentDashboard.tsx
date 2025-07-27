@@ -164,7 +164,7 @@ const ParentDashboard: React.FC = () => {
       title: 'Average Attendance',
       value: '92.5%',
       icon: <Assessment />,
-      color: '#f59e0b',
+      color: '#3B82F6',
     },
     {
       title: 'Pending Fees',
@@ -336,7 +336,7 @@ const ParentDashboard: React.FC = () => {
                 <YAxis />
                 <Tooltip />
                 <Bar dataKey="paid" fill="#10b981" name="Paid" />
-                <Bar dataKey="pending" fill="#f59e0b" name="Pending" />
+                <Bar dataKey="pending" fill="#3B82F6" name="Pending" />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>

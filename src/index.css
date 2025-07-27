@@ -1,68 +1,358 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+* {
+  box-sizing: border-box;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+/* Responsive Typography */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 1.75rem !important;
+    line-height: 1.2 !important;
   }
-  a:hover {
-    color: #747bff;
+  
+  h2 {
+    font-size: 1.5rem !important;
+    line-height: 1.3 !important;
   }
-  button {
-    background-color: #f9f9f9;
+  
+  h3 {
+    font-size: 1.25rem !important;
+    line-height: 1.4 !important;
+  }
+  
+  h4 {
+    font-size: 1.125rem !important;
+    line-height: 1.4 !important;
+  }
+  
+  h5 {
+    font-size: 1rem !important;
+    line-height: 1.4 !important;
+  }
+  
+  h6 {
+    font-size: 0.9375rem !important;
+    line-height: 1.4 !important;
+  }
+  
+  p {
+    font-size: 0.875rem !important;
+    line-height: 1.5 !important;
+  }
+}
+
+@media (max-width: 400px) {
+  h1 {
+    font-size: 1.5rem !important;
+  }
+  
+  h2 {
+    font-size: 1.25rem !important;
+  }
+  
+  h3 {
+    font-size: 1.125rem !important;
+  }
+  
+  h4 {
+    font-size: 1rem !important;
+  }
+  
+  h5 {
+    font-size: 0.9375rem !important;
+  }
+  
+  h6 {
+    font-size: 0.875rem !important;
+  }
+  
+  p {
+    font-size: 0.8125rem !important;
+  }
+}
+
+/* Responsive Container */
+@media (max-width: 600px) {
+  .MuiContainer-root {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .MuiContainer-root {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+}
+
+/* Responsive Grid */
+@media (max-width: 600px) {
+  .MuiGrid2-root {
+    margin-bottom: 16px;
+  }
+}
+
+/* Responsive Cards */
+@media (max-width: 600px) {
+  .MuiCard-root {
+    margin-bottom: 16px;
+  }
+}
+
+/* Responsive Buttons */
+@media (max-width: 600px) {
+  .MuiButton-root {
+    min-height: 40px;
+  }
+  
+  .MuiButton-sizeLarge {
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 400px) {
+  .MuiButton-root {
+    min-height: 36px;
+    font-size: 0.875rem;
+  }
+  
+  .MuiButton-sizeLarge {
+    min-height: 44px;
+    font-size: 0.9375rem;
+  }
+}
+
+/* Responsive Tables */
+@media (max-width: 600px) {
+  .MuiTableContainer-root {
+    overflow-x: auto;
+  }
+  
+  .MuiTable-root {
+    min-width: 600px;
+  }
+  
+  .MuiTableCell-root {
+    padding: 8px 4px !important;
+    font-size: 0.75rem !important;
+  }
+  
+  .MuiTableHead-root .MuiTableCell-root {
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+  }
+}
+
+/* Responsive Forms */
+@media (max-width: 600px) {
+  .MuiTextField-root {
+    margin-bottom: 16px;
+  }
+  
+  .MuiFormControl-root {
+    margin-bottom: 16px;
+  }
+}
+
+/* Responsive Dialogs */
+@media (max-width: 600px) {
+  .MuiDialog-paper {
+    margin: 16px !important;
+    max-width: calc(100vw - 32px) !important;
+    max-height: calc(100vh - 32px) !important;
+  }
+  
+  .MuiDialogTitle-root {
+    padding: 16px 16px 8px 16px !important;
+  }
+  
+  .MuiDialogContent-root {
+    padding: 8px 16px 16px 16px !important;
+  }
+  
+  .MuiDialogActions-root {
+    padding: 8px 16px 16px 16px !important;
+  }
+}
+
+/* Responsive Navigation */
+@media (max-width: 600px) {
+  .MuiDrawer-paper {
+    width: 100% !important;
+  }
+  
+  .MuiAppBar-root {
+    height: 56px !important;
+  }
+  
+  .MuiToolbar-root {
+    min-height: 56px !important;
+  }
+}
+
+/* Responsive Images */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Responsive Videos */
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Responsive Charts */
+@media (max-width: 600px) {
+  .recharts-wrapper {
+    width: 100% !important;
+    height: 200px !important;
+  }
+  
+  .recharts-surface {
+    width: 100% !important;
+    height: 200px !important;
+  }
+}
+
+/* Responsive Spacing */
+@media (max-width: 600px) {
+  .responsive-spacing {
+    padding: 16px !important;
+    margin: 8px !important;
+  }
+  
+  .responsive-margin {
+    margin: 8px !important;
+  }
+  
+  .responsive-padding {
+    padding: 16px !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .responsive-spacing {
+    padding: 12px !important;
+    margin: 6px !important;
+  }
+  
+  .responsive-margin {
+    margin: 6px !important;
+  }
+  
+  .responsive-padding {
+    padding: 12px !important;
+  }
+}
+
+/* Touch-friendly elements */
+@media (max-width: 600px) {
+  .MuiButton-root,
+  .MuiIconButton-root,
+  .MuiListItemButton-root {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  .MuiCheckbox-root,
+  .MuiRadio-root {
+    padding: 8px;
+  }
+}
+
+/* Improved scrolling on mobile */
+@media (max-width: 600px) {
+  body {
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .MuiDrawer-paper {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Prevent horizontal scroll */
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Smooth transitions */
+* {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Focus styles for accessibility */
+.MuiButton-root:focus,
+.MuiIconButton-root:focus,
+.MuiListItemButton-root:focus {
+  outline: 2px solid #3B82F6;
+  outline-offset: 2px;
+}
+
+/* Loading spinner */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-spinner {
+  animation: spin 1s linear infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Dark mode scrollbar */
+@media (prefers-color-scheme: dark) {
+  ::-webkit-scrollbar-track {
+    background: #2d3748;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #4a5568;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #718096;
   }
 }

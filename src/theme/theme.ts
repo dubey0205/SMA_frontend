@@ -1,27 +1,29 @@
 import { createTheme } from '@mui/material/styles';
 
-// Refined blue palette
+// Professional blue and grey palette
 const paletteBlue = {
-  deepBlue: '#1B263B', // primary main
-  blueLight: '#415A77', // primary light
-  blueAccent: '#3A86FF', // accent
-  backgroundLight: '#F3F6FA', // slightly darker for contrast
-  backgroundDark: '#18213A', // softened for comfort
-  sidebarLight: '#E9EFF6', // new for sidebar
-  sidebarDark: '#202B40', // new for dark sidebar
-  surfaceLight: 'rgba(255,255,255,0.90)', // more glass
-  surfaceDark: 'rgba(33,47,69,0.85)',
-  cardShadowLight: '0 8px 32px rgba(27,38,59,0.12)',
-  cardShadowDark: '0 8px 32px rgba(58,134,255,0.18)',
-  sidebarBorderLight: '1.5px solid #D1E3F8',
-  sidebarBorderDark: '1.5px solid #2C3A57',
-  selectedSidebarLight: '#3A86FF22', // subtle blue pill
-  selectedSidebarDark: '#3A86FF55', // more vibrant in dark
-  textLight: '#1B263B',
-  textDark: '#E0E6ED',
-  success: '#43B0F1',
-  warning: '#FFD166',
-  error: '#EF476F',
+  deepBlue: '#1E40AF', // primary main - deep blue
+  blueLight: '#3B82F6', // primary light - medium blue
+  blueAccent: '#60A5FA', // accent - light blue
+  blueDark: '#1E3A8A', // darker blue for hover states
+  backgroundLight: '#FFFFFF', // pure white background
+  backgroundDark: '#1F2937', // dark grey background
+  sidebarLight: '#F8FAFC', // light grey sidebar
+  sidebarDark: '#374151', // dark grey sidebar
+  surfaceLight: 'rgba(255,255,255,0.95)', // glass effect
+  surfaceDark: 'rgba(31,41,55,0.85)',
+  cardShadowLight: '0 8px 32px rgba(30,64,175,0.12)',
+  cardShadowDark: '0 8px 32px rgba(30,64,175,0.18)',
+  sidebarBorderLight: '1.5px solid #E5E7EB',
+  sidebarBorderDark: '1.5px solid #4B5563',
+  selectedSidebarLight: '#1E40AF22', // subtle blue pill
+  selectedSidebarDark: '#1E40AF55', // more vibrant in dark
+  textLight: '#1F2937',
+  textDark: '#F9FAFB',
+  textSecondary: '#6B7280', // grey text
+  success: '#10B981',
+  warning: '#F59E0B',
+  error: '#EF4444',
 };
 
 export const theme = createTheme({
@@ -54,7 +56,7 @@ export const theme = createTheme({
     },
     text: {
       primary: paletteBlue.textLight,
-      secondary: paletteBlue.blueLight,
+      secondary: paletteBlue.textSecondary,
     },
     success: { main: paletteBlue.success },
     warning: { main: paletteBlue.warning },
@@ -136,14 +138,14 @@ export const theme = createTheme({
       },
     },
     body1: { 
-      color: paletteBlue.blueLight,
+      color: paletteBlue.textSecondary,
       fontSize: '1rem',
       '@media (max-width:600px)': {
         fontSize: '0.9375rem',
       },
     },
     body2: { 
-      color: paletteBlue.blueLight,
+      color: paletteBlue.textSecondary,
       fontSize: '0.875rem',
       '@media (max-width:600px)': {
         fontSize: '0.8125rem',
@@ -191,6 +193,11 @@ export const theme = createTheme({
           boxShadow: paletteBlue.cardShadowLight,
           '@media (max-width:600px)': {
             borderRadius: 16,
+            padding: '16px',
+          },
+          '@media (max-width:400px)': {
+            borderRadius: 12,
+            padding: '12px',
           },
         },
       },
@@ -222,21 +229,50 @@ export const theme = createTheme({
         root: {
           borderRadius: 12,
           fontWeight: 600,
-          background: `linear-gradient(90deg, ${paletteBlue.deepBlue} 0%, ${paletteBlue.blueLight} 100%)`,
+          background: `linear-gradient(135deg, ${paletteBlue.deepBlue} 0%, ${paletteBlue.blueLight} 100%)`,
           color: '#fff',
-          boxShadow: '0 2px 8px rgba(27,38,59,0.10)',
+          boxShadow: '0 2px 8px rgba(30,64,175,0.15)',
+          transition: 'all 0.3s ease-in-out',
+          '&:hover': {
+            background: `linear-gradient(135deg, ${paletteBlue.blueDark} 0%, ${paletteBlue.deepBlue} 100%)`,
+            transform: 'translateY(-1px)',
+            boxShadow: '0 4px 12px rgba(30,64,175,0.25)',
+          },
           '@media (max-width:600px)': {
             borderRadius: 10,
             fontSize: '0.875rem',
             padding: '8px 16px',
           },
+          '@media (max-width:400px)': {
+            fontSize: '0.8125rem',
+            padding: '6px 12px',
+          },
         },
         contained: {
-          background: `linear-gradient(90deg, ${paletteBlue.deepBlue} 0%, ${paletteBlue.blueAccent} 100%)`,
+          background: `linear-gradient(135deg, ${paletteBlue.deepBlue} 0%, ${paletteBlue.blueLight} 100%)`,
+          '&:hover': {
+            background: `linear-gradient(135deg, ${paletteBlue.blueDark} 0%, ${paletteBlue.deepBlue} 100%)`,
+          },
         },
         outlined: {
-          borderColor: paletteBlue.blueAccent,
+          borderColor: paletteBlue.blueLight,
           color: paletteBlue.deepBlue,
+          background: 'transparent',
+          '&:hover': {
+            background: `linear-gradient(135deg, ${paletteBlue.deepBlue} 0%, ${paletteBlue.blueLight} 100%)`,
+            color: '#fff',
+            borderColor: 'transparent',
+          },
+        },
+        sizeLarge: {
+          '@media (max-width:600px)': {
+            padding: '12px 24px',
+            fontSize: '1rem',
+          },
+          '@media (max-width:400px)': {
+            padding: '10px 20px',
+            fontSize: '0.9375rem',
+          },
         },
       },
     },
@@ -268,6 +304,20 @@ export const theme = createTheme({
         root: {
           '@media (max-width:600px)': {
             padding: '8px 4px',
+          },
+        },
+      },
+    },
+    MuiContainer: {
+      styleOverrides: {
+        root: {
+          '@media (max-width:600px)': {
+            paddingLeft: '16px',
+            paddingRight: '16px',
+          },
+          '@media (max-width:400px)': {
+            paddingLeft: '12px',
+            paddingRight: '12px',
           },
         },
       },
@@ -469,9 +519,15 @@ export const darkTheme = createTheme({
         root: {
           borderRadius: 12,
           fontWeight: 600,
-          background: `linear-gradient(90deg, ${paletteBlue.blueAccent} 0%, ${paletteBlue.deepBlue} 100%)`,
+          background: `linear-gradient(135deg, ${paletteBlue.deepBlue} 0%, ${paletteBlue.blueLight} 100%)`,
           color: '#fff',
-          boxShadow: '0 2px 8px rgba(58,134,255,0.15)',
+          boxShadow: '0 2px 8px rgba(30,64,175,0.15)',
+          transition: 'all 0.3s ease-in-out',
+          '&:hover': {
+            background: `linear-gradient(135deg, ${paletteBlue.blueDark} 0%, ${paletteBlue.deepBlue} 100%)`,
+            transform: 'translateY(-1px)',
+            boxShadow: '0 4px 12px rgba(30,64,175,0.25)',
+          },
           '@media (max-width:600px)': {
             borderRadius: 10,
             fontSize: '0.875rem',
@@ -479,11 +535,20 @@ export const darkTheme = createTheme({
           },
         },
         contained: {
-          background: `linear-gradient(90deg, ${paletteBlue.blueAccent} 0%, ${paletteBlue.deepBlue} 100%)`,
+          background: `linear-gradient(135deg, ${paletteBlue.deepBlue} 0%, ${paletteBlue.blueLight} 100%)`,
+          '&:hover': {
+            background: `linear-gradient(135deg, ${paletteBlue.blueDark} 0%, ${paletteBlue.deepBlue} 100%)`,
+          },
         },
         outlined: {
-          borderColor: paletteBlue.blueAccent,
+          borderColor: paletteBlue.blueLight,
           color: paletteBlue.textDark,
+          background: 'transparent',
+          '&:hover': {
+            background: `linear-gradient(135deg, ${paletteBlue.deepBlue} 0%, ${paletteBlue.blueLight} 100%)`,
+            color: '#fff',
+            borderColor: 'transparent',
+          },
         },
       },
     },

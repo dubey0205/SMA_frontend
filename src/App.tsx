@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import Layout from './components/layout/Layout';
+import LandingPage from './components/landing/LandingPage';
 import LoginForm from './components/auth/LoginForm';
 import Dashboard from './components/dashboard/Dashboard';
 import OnboardingForm from './components/onboarding/OnboardingForm';
@@ -59,11 +60,16 @@ const AppContent: React.FC = () => {
   return (
     <Router>
       <Routes>
+        {/* Public Routes */}
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/landing" element={<LandingPage />} />
         <Route path="/onboarding" element={<OnboardingForm />} />
         <Route 
           path="/login" 
           element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <LoginForm />} 
         />
+        
+        {/* Protected Routes */}
         <Route
           path="/dashboard"
           element={
@@ -196,16 +202,6 @@ const AppContent: React.FC = () => {
           }
         />
         <Route
-          path="/students"
-          element={
-            <ProtectedRoute>
-              <Layout>
-                <StudentList />
-              </Layout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
           path="/assignments"
           element={
             <ProtectedRoute>
@@ -215,13 +211,11 @@ const AppContent: React.FC = () => {
             </ProtectedRoute>
           }
         />
-        <Route 
-          path="/" 
-          element={<Navigate to="/login" replace />} 
-        />
+        
+        {/* Catch all route */}
         <Route 
           path="*" 
-          element={<Navigate to="/login" replace />} 
+          element={<Navigate to="/" replace />} 
         />
       </Routes>
     </Router>

@@ -116,7 +116,7 @@ const TeacherDashboard: React.FC = () => {
       title: 'Average Attendance',
       value: '92.5%',
       icon: <Assessment />,
-      color: '#f59e0b',
+      color: '#3B82F6',
     },
     {
       title: 'Pending Assignments',

@@ -44,7 +44,7 @@ const StudentDashboard: React.FC = () => {
   const currentGrades = [
     { subject: 'Mathematics', grade: 'A+', percentage: 95, color: '#10b981' },
     { subject: 'Physics', grade: 'A', percentage: 88, color: '#3b82f6' },
-    { subject: 'Chemistry', grade: 'B+', percentage: 82, color: '#f59e0b' },
+    { subject: 'Chemistry', grade: 'B+', percentage: 82, color: '#3B82F6' },
     { subject: 'English', grade: 'A-', percentage: 87, color: '#ef4444' },
     { subject: 'History', grade: 'A', percentage: 89, color: '#8b5cf6' },
   ];
@@ -119,7 +119,7 @@ const StudentDashboard: React.FC = () => {
   const attendanceSummary = [
     { status: 'Present', count: 132, color: '#10b981' },
     { status: 'Absent', count: 9, color: '#ef4444' },
-    { status: 'Late', count: 9, color: '#f59e0b' },
+    { status: 'Late', count: 9, color: '#3B82F6' },
   ];
 
   return (
@@ -341,7 +341,7 @@ const StudentDashboard: React.FC = () => {
                 <Line
                   type="monotone"
                   dataKey="late"
-                  stroke="#f59e0b"
+                  stroke="#3B82F6"
                   strokeWidth={3}
                   name="Late"
                 />

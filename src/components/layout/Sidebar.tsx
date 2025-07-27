@@ -51,7 +51,7 @@ interface MenuItem {
   permission?: string;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ open, onToggle }) => {
+const Sidebar: React.FC<SidebarProps> = ({ open, onToggle, variant = 'persistent' }) => {
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
@@ -285,7 +285,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle }) => {
 
   return (
     <Drawer
-      variant={isMobile ? 'temporary' : 'persistent'}
+      variant={variant}
       anchor="left"
       open={open}
       onClose={onToggle}

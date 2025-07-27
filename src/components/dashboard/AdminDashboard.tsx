@@ -56,10 +56,10 @@ const AdminDashboard: React.FC = () => {
 
   const gradeDistribution = [
     { name: 'A+', value: 25, color: '#10b981' },
-    { name: 'A', value: 35, color: '#3b82f6' },
-    { name: 'B+', value: 20, color: '#f59e0b' },
-    { name: 'B', value: 15, color: '#ef4444' },
-    { name: 'C', value: 5, color: '#8b5cf6' },
+    { name: 'A', value: 35, color: '#1E40AF' },
+    { name: 'B+', value: 20, color: '#3B82F6' },
+    { name: 'B', value: 15, color: '#60A5FA' },
+    { name: 'C', value: 5, color: '#6B7280' },
   ];
 
   const recentActivities = [
@@ -100,7 +100,7 @@ const AdminDashboard: React.FC = () => {
       change: '+12%',
       changeType: 'increase',
       icon: <People />,
-      color: '#3b82f6',
+      color: '#1E40AF',
     },
     {
       title: 'Total Teachers',
@@ -108,7 +108,7 @@ const AdminDashboard: React.FC = () => {
       change: '+5%',
       changeType: 'increase',
       icon: <School />,
-      color: '#10b981',
+      color: '#3B82F6',
     },
     {
       title: 'Attendance Rate',
@@ -116,7 +116,7 @@ const AdminDashboard: React.FC = () => {
       change: '+2.1%',
       changeType: 'increase',
       icon: <Assessment />,
-      color: '#f59e0b',
+      color: '#60A5FA',
     },
     {
       title: 'Fee Collection',
@@ -124,7 +124,7 @@ const AdminDashboard: React.FC = () => {
       change: '+8.5%',
       changeType: 'increase',
       icon: <Payment />,
-      color: '#ef4444',
+      color: '#6B7280',
     },
   ];
 
@@ -306,7 +306,7 @@ const AdminDashboard: React.FC = () => {
                 <YAxis />
                 <Tooltip />
                 <Bar dataKey="collected" fill="#10b981" name="Collected" />
-                <Bar dataKey="pending" fill="#f59e0b" name="Pending" />
+                <Bar dataKey="pending" fill="#3B82F6" name="Pending" />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>

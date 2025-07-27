@@ -22,7 +22,109 @@ body {
 
 /* Smooth Transitions */
 * {
-  transition: all 0.2s ease-in-out;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Enhanced smooth transitions for specific elements */
+.MuiCard-root,
+.MuiButton-root,
+.MuiPaper-root,
+.MuiListItemButton-root,
+.MuiAvatar-root,
+.MuiChip-root,
+.MuiTextField-root,
+.MuiSelect-root,
+.MuiMenuItem-root,
+.MuiTableRow-root,
+.MuiTableCell-root,
+.MuiIconButton-root,
+.MuiFab-root {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Smooth transitions for charts and data visualization */
+.recharts-wrapper,
+.recharts-surface,
+.recharts-bar-rectangle,
+.recharts-pie-sector {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Smooth transitions for form elements */
+.MuiFormControl-root,
+.MuiInputBase-root,
+.MuiOutlinedInput-root {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Smooth transitions for navigation elements */
+.MuiAppBar-root,
+.MuiDrawer-root,
+.MuiToolbar-root {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Smooth section transitions */
+.landing-hero,
+.landing-features,
+.landing-stats,
+.landing-cta {
+  transition: all 0.5s ease-in-out;
+}
+
+/* Additional smooth transitions for other sections */
+.why-choose-section {
+  background: linear-gradient(135deg, rgba(248, 250, 252, 0.8) 0%, #f8fafc 50%, rgba(30, 64, 175, 0.02) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.why-choose-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: linear-gradient(to bottom, rgba(248, 250, 252, 0.8) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.why-choose-section::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(to bottom, transparent 0%, rgba(30, 64, 175, 0.05) 100%);
+  pointer-events: none;
+}
+
+/* Footer smooth transition */
+.footer-section {
+  background: linear-gradient(135deg, rgba(31, 41, 55, 0.95) 0%, #1F2937 50%, rgba(31, 41, 55, 0.98) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: linear-gradient(to bottom, rgba(31, 41, 55, 0.95) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Smooth background transitions */
+.landing-hero::before,
+.landing-features::before,
+.landing-stats::before,
+.landing-cta::before {
+  transition: all 0.4s ease-in-out;
 }
 
 /* Custom Scrollbar */
@@ -46,30 +148,34 @@ body {
 
 /* Card Hover Effects */
 .MuiCard-root {
-  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+              box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              background-color 0.3s ease-in-out;
 }
 
 .MuiCard-root:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -10px rgba(30, 64, 175, 0.15), 
+              0 10px 20px -5px rgba(0, 0, 0, 0.1) !important;
 }
 
 /* Button Hover Effects */
 .MuiButton-root {
-  transition: all 0.2s ease-in-out !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 .MuiButton-root:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(30, 64, 175, 0.25) !important;
 }
 
 /* Avatar Animations */
 .MuiAvatar-root {
-  transition: transform 0.2s ease-in-out;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .MuiAvatar-root:hover {
-  transform: scale(1.05);
+  transform: scale(1.1);
 }
 
 /* Chart Animations */
@@ -79,13 +185,21 @@ body {
 
 /* Table Row Hover */
 .MuiTableRow-root:hover {
-  background-color: rgba(30, 64, 175, 0.04) !important;
+  background-color: rgba(30, 64, 175, 0.08) !important;
+  transform: scale(1.01);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Form Field Focus */
 .MuiTextField-root .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
   border-color: #1e40af !important;
   border-width: 2px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.MuiTextField-root .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #3b82f6 !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Chip Animations */
@@ -112,6 +226,289 @@ body {
   transition: all 0.3s ease-in-out !important;
 }
 
+/* Landing Page Specific Styles */
+.landing-hero {
+  background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: none;
+  opacity: 0;
+}
+
+.landing-hero::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="10" cy="60" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="90" cy="40" r="0.5" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+  opacity: 0.2;
+}
+
+.landing-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+}
+
+.landing-stats {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.landing-features {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.landing-testimonials {
+  animation: fadeInUp 1s ease-out;
+}
+
+/* School-themed background sections */
+.landing-features {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-features::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: none;
+  opacity: 0;
+}
+
+.landing-stats {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-stats::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: none;
+  opacity: 0;
+}
+
+/* School-themed call-to-action section */
+.landing-cta {
+  background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: none;
+  opacity: 0;
+}
+
+/* Ensure content is above background layers */
+.landing-hero > *,
+.landing-features > *,
+.landing-stats > *,
+.landing-cta > *,
+.why-choose-section > *,
+.footer-section > * {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Global smooth color blending for all sections */
+.landing-hero,
+.landing-features,
+.landing-stats,
+.landing-cta,
+.why-choose-section,
+.footer-section {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Smooth color fade between sections */
+.landing-hero + .landing-features,
+.landing-features + .landing-stats,
+.landing-stats + .landing-cta,
+.landing-cta + .why-choose-section,
+.why-choose-section + .footer-section {
+  margin-top: -1px; /* Eliminate any gap */
+}
+
+/* Sticky Navigation Bar */
+.sticky-navbar {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.sticky-navbar.scrolled {
+  background: rgba(255, 255, 255, 0.98) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Smooth blue and grey color transitions with blending */
+.landing-hero {
+  background: linear-gradient(135deg, #171773 0%, #171773 50%, #171773 100%);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(23, 23, 115, 0.3);
+}
+
+.landing-hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(to bottom, transparent 0%, rgba(234, 234, 251, 0.1) 50%, rgba(234, 234, 251, 0.3) 100%);
+  pointer-events: none;
+}
+
+.landing-features {
+  background: linear-gradient(135deg, #eaeafb 0%, #eaeafb 50%, #eaeafb 100%);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(234, 234, 251, 0.4);
+}
+
+.landing-features::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(to bottom, rgba(234, 234, 251, 0.3) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.landing-features::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(to bottom, transparent 0%, rgba(23, 23, 115, 0.05) 50%, rgba(23, 23, 115, 0.1) 100%);
+  pointer-events: none;
+}
+
+.landing-stats {
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.3) 0%, #1E3A8A 20%, #1E40AF 50%, #3B82F6 80%, rgba(96, 165, 250, 0.8) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-stats::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(to bottom, rgba(30, 58, 138, 0.3) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.landing-stats::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(to bottom, transparent 0%, rgba(30, 64, 175, 0.2) 50%, rgba(30, 64, 175, 0.4) 100%);
+  pointer-events: none;
+}
+
+.landing-cta {
+  background: linear-gradient(135deg, rgba(30, 64, 175, 0.4) 0%, #1E40AF 30%, #3B82F6 70%, #60A5FA 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(to bottom, rgba(30, 64, 175, 0.4) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Improved background image opacity for better text readability */
+.landing-hero::before {
+  opacity: 0.25;
+  filter: brightness(0.8) contrast(1.1) saturate(1.2);
+  transition: all 0.5s ease-in-out;
+}
+
+.landing-features::before {
+  opacity: 0.06;
+  filter: grayscale(0.3) brightness(1.1);
+  transition: all 0.5s ease-in-out;
+}
+
+.landing-stats::before {
+  opacity: 0.15;
+  filter: brightness(0.7) contrast(1.1) saturate(1.1);
+  transition: all 0.5s ease-in-out;
+}
+
+.landing-cta::before {
+  opacity: 0.1;
+  filter: brightness(0.8) contrast(1.1) saturate(1.1);
+  transition: all 0.5s ease-in-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
   .MuiCard-root:hover {
@@ -120,6 +517,61 @@ body {
   
   .MuiButton-root:hover {
     transform: none;
+  }
+
+  /* Landing page mobile adjustments */
+  .landing-hero {
+    padding: 4rem 0;
+  }
+
+  .landing-card {
+    margin: 1rem 0;
+  }
+
+  /* Adjust chart containers for mobile */
+  .recharts-wrapper {
+    height: 250px !important;
+  }
+
+  /* Mobile navigation adjustments */
+  .MuiAppBar-root {
+    padding: 0 1rem;
+  }
+
+  /* Mobile dialog adjustments */
+  .MuiDialog-paper {
+    margin: 1rem;
+    width: calc(100% - 2rem) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Extra small mobile adjustments */
+  .landing-hero {
+    padding: 3rem 0;
+  }
+
+  .MuiTypography-h1 {
+    font-size: 2rem !important;
+  }
+
+  .MuiTypography-h2 {
+    font-size: 1.75rem !important;
+  }
+
+  .MuiTypography-h3 {
+    font-size: 1.5rem !important;
+  }
+
+  /* Adjust button sizes for mobile */
+  .MuiButton-root {
+    padding: 8px 16px !important;
+    font-size: 0.875rem !important;
+  }
+
+  /* Mobile grid adjustments */
+  .MuiGrid-item {
+    padding: 0.5rem !important;
   }
 }
 
@@ -199,17 +651,43 @@ body {
   }
 }
 
+/* Landing Page Responsive Charts */
+@media (max-width: 768px) {
+  .recharts-responsive-container {
+    height: 200px !important;
+  }
+  
+  .recharts-wrapper {
+    font-size: 12px !important;
+  }
+}
+
+/* Mobile Menu Improvements */
+@media (max-width: 768px) {
+  .MuiDrawer-paper {
+    width: 100% !important;
+  }
+  
+  .MuiListItemButton-root {
+    padding: 12px 16px !important;
+  }
+  
+  .MuiListItemIcon-root {
+    min-width: 40px !important;
+  }
+}
+
 /* Print Styles */
 @media print {
   .MuiAppBar-root,
   .MuiDrawer-root,
   .MuiButton-root {
     display: none !important;
-}
+  }
 
   .MuiCard-root {
     box-shadow: none !important;
     border: 1px solid #e2e8f0 !important;
-}
+  }
 }
 

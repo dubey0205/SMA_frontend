@@ -178,7 +178,7 @@ const GradeManagement: React.FC = () => {
         return '#3b82f6';
       case 'B':
       case 'B-':
-        return '#f59e0b';
+        return '#3B82F6';
       case 'C+':
       case 'C':
         return '#ef4444';
