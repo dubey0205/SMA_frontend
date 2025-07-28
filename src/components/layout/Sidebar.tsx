@@ -290,10 +290,10 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle, variant = 'persistent
       open={open}
       onClose={onToggle}
       sx={{
-        width: 280,
+        width: 240,
         flexShrink: 0,
         '& .MuiDrawer-paper': {
-          width: 280,
+          width: 240,
           boxSizing: 'border-box',
           borderRight: '1px solid',
           borderColor: 'divider',

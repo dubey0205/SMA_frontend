@@ -1,169 +1,282 @@
-# School Management System Frontend
+# VidyaHive - School Management System
 
-A modern, responsive React-based frontend for a comprehensive School Management System built with TypeScript, Material-UI, and Recharts.
+A comprehensive, modern school management system built with React, TypeScript, and Material-UI. Designed to streamline educational institution operations with role-based access control and real-time analytics.
 
-## Features
-
-### 🎯 Landing Page
-- **Modern Design**: Beautiful, responsive landing page showcasing platform features
-- **Analytics Dashboard**: Interactive charts and statistics demonstrating platform capabilities
-- **Call-to-Action**: Easy access to login and signup functionality
-- **Testimonials**: User testimonials to build trust and credibility
-- **Feature Showcase**: Comprehensive overview of platform capabilities
-
-### 📱 Responsive Design
-- **Mobile-First**: Optimized for all device sizes
-- **Adaptive Layout**: Sidebar automatically adjusts for mobile devices
-- **Touch-Friendly**: Optimized for touch interactions on mobile
-- **Responsive Typography**: Font sizes scale appropriately across devices
-- **Flexible Grid System**: Content adapts to different screen sizes
-
-### 🎨 Modern UI/UX
-- **Material Design**: Clean, modern interface following Material Design principles
-- **Dark/Light Mode**: Toggle between dark and light themes
-- **Smooth Animations**: Subtle animations and transitions for better user experience
-- **Glass Morphism**: Modern glass-like effects for cards and components
-- **Interactive Charts**: Real-time data visualization with Recharts
+## 🚀 Features
 
 ### 🔐 Authentication & Authorization
-- **Role-Based Access**: Different dashboards for Admin, Teacher, Student, and Parent
-- **Protected Routes**: Secure access to application features
-- **User Management**: Comprehensive user administration tools
+- **Role-based Access Control**: Admin, Teacher, Parent, Student roles
+- **Protected Routes**: Secure navigation with loading states
+- **Permission System**: Granular permissions for each role
+- **Session Management**: Token-based authentication with refresh logic
 
-### 📊 Dashboard Features
-- **Admin Dashboard**: School-wide analytics, user management, and system settings
-- **Teacher Dashboard**: Class management, grade tracking, and student monitoring
-- **Student Dashboard**: Personal academic progress and course information
-- **Parent Dashboard**: Child progress tracking and communication tools
+### 📊 Dashboard System
+- **Role-specific Dashboards**: Customized views for each user type
+- **Real-time Analytics**: Charts and statistics using Recharts
+- **Quick Actions**: Common tasks accessible from dashboard
+- **Recent Activities**: Live feed of system activities
 
-## Technology Stack
+### 👥 User Management
+- **Student Management**: Complete student profiles and records
+- **Teacher Management**: Teacher assignments and qualifications
+- **Parent Portal**: Access to children's academic information
+- **Admin Controls**: Full system administration capabilities
 
-- **React 18** with TypeScript
-- **Material-UI (MUI)** for UI components
-- **React Router** for navigation
-- **Recharts** for data visualization
-- **React Hot Toast** for notifications
-- **Vite** for build tooling
+### 📚 Academic Management
+- **Class Management**: Create and manage classes
+- **Attendance Tracking**: Daily attendance with multiple status options
+- **Grade Management**: Comprehensive grading system
+- **Assignment Management**: Create, assign, and grade assignments
+- **Exam Management**: Schedule and track exam results
 
-## Getting Started
+### 💰 Financial Management
+- **Fee Management**: Multiple fee types and structures
+- **Payment Tracking**: Payment history and status
+- **Financial Reports**: Revenue and collection analytics
+
+### 📈 Analytics & Reporting
+- **Attendance Analytics**: Trends and patterns
+- **Grade Distribution**: Performance analysis
+- **Financial Reports**: Revenue and collection insights
+- **Custom Reports**: Flexible reporting system
+
+## 🏗️ Architecture Overview
+
+### Technology Stack
+- **Frontend**: React 19 + TypeScript + Vite
+- **UI Framework**: Material-UI (MUI) v7 with custom theming
+- **Routing**: React Router DOM v7
+- **State Management**: React Context API
+- **Forms**: React Hook Form + Yup validation
+- **Charts**: Recharts for data visualization
+- **Styling**: Custom CSS + MUI theme system
+
+### Project Structure
+```
+src/
+├── components/          # Feature-based component organization
+│   ├── analytics/      # Analytics and reporting
+│   ├── assignments/    # Assignment management
+│   ├── attendance/     # Attendance tracking
+│   ├── auth/          # Authentication components
+│   ├── classes/       # Class management
+│   ├── dashboard/     # Role-based dashboards
+│   ├── grades/        # Grade management
+│   ├── landing/       # Landing page
+│   ├── layout/        # Layout components (Header, Sidebar)
+│   ├── onboarding/    # User onboarding
+│   ├── profile/       # Profile management
+│   ├── school/        # School management
+│   ├── settings/      # System settings
+│   ├── students/      # Student management
+│   ├── teachers/      # Teacher management
+│   └── users/         # User management
+├── contexts/          # React Context providers
+├── hooks/            # Custom React hooks
+├── services/         # API service layer
+├── theme/            # MUI theme configuration
+├── types/            # TypeScript type definitions
+└── App.tsx          # Main application component
+```
+
+### Key Architectural Patterns
+
+#### 1. **Component Architecture**
+- **Feature-based Organization**: Components organized by business domain
+- **Reusable Components**: Shared components for common UI patterns
+- **Role-based Rendering**: Components adapt based on user permissions
+
+#### 2. **State Management**
+- **Context API**: Global state management for authentication and user data
+- **Local State**: Component-specific state using React hooks
+- **API State**: Custom hooks for API calls with loading and error states
+
+#### 3. **Routing & Navigation**
+- **Protected Routes**: Authentication-based route protection
+- **Role-based Navigation**: Dynamic sidebar based on user role
+- **Nested Routes**: Organized route structure for better UX
+
+#### 4. **API Layer**
+- **Service Pattern**: Organized API calls by domain
+- **Error Handling**: Comprehensive error handling and user feedback
+- **Type Safety**: Full TypeScript integration for API responses
+
+## 🎨 Design System
+
+### Theme Configuration
+- **Light/Dark Mode**: Toggle between themes
+- **Custom Color Palette**: Professional blue and grey color scheme
+- **Responsive Design**: Mobile-first approach with breakpoints
+- **Typography**: Inter font family with consistent sizing
+
+### UI Components
+- **Material-UI Integration**: Leveraging MUI components
+- **Custom Styling**: Enhanced components with custom CSS
+- **Animations**: Smooth transitions and hover effects
+- **Accessibility**: WCAG compliant with focus indicators
+
+## 🔧 Setup & Installation
 
 ### Prerequisites
-- Node.js (v16 or higher)
+- Node.js 18+ 
 - npm or yarn
 
 ### Installation
-
-1. Clone the repository:
 ```bash
+# Clone the repository
 git clone <repository-url>
 cd SMA_frontend
-```
 
-2. Install dependencies:
-```bash
+# Install dependencies
 npm install
+
+# Start development server
+npm run dev
+
+# Build for production
+npm run build
 ```
 
-3. Start the development server:
+### Environment Variables
+Create a `.env` file in the root directory:
+```env
+VITE_API_BASE_URL=http://localhost:3001/api
+VITE_APP_NAME=VidyaHive
+```
+
+## 🚀 Usage
+
+### Demo Accounts
+The system includes demo accounts for testing:
+
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | admin@school.com | password |
+| Teacher | teacher@school.com | password |
+| Parent | parent@school.com | password |
+| Student | student@school.com | password |
+
+### Role Permissions
+
+#### Admin
+- Full system access
+- User management
+- School configuration
+- Analytics and reports
+- System settings
+
+#### Teacher
+- Class management
+- Attendance tracking
+- Grade management
+- Assignment creation
+- Student information access
+
+#### Parent
+- View child information
+- Access grades and attendance
+- Payment management
+- Communication with teachers
+
+#### Student
+- View personal grades
+- Check attendance
+- Submit assignments
+- View schedule
+
+## 📱 Responsive Design
+
+The application is fully responsive with:
+- **Mobile-first approach**: Optimized for mobile devices
+- **Tablet support**: Enhanced layouts for tablet screens
+- **Desktop optimization**: Full-featured desktop experience
+- **Touch-friendly**: Optimized for touch interactions
+
+## 🔒 Security Features
+
+- **Authentication**: Token-based authentication
+- **Authorization**: Role-based access control
+- **Input Validation**: Form validation with Yup
+- **XSS Protection**: Sanitized user inputs
+- **CSRF Protection**: Token-based CSRF protection
+
+## 🧪 Testing
+
+```bash
+# Run tests
+npm test
+
+# Run tests with coverage
+npm run test:coverage
+
+# Run e2e tests
+npm run test:e2e
+```
+
+## 📦 Build & Deployment
+
+### Development
 ```bash
 npm run dev
 ```
 
-4. Open your browser and navigate to `http://localhost:5173`
-
-## Project Structure
-
-```
-src/
-├── components/
-│   ├── landing/          # Landing page components
-│   ├── layout/           # Layout components (Header, Sidebar, Layout)
-│   ├── dashboard/        # Dashboard components for different user roles
-│   ├── auth/             # Authentication components
-│   ├── users/            # User management components
-│   ├── students/         # Student-related components
-│   ├── teachers/         # Teacher-related components
-│   ├── classes/          # Class management components
-│   ├── attendance/       # Attendance tracking components
-│   ├── grades/           # Grade management components
-│   ├── assignments/      # Assignment management components
-│   ├── analytics/        # Analytics and reporting components
-│   ├── settings/         # Settings and configuration components
-│   └── school/           # School management components
-├── contexts/             # React contexts (Auth, etc.)
-├── theme/                # Material-UI theme configuration
-├── types/                # TypeScript type definitions
-└── App.tsx               # Main application component
-```
-
-## Responsive Breakpoints
-
-The application uses the following responsive breakpoints:
-
-- **xs**: 0px - 599px (Mobile phones)
-- **sm**: 600px - 899px (Tablets)
-- **md**: 900px - 1199px (Small laptops)
-- **lg**: 1200px - 1535px (Large laptops)
-- **xl**: 1536px+ (Desktop monitors)
-
-## Key Features
-
-### Landing Page
-- Hero section with compelling value proposition
-- Feature showcase with interactive elements
-- Analytics demonstration with real charts
-- User testimonials and social proof
-- Clear call-to-action buttons
-
-### Responsive Navigation
-- Collapsible sidebar for mobile devices
-- Sticky header with responsive controls
-- Mobile-optimized menu interactions
-- Touch-friendly navigation elements
-
-### Dashboard Responsiveness
-- Adaptive card layouts
-- Responsive chart containers
-- Mobile-optimized tables
-- Flexible grid systems
-
-## Customization
-
-### Theme Configuration
-The application uses a custom Material-UI theme located in `src/theme/theme.ts`. You can customize:
-
-- Color palette
-- Typography settings
-- Component styles
-- Responsive breakpoints
-
-### Adding New Components
-1. Create your component in the appropriate directory
-2. Follow the existing naming conventions
-3. Use TypeScript for type safety
-4. Implement responsive design patterns
-5. Add to the routing configuration in `App.tsx`
-
-## Building for Production
-
+### Production Build
 ```bash
 npm run build
+npm run preview
 ```
 
-The built files will be in the `dist/` directory.
+### Docker Deployment
+```dockerfile
+FROM node:18-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --only=production
+COPY . .
+RUN npm run build
+EXPOSE 3000
+CMD ["npm", "start"]
+```
 
-## Contributing
+## 🤝 Contributing
 
 1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly on different screen sizes
-5. Submit a pull request
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-## License
+## 📄 License
 
-This project is licensed under the MIT License.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## Support
+## 🆘 Support
 
-For support and questions, please contact the development team or create an issue in the repository.
+For support and questions:
+- Create an issue in the repository
+- Contact the development team
+- Check the documentation
+
+## 🔮 Roadmap
+
+### Phase 1 (Current)
+- ✅ Core authentication system
+- ✅ Role-based dashboards
+- ✅ Basic CRUD operations
+- ✅ Responsive design
+
+### Phase 2 (Planned)
+- 🔄 Real-time notifications
+- 🔄 Advanced analytics
+- 🔄 Mobile app
+- 🔄 API integration
+
+### Phase 3 (Future)
+- 📋 AI-powered insights
+- 📋 Advanced reporting
+- 📋 Third-party integrations
+- 📋 Multi-tenant support
+
+---
+
+**Built with ❤️ for educational institutions**

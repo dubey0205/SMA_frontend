@@ -71,19 +71,25 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
               mt: { xs: 7, sm: 8, md: 8 },
               ml: { 
                 xs: 0, 
-                md: sidebarOpen ? '280px' : 0 
+                md: sidebarOpen ? '240px' : 0 
               },
               p: { 
-                xs: 2, 
-                sm: 3, 
-                md: 3 
+                xs: 1, 
+                sm: 2, 
+                md: 2 
               },
-              transition: themeInstance.transitions.create(['margin'], {
+              width: { 
+                xs: '100%', 
+                md: sidebarOpen ? 'calc(100% - 240px)' : '100%' 
+              },
+              maxWidth: '100%',
+              overflow: 'hidden',
+              transition: themeInstance.transitions.create(['margin', 'width'], {
                 easing: themeInstance.transitions.easing.sharp,
                 duration: themeInstance.transitions.duration.leavingScreen,
               }),
               '@media (max-width:600px)': {
-                p: 1.5,
+                p: 1,
               },
             }}
           >

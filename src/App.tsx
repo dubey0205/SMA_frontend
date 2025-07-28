@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { Box } from '@mui/material';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import Layout from './components/layout/Layout';
 import LandingPage from './components/landing/LandingPage';
@@ -16,6 +17,10 @@ import AttendanceManagement from './components/attendance/AttendanceManagement';
 import ClassList from './components/classes/ClassList';
 import GradeManagement from './components/grades/GradeManagement';
 import AssignmentManagement from './components/assignments/AssignmentManagement';
+import ChildrenManagement from './components/parent/ChildrenManagement';
+import PaymentManagement from './components/parent/PaymentManagement';
+import AcademicProgress from './components/parent/AcademicProgress';
+import Communication from './components/parent/Communication';
 import './App.css';
 
 // Protected Route Component
@@ -72,6 +77,46 @@ const AppContent: React.FC = () => {
         {/* Protected Routes */}
         <Route
           path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <Layout>
+                <Dashboard />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin-dashboard"
+          element={
+            <ProtectedRoute>
+              <Layout>
+                <Dashboard />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/teacher-dashboard"
+          element={
+            <ProtectedRoute>
+              <Layout>
+                <Dashboard />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/parent-dashboard"
+          element={
+            <ProtectedRoute>
+              <Layout>
+                <Dashboard />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/student-dashboard"
           element={
             <ProtectedRoute>
               <Layout>
@@ -212,6 +257,48 @@ const AppContent: React.FC = () => {
           }
         />
         
+        {/* Parent Routes */}
+        <Route
+          path="/children"
+          element={
+            <ProtectedRoute>
+              <Layout>
+                <ChildrenManagement />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/payments"
+          element={
+            <ProtectedRoute>
+              <Layout>
+                <PaymentManagement />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/progress"
+          element={
+            <ProtectedRoute>
+              <Layout>
+                <AcademicProgress />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/communication"
+          element={
+            <ProtectedRoute>
+              <Layout>
+                <Communication />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        
         {/* Catch all route */}
         <Route 
           path="*" 
@@ -225,9 +312,11 @@ const AppContent: React.FC = () => {
 // Root App Component with Auth Provider
 const App: React.FC = () => {
   return (
-    <AuthProvider>
-      <AppContent />
-    </AuthProvider>
+    <Box sx={{ width: '100%', overflow: 'hidden' }}>
+      <AuthProvider>
+        <AppContent />
+      </AuthProvider>
+    </Box>
   );
 };
 

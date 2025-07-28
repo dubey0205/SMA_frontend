@@ -6,36 +6,25 @@ import {
   Typography,
   Avatar,
   Button,
-  Chip,
   List,
   ListItem,
   ListItemAvatar,
   ListItemText,
-  LinearProgress,
   Table,
   TableBody,
   TableCell,
   TableContainer,
   TableHead,
   TableRow,
-  Paper,
   Tabs,
   Tab,
-  Badge,
+  Chip,
 } from '@mui/material';
 import {
   People,
   Payment,
   Assessment,
-  School,
-  TrendingUp,
-  TrendingDown,
-  Receipt,
-  Message,
-  Schedule,
   Grade,
-  Warning,
-  CheckCircle,
 } from '@mui/icons-material';
 import {
   LineChart,
@@ -47,9 +36,6 @@ import {
   ResponsiveContainer,
   BarChart,
   Bar,
-  PieChart,
-  Pie,
-  Cell,
 } from 'recharts';
 
 const ParentDashboard: React.FC = () => {
@@ -175,6 +161,7 @@ const ParentDashboard: React.FC = () => {
   ];
 
   const handleTabChange = (event: React.SyntheticEvent, newValue: number) => {
+    event.preventDefault();
     setTabValue(newValue);
   };
 

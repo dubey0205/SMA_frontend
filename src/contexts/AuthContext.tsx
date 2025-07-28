@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import type { User } from '../types/index';
 import { UserRole } from '../types/index';
 import type { ReactNode } from 'react';
@@ -6,11 +6,13 @@ import type { ReactNode } from 'react';
 interface AuthContextType {
   user: User | null;
   isAuthenticated: boolean;
-  login: (email: string, password: string) => Promise<boolean>;
+  login: (email: string, password: string) => Promise<{ success: boolean; error?: string }>;
   logout: () => void;
-  register: (userData: RegisterData) => Promise<boolean>;
+  register: (userData: RegisterData) => Promise<{ success: boolean; error?: string }>;
   loading: boolean;
   hasPermission: (permission: string) => boolean;
+  refreshUser: () => Promise<void>;
+  updateUserProfile: (updates: Partial<User>) => Promise<boolean>;
 }
 
 interface RegisterData {
@@ -36,7 +38,7 @@ interface AuthProviderProps {
   children: ReactNode;
 }
 
-// Mock user data for demonstration
+// Enhanced mock user data with more realistic structure
 const mockUsers: User[] = [
   {
     id: '1',
@@ -46,6 +48,7 @@ const mockUsers: User[] = [
     role: UserRole.ADMIN,
     isActive: true,
     createdAt: new Date().toISOString(),
+    lastLogin: new Date().toISOString(),
   },
   {
     id: '2',
@@ -55,6 +58,7 @@ const mockUsers: User[] = [
     role: UserRole.TEACHER,
     isActive: true,
     createdAt: new Date().toISOString(),
+    lastLogin: new Date().toISOString(),
   },
   {
     id: '3',
@@ -64,6 +68,7 @@ const mockUsers: User[] = [
     role: UserRole.PARENT,
     isActive: true,
     createdAt: new Date().toISOString(),
+    lastLogin: new Date().toISOString(),
   },
   {
     id: '4',
@@ -73,53 +78,144 @@ const mockUsers: User[] = [
     role: UserRole.STUDENT,
     isActive: true,
     createdAt: new Date().toISOString(),
+    lastLogin: new Date().toISOString(),
   },
 ];
+
+// Enhanced permission system
+const PERMISSIONS: Record<UserRole, string[]> = {
+  [UserRole.ADMIN]: [
+    'all',
+    'manage_users',
+    'manage_school',
+    'view_analytics',
+    'manage_settings',
+    'manage_fees',
+    'manage_classes',
+    'manage_subjects',
+    'manage_schedule',
+  ],
+  [UserRole.TEACHER]: [
+    'manage_classes',
+    'manage_attendance',
+    'manage_grades',
+    'view_students',
+    'manage_assignments',
+    'view_analytics',
+    'manage_profile',
+  ],
+  [UserRole.PARENT]: [
+    'view_child_info',
+    'view_grades',
+    'manage_payments',
+    'view_attendance',
+    'view_schedule',
+    'manage_profile',
+    'view_assignments',
+  ],
+  [UserRole.STUDENT]: [
+    'view_grades',
+    'view_attendance',
+    'submit_assignments',
+    'view_schedule',
+    'manage_profile',
+    'view_assignments',
+  ],
+};
 
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
+  // Initialize auth state from localStorage
   useEffect(() => {
-    // Check for stored user data on app load
-    const storedUser = localStorage.getItem('user');
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
-    }
-    setLoading(false);
+    const initializeAuth = async () => {
+      try {
+        const storedUser = localStorage.getItem('user');
+        const storedToken = localStorage.getItem('authToken');
+        
+        if (storedUser && storedToken) {
+          // In a real app, you'd validate the token with the server
+          const userData = JSON.parse(storedUser);
+          setUser(userData);
+        }
+      } catch (error) {
+        console.error('Error initializing auth:', error);
+        // Clear invalid data
+        localStorage.removeItem('user');
+        localStorage.removeItem('authToken');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    initializeAuth();
   }, []);
 
-  const login = async (email: string, password: string): Promise<boolean> => {
+  // Enhanced login with better error handling
+  const login = useCallback(async (email: string, password: string): Promise<{ success: boolean; error?: string }> => {
+    setLoading(true);
+    try {
+      // Simulate API call delay
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      const foundUser = mockUsers.find(u => u.email === email);
+      
+      if (!foundUser) {
+        return { success: false, error: 'User not found' };
+      }
+      
+      if (!foundUser.isActive) {
+        return { success: false, error: 'Account is deactivated' };
+      }
+      
+      if (password !== 'password') { // Simple mock validation
+        return { success: false, error: 'Invalid password' };
+      }
+
+      // Update last login
+      const updatedUser = {
+        ...foundUser,
+        lastLogin: new Date().toISOString(),
+      };
+
+      // Generate mock token
+      const mockToken = `mock_token_${Date.now()}`;
+      
+      setUser(updatedUser);
+      localStorage.setItem('user', JSON.stringify(updatedUser));
+      localStorage.setItem('authToken', mockToken);
+      
+      return { success: true };
+    } catch (error) {
+      console.error('Login error:', error);
+      return { success: false, error: 'An unexpected error occurred' };
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  // Enhanced logout
+  const logout = useCallback(() => {
+    setUser(null);
+    localStorage.removeItem('user');
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('userRole');
+    localStorage.removeItem('isLoggedIn');
+  }, []);
+
+  // Enhanced register
+  const register = useCallback(async (userData: RegisterData): Promise<{ success: boolean; error?: string }> => {
     setLoading(true);
     try {
       // Simulate API call
       await new Promise(resolve => setTimeout(resolve, 1000));
       
-      const foundUser = mockUsers.find(u => u.email === email);
-      if (foundUser && password === 'password') { // Simple mock validation
-        setUser(foundUser);
-        localStorage.setItem('user', JSON.stringify(foundUser));
-        setLoading(false);
-        return true;
+      // Check if user already exists
+      const existingUser = mockUsers.find(u => u.email === userData.email);
+      if (existingUser) {
+        return { success: false, error: 'User with this email already exists' };
       }
-      setLoading(false);
-      return false;
-    } catch (error) {
-      setLoading(false);
-      return false;
-    }
-  };
-
-  const logout = () => {
-    setUser(null);
-    localStorage.removeItem('user');
-  };
-
-  const register = async (userData: RegisterData): Promise<boolean> => {
-    setLoading(true);
-    try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
       
       const newUser: User = {
         id: Date.now().toString(),
@@ -130,33 +226,72 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         phone: userData.phone,
         isActive: true,
         createdAt: new Date().toISOString(),
+        lastLogin: new Date().toISOString(),
       };
       
       mockUsers.push(newUser);
+      
+      // Generate mock token
+      const mockToken = `mock_token_${Date.now()}`;
+      
       setUser(newUser);
       localStorage.setItem('user', JSON.stringify(newUser));
-      setLoading(false);
-      return true;
+      localStorage.setItem('authToken', mockToken);
+      
+      return { success: true };
     } catch (error) {
+      console.error('Registration error:', error);
+      return { success: false, error: 'An unexpected error occurred' };
+    } finally {
       setLoading(false);
-      return false;
     }
-  };
+  }, []);
 
-  const hasPermission = (permission: string): boolean => {
+  // Enhanced permission checking
+  const hasPermission = useCallback((permission: string): boolean => {
     if (!user) return false;
     
-    // Define role-based permissions
-    const permissions: Record<UserRole, string[]> = {
-      [UserRole.ADMIN]: ['all'],
-      [UserRole.TEACHER]: ['manage_classes', 'manage_attendance', 'manage_grades', 'view_students'],
-      [UserRole.PARENT]: ['view_child_info', 'view_grades', 'manage_payments', 'view_attendance'],
-      [UserRole.STUDENT]: ['view_grades', 'view_attendance', 'submit_assignments', 'view_schedule'],
-    };
-    
-    const userPermissions = permissions[user.role];
+    const userPermissions = PERMISSIONS[user.role];
     return userPermissions.includes('all') || userPermissions.includes(permission);
-  };
+  }, [user]);
+
+  // Refresh user data
+  const refreshUser = useCallback(async (): Promise<void> => {
+    if (!user) return;
+    
+    try {
+      // In a real app, you'd fetch fresh user data from the server
+      const storedUser = localStorage.getItem('user');
+      if (storedUser) {
+        const userData = JSON.parse(storedUser);
+        setUser(userData);
+      }
+    } catch (error) {
+      console.error('Error refreshing user:', error);
+    }
+  }, [user]);
+
+  // Update user profile
+  const updateUserProfile = useCallback(async (updates: Partial<User>): Promise<boolean> => {
+    if (!user) return false;
+    
+    try {
+      const updatedUser = { ...user, ...updates };
+      setUser(updatedUser);
+      localStorage.setItem('user', JSON.stringify(updatedUser));
+      
+      // Update in mock data
+      const userIndex = mockUsers.findIndex(u => u.id === user.id);
+      if (userIndex !== -1) {
+        mockUsers[userIndex] = updatedUser;
+      }
+      
+      return true;
+    } catch (error) {
+      console.error('Error updating profile:', error);
+      return false;
+    }
+  }, [user]);
 
   const value: AuthContextType = {
     user,
@@ -166,6 +301,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     register,
     loading,
     hasPermission,
+    refreshUser,
+    updateUserProfile,
   };
 
   return (

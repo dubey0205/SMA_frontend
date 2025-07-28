@@ -15,8 +15,6 @@ import {
   Dialog,
   DialogTitle,
   DialogContent,
-  DialogActions,
-  TextField,
   IconButton,
   Stack,
   Divider,
@@ -24,20 +22,22 @@ import {
 import {
   School,
   People,
-  CheckCircle,
-  Star,
   ArrowForward,
   Close,
   Person,
   Group,
   Book,
-  Shield,
-  CalendarToday,
   Business,
   SupervisorAccount,
   Settings,
+  Dashboard,
+  Notifications,
+  Payment,
+  Assignment,
+  Schedule,
   Assessment,
-  PlayArrow,
+  CheckCircle,
+  Star,
 } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 
@@ -46,18 +46,6 @@ const LandingPage: React.FC = () => {
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const navigate = useNavigate();
   const [roleModalOpen, setRoleModalOpen] = useState(false);
-  const [loginOpen, setLoginOpen] = useState(false);
-  const [signupOpen, setSignupOpen] = useState(false);
-  const [loginForm, setLoginForm] = useState({ email: '', password: '' });
-  const [loginLoading, setLoginLoading] = useState(false);
-  const [demoForm, setDemoForm] = useState({ 
-    schoolName: '', 
-    email: '', 
-    phoneNumber: '', 
-    affiliatedBoard: '' 
-  });
-  const [demoLoading, setDemoLoading] = useState(false);
-  const [currentTestimonial, setCurrentTestimonial] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
 
   // Handle scroll for sticky navbar
@@ -83,73 +71,50 @@ const LandingPage: React.FC = () => {
 
   const features = [
     {
-      icon: <People sx={{ fontSize: 40, color: '#1E40AF' }} />,
-      title: 'Student Management',
-      description: 'Comprehensive student profiles, attendance tracking, and performance monitoring',
+      icon: <Dashboard sx={{ fontSize: 40, color: '#1E40AF' }} />,
+      title: 'Comprehensive Dashboard',
+      description: 'Real-time insights and analytics for informed decision-making',
       color: '#1E40AF',
     },
     {
-      icon: <Book sx={{ fontSize: 40, color: '#3B82F6' }} />,
-      title: 'Academic Excellence',
-      description: 'Curriculum planning, assessment tools, and progress tracking for better learning outcomes',
+      icon: <People sx={{ fontSize: 40, color: '#3B82F6' }} />,
+      title: 'Student Management',
+      description: 'Complete student profiles, attendance tracking, and performance monitoring',
       color: '#3B82F6',
     },
     {
-      icon: <CalendarToday sx={{ fontSize: 40, color: '#60A5FA' }} />,
-      title: 'Smart Scheduling',
-      description: 'Automated timetable generation, event management, and resource allocation',
+      icon: <Assignment sx={{ fontSize: 40, color: '#60A5FA' }} />,
+      title: 'Assignment Management',
+      description: 'Create, assign, and grade assignments with automated notifications',
       color: '#60A5FA',
     },
     {
-      icon: <Shield sx={{ fontSize: 40, color: '#6B7280' }} />,
-      title: 'Secure Platform',
-      description: 'Role-based access control ensuring data privacy and security for all users',
+      icon: <Schedule sx={{ fontSize: 40, color: '#6B7280' }} />,
+      title: 'Smart Scheduling',
+      description: 'Automated timetable generation and resource allocation',
       color: '#6B7280',
+    },
+    {
+      icon: <Payment sx={{ fontSize: 40, color: '#1E40AF' }} />,
+      title: 'Fee Management',
+      description: 'Streamlined fee collection and payment tracking',
+      color: '#1E40AF',
+    },
+    {
+      icon: <Notifications sx={{ fontSize: 40, color: '#3B82F6' }} />,
+      title: 'Communication Hub',
+      description: 'Seamless communication between teachers, parents, and students',
+      color: '#3B82F6',
     },
   ];
 
   const benefits = [
     'Reduce administrative workload by 70%',
-    'Improve parent-teacher communication',
+    'Improve parent-teacher communication by 85%',
     'Real-time attendance and performance tracking',
     'Automated report generation and analytics',
     'Secure data management with regular backups',
     '24/7 technical support and training',
-  ];
-
-  const testimonials = [
-    {
-      name: 'Dr. Sarah Johnson',
-      role: 'Principal',
-      school: 'Lincoln High School',
-      comment: 'VidyaHive transformed how we track student progress. Our test scores improved by 25% in just one semester with better data insights and parent engagement.',
-      avatar: 'SJ',
-      rating: 5
-    },
-    {
-      name: 'Michael Chen',
-      role: 'Academic Director',
-      school: 'Oakwood Academy',
-      comment: 'The comprehensive dashboard and analytics features have revolutionized our decision-making process. We can now identify and address learning gaps in real-time.',
-      avatar: 'MC',
-      rating: 5
-    },
-    {
-      name: 'Lisa Rodriguez',
-      role: 'School Administrator',
-      school: 'Springfield Elementary',
-      comment: 'Parent engagement has increased dramatically since implementing VidyaHive. The communication tools and progress tracking features are game-changers.',
-      avatar: 'LR',
-      rating: 5
-    },
-    {
-      name: 'Dr. Rajesh Kumar',
-      role: 'Principal',
-      school: 'Delhi Public School',
-      comment: 'VidyaHive has streamlined our entire administrative process. From attendance to fee management, everything is now automated and efficient.',
-      avatar: 'RK',
-      rating: 5
-    }
   ];
 
   const stats = [
@@ -160,21 +125,13 @@ const LandingPage: React.FC = () => {
   ];
 
   const handleExistingUser = () => setRoleModalOpen(true);
-  const handleNewSchool = () => setSignupOpen(true);
-  const [selectedRole, setSelectedRole] = useState<string | null>(null);
-  const [loggedInEmail, setLoggedInEmail] = useState<string>('');
+  const handleNewSchool = () => navigate('/signup');
 
   const handleRoleSelect = (role: string) => {
-    setSelectedRole(role);
     setRoleModalOpen(false);
-    
-    // Store the selected role
     localStorage.setItem('userRole', role);
-    
-    // For demo purposes, set as logged in
     localStorage.setItem('isLoggedIn', 'true');
     
-    // Navigate to appropriate dashboard based on role
     switch (role.toLowerCase()) {
       case 'academic owner':
       case 'principal':
@@ -190,94 +147,9 @@ const LandingPage: React.FC = () => {
       case 'student':
         navigate('/student-dashboard');
         break;
-      case 'other staff':
-        navigate('/dashboard');
-        break;
       default:
         navigate('/dashboard');
     }
-  };
-  const handleStartTrial = () => setSignupOpen(true);
-
-  const handleLoginSubmit = async () => {
-    setLoginLoading(true);
-    try {
-      // Simulate login API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      // For demo purposes, accept any email/password
-      if (loginForm.email && loginForm.password) {
-        // Store login state (you can integrate with your auth context here)
-        localStorage.setItem('isLoggedIn', 'true');
-        localStorage.setItem('userEmail', loginForm.email);
-        
-        setLoggedInEmail(loginForm.email);
-        setLoginOpen(false);
-        setLoginForm({ email: '', password: '' });
-        
-        // Show role selection popup after successful login
-        setRoleModalOpen(true);
-      }
-    } catch (error) {
-      console.error('Login failed:', error);
-    } finally {
-      setLoginLoading(false);
-    }
-  };
-
-  const handleLoginInputChange = (field: string, value: string) => {
-    setLoginForm(prev => ({ ...prev, [field]: value }));
-  };
-
-  const handleDemoInputChange = (field: string, value: string) => {
-    setDemoForm(prev => ({ ...prev, [field]: value }));
-  };
-
-  const validateEmail = (email: string) => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-  };
-
-  const validatePhone = (phone: string) => {
-    const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
-    return phoneRegex.test(phone.replace(/\s/g, ''));
-  };
-
-  const validateDemoForm = () => {
-    if (!demoForm.schoolName.trim()) return 'School name is required';
-    if (!validateEmail(demoForm.email)) return 'Please enter a valid email address';
-    if (!validatePhone(demoForm.phoneNumber)) return 'Please enter a valid phone number';
-    if (!demoForm.affiliatedBoard.trim()) return 'Affiliated board is required';
-    return null;
-  };
-
-  const handleDemoSubmit = async () => {
-    const error = validateDemoForm();
-    if (error) {
-      alert(error);
-      return;
-    }
-
-    setDemoLoading(true);
-    try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      alert('Thank you! We will contact you soon to schedule your demo.');
-      setDemoForm({ schoolName: '', email: '', phoneNumber: '', affiliatedBoard: '' });
-      setSignupOpen(false);
-    } catch (error) {
-      alert('Something went wrong. Please try again.');
-    } finally {
-      setDemoLoading(false);
-    }
-  };
-
-  const nextTestimonial = () => {
-    setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
-  };
-
-  const prevTestimonial = () => {
-    setCurrentTestimonial((prev) => (prev - 1 + testimonials.length) % testimonials.length);
   };
 
   return (
@@ -285,6 +157,9 @@ const LandingPage: React.FC = () => {
       {/* Header */}
       <Box className={`sticky-navbar ${isScrolled ? 'scrolled' : ''}`} sx={{
         py: { xs: 1, md: 2 },
+        bgcolor: 'white !important',
+        background: 'white !important',
+        borderBottom: 'none',
       }}>
         <Container maxWidth="xl">
           <Box sx={{ 
@@ -319,7 +194,7 @@ const LandingPage: React.FC = () => {
                   borderColor: '#D1D5DB',
                   '&:hover': { borderColor: '#9CA3AF', bgcolor: '#F9FAFB' }
                 }}
-                onClick={() => setSignupOpen(true)}
+                onClick={handleNewSchool}
               >
                 Get Started
               </Button>
@@ -336,10 +211,10 @@ const LandingPage: React.FC = () => {
         </Container>
       </Box>
 
-      {/* Hero Section */}
+      {/* Hero Section - About Our Application */}
       <Box className="landing-hero" sx={{
         color: 'white',
-        pt: { xs: 10, md: 18 }, // Extra padding for fixed navbar
+        pt: { xs: 10, md: 18 },
         pb: { xs: 8, md: 16 },
         px: { xs: 2, md: 4 },
         position: 'relative',
@@ -377,7 +252,7 @@ const LandingPage: React.FC = () => {
                   fontSize: { xs: '1rem', md: '1.125rem' }
                 }}
               >
-                Streamline operations, enhance communication, and boost academic excellence with our comprehensive school management platform.
+                Streamline operations, enhance communication, and boost academic excellence with our comprehensive school management platform designed for modern educational institutions.
               </Typography>
               <Stack direction={{ xs: 'column', sm: 'row' }} spacing={3} sx={{ flexWrap: 'wrap' }}>
                 <Button
@@ -400,7 +275,7 @@ const LandingPage: React.FC = () => {
                     textTransform: 'none',
                     transition: 'all 0.3s ease-in-out'
                   }}
-                  onClick={() => setSignupOpen(true)}
+                  onClick={handleNewSchool}
                   endIcon={<ArrowForward />}
                 >
                   Start Free Trial
@@ -431,132 +306,63 @@ const LandingPage: React.FC = () => {
               </Stack>
             </Box>
             <Box sx={{ flex: { xs: 'none', md: 1 } }}>
-              <Box sx={{ 
-                display: 'flex', 
-                justifyContent: 'center',
-                alignItems: 'center',
-                minHeight: { xs: 200, md: 300 },
-                position: 'relative'
+              <Card sx={{
+                bgcolor: 'rgba(255,255,255,0.15)',
+                backdropFilter: 'blur(20px)',
+                border: '1px solid rgba(255,255,255,0.3)',
+                borderRadius: 6,
+                p: 4,
+                maxWidth: 350,
+                width: '100%',
+                textAlign: 'center',
               }}>
-                {/* School-related decorative elements */}
-                <Box sx={{
-                  position: 'absolute',
-                  top: 20,
-                  left: 20,
-                  width: 60,
-                  height: 60,
-                  borderRadius: '50%',
-                  bgcolor: 'rgba(255,255,255,0.1)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  backdropFilter: 'blur(10px)',
-                  zIndex: 1,
-                }}>
-                  <School sx={{ fontSize: 30, color: 'white' }} />
-                </Box>
-                <Box sx={{
-                  position: 'absolute',
-                  top: 100,
-                  right: 40,
-                  width: 50,
-                  height: 50,
-                  borderRadius: '50%',
-                  bgcolor: 'rgba(255,255,255,0.1)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  backdropFilter: 'blur(10px)',
-                  zIndex: 1,
-                }}>
-                  <People sx={{ fontSize: 25, color: 'white' }} />
-                </Box>
-                <Box sx={{
-                  position: 'absolute',
-                  bottom: 40,
-                  left: 60,
-                  width: 70,
-                  height: 70,
-                  borderRadius: '50%',
-                  bgcolor: 'rgba(255,255,255,0.1)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  backdropFilter: 'blur(10px)',
-                  zIndex: 1,
-                }}>
-                  <Book sx={{ fontSize: 35, color: 'white' }} />
-                </Box>
-                <Box sx={{
-                  position: 'absolute',
-                  bottom: 80,
-                  right: 20,
-                  width: 45,
-                  height: 45,
-                  borderRadius: '50%',
-                  bgcolor: 'rgba(255,255,255,0.1)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  backdropFilter: 'blur(10px)',
-                  zIndex: 1,
-                }}>
-                  <Assessment sx={{ fontSize: 22, color: 'white' }} />
-                </Box>
-                
-                {/* Main illustration */}
-                <Card sx={{
-                  bgcolor: 'rgba(255,255,255,0.15)',
-                  backdropFilter: 'blur(20px)',
-                  border: '1px solid rgba(255,255,255,0.3)',
-                  borderRadius: 6,
-                  p: 4,
-                  maxWidth: 350,
-                  width: '100%',
-                  textAlign: 'center',
-                  position: 'relative',
-                  zIndex: 10,
-                }}>
-                  <Typography variant="h6" fontWeight="bold" gutterBottom sx={{ color: 'white' }}>
-                    Modern School Management
-                  </Typography>
-                  <Typography variant="body2" sx={{ color: 'white', opacity: 0.9, mb: 3 }}>
-                    Streamlined operations for educational excellence
-                  </Typography>
-                  <Box sx={{ display: 'flex', justifyContent: 'center', gap: 3 }}>
-                    <Box sx={{ textAlign: 'center' }}>
-                      <People sx={{ fontSize: 40, color: 'white', mb: 1 }} />
-                      <Typography variant="caption" sx={{ color: 'white', opacity: 0.8 }}>
-                        Students
-                      </Typography>
-                    </Box>
-                    <Box sx={{ textAlign: 'center' }}>
-                      <School sx={{ fontSize: 40, color: 'white', mb: 1 }} />
-                      <Typography variant="caption" sx={{ color: 'white', opacity: 0.8 }}>
-                        Teachers
-                      </Typography>
-                    </Box>
-                    <Box sx={{ textAlign: 'center' }}>
-                      <Assessment sx={{ fontSize: 40, color: 'white', mb: 1 }} />
-                      <Typography variant="caption" sx={{ color: 'white', opacity: 0.8 }}>
-                        Analytics
-                      </Typography>
-                    </Box>
+                <Typography variant="h6" fontWeight="bold" gutterBottom sx={{ color: 'white' }}>
+                  Modern School Management
+                </Typography>
+                <Typography variant="body2" sx={{ color: 'white', opacity: 0.9, mb: 3 }}>
+                  Streamlined operations for educational excellence
+                </Typography>
+                <Box sx={{ display: 'flex', justifyContent: 'center', gap: 3 }}>
+                  <Box sx={{ textAlign: 'center' }}>
+                    <People sx={{ fontSize: 40, color: 'white', mb: 1 }} />
+                    <Typography variant="caption" sx={{ color: 'white', opacity: 0.8 }}>
+                      Students
+                    </Typography>
                   </Box>
-                </Card>
-              </Box>
+                  <Box sx={{ textAlign: 'center' }}>
+                    <School sx={{ fontSize: 40, color: 'white', mb: 1 }} />
+                    <Typography variant="caption" sx={{ color: 'white', opacity: 0.8 }}>
+                      Teachers
+                    </Typography>
+                  </Box>
+                  <Box sx={{ textAlign: 'center' }}>
+                    <Assessment sx={{ fontSize: 40, color: 'white', mb: 1 }} />
+                    <Typography variant="caption" sx={{ color: 'white', opacity: 0.8 }}>
+                      Analytics
+                    </Typography>
+                  </Box>
+                </Box>
+              </Card>
             </Box>
           </Box>
         </Container>
       </Box>
 
-      {/* Stats Section */}
+      {/* Analytics Section */}
       <Box className="landing-stats" sx={{ 
         py: { xs: 8, md: 12 }, 
         px: { xs: 2, md: 4 },
         color: 'white'
       }}>
         <Container maxWidth="xl">
+          <Box sx={{ textAlign: 'center', mb: { xs: 6, md: 8 } }}>
+            <Typography variant={isMobile ? 'h4' : 'h3'} fontWeight="bold" gutterBottom>
+              Powerful Analytics & Insights
+            </Typography>
+            <Typography variant={isMobile ? 'body1' : 'h6'} sx={{ opacity: 0.9, maxWidth: 600, mx: 'auto' }}>
+              Make data-driven decisions with comprehensive analytics and real-time insights
+            </Typography>
+          </Box>
           <Box sx={{ 
             display: 'grid', 
             gridTemplateColumns: { xs: 'repeat(2, 1fr)', md: 'repeat(4, 1fr)' },
@@ -584,33 +390,38 @@ const LandingPage: React.FC = () => {
         <Container maxWidth="xl">
           <Box sx={{ textAlign: 'center', mb: { xs: 8, md: 12 } }}>
             <Typography variant={isMobile ? 'h4' : 'h3'} fontWeight="bold" gutterBottom sx={{ color: '#1F2937' }}>
-              Everything You Need to Manage Your School
+              Comprehensive Features We Provide
             </Typography>
             <Typography variant={isMobile ? 'body1' : 'h6'} color="text.secondary" sx={{ 
               maxWidth: 600, 
               mx: 'auto',
               fontSize: { xs: '1rem', md: '1.125rem' }
             }}>
-              Our platform provides comprehensive tools for all stakeholders in the education ecosystem
+              Everything you need to manage your school efficiently and effectively
             </Typography>
           </Box>
           <Box sx={{ 
             display: 'grid', 
-            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(4, 1fr)' },
-            gap: { xs: 4, md: 6 }
+            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
+            gap: 4
           }}>
             {features.map((feature, index) => (
-                              <Card key={index} sx={{ 
+              <Box key={index}>
+                <Card sx={{ 
                   p: { xs: 4, md: 6 }, 
                   height: '100%', 
+                  minHeight: { xs: 280, md: 320 },
                   textAlign: 'center',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
                   transition: 'transform 0.2s, box-shadow 0.2s',
                   '&:hover': {
                     transform: 'translateY(-4px)',
                     boxShadow: '0 20px 40px rgba(0,0,0,0.1)'
                   }
                 }}>
-                                  <Box sx={{
+                  <Box sx={{
                     width: 80,
                     height: 80,
                     borderRadius: '50%',
@@ -621,21 +432,22 @@ const LandingPage: React.FC = () => {
                     mx: 'auto',
                     mb: { xs: 3, md: 4 },
                   }}>
-                  {feature.icon}
-                </Box>
-                                  <Typography variant="h6" fontWeight="bold" gutterBottom sx={{ mb: { xs: 2, md: 3 } }}>
+                    {feature.icon}
+                  </Box>
+                  <Typography variant="h6" fontWeight="bold" gutterBottom sx={{ mb: { xs: 2, md: 3 } }}>
                     {feature.title}
                   </Typography>
                   <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6 }}>
                     {feature.description}
                   </Typography>
-              </Card>
+                </Card>
+              </Box>
             ))}
           </Box>
         </Container>
       </Box>
 
-      {/* Why Choose Section */}
+      {/* Why Choose Our Platform Section */}
       <Box className="why-choose-section" sx={{ 
         py: { xs: 12, md: 16 }, 
         px: { xs: 2, md: 4 }
@@ -686,7 +498,7 @@ const LandingPage: React.FC = () => {
                     <Star sx={{ color: 'white', fontSize: 20 }} />
                   </Box>
                   <Typography variant="h6" fontWeight="bold">
-                    Student Success Story
+                    Success Story
                   </Typography>
                 </Box>
                 <Typography variant="body1" sx={{ 
@@ -701,7 +513,7 @@ const LandingPage: React.FC = () => {
                   <Avatar sx={{ bgcolor: '#1E40AF', mr: 2 }}>DS</Avatar>
                   <Box>
                     <Typography variant="body1" fontWeight="bold" color="#1F2937">
-                      Dr. Sonali Satapathy
+                      Dr. Sarah Johnson
                     </Typography>
                     <Typography variant="body2" color="text.secondary">
                       Principal, Lincoln High School
@@ -714,7 +526,7 @@ const LandingPage: React.FC = () => {
         </Container>
       </Box>
 
-      {/* CTA Section */}
+      {/* Ready to Transform Section */}
       <Box className="landing-cta" sx={{
         color: 'white',
         py: { xs: 12, md: 16 },
@@ -733,56 +545,56 @@ const LandingPage: React.FC = () => {
             }}>
               Join thousands of schools already using our platform to improve efficiency and student outcomes
             </Typography>
-                          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={3} sx={{ justifyContent: 'center' }}>
-                <Button
-                  variant="contained"
-                  size="large"
-                  sx={{ 
-                    background: 'linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%)',
-                    color: 'white',
-                    px: { xs: 4, md: 6 },
-                    py: { xs: 2, md: 2.5 },
-                    '&:hover': { 
-                      background: 'linear-gradient(135deg, #2563EB 0%, #3B82F6 100%)',
-                      transform: 'translateY(-2px)',
-                      boxShadow: '0 12px 30px rgba(59, 130, 246, 0.4)'
-                    },
-                    fontWeight: 700,
-                    fontSize: { xs: '1rem', md: '1.125rem' },
-                    borderRadius: 3,
-                    boxShadow: '0 8px 25px rgba(59, 130, 246, 0.3)',
-                    textTransform: 'none',
-                    transition: 'all 0.3s ease-in-out'
-                  }}
-                  onClick={() => setSignupOpen(true)}
-                  endIcon={<ArrowForward />}
-                >
-                  Get Started Now
-                </Button>
-                <Button
-                  variant="outlined"
-                  size="large"
-                  sx={{ 
-                    color: 'white', 
-                    borderColor: 'white',
-                    borderWidth: 2,
-                    px: { xs: 4, md: 6 },
-                    py: { xs: 2, md: 2.5 },
-                    '&:hover': { 
-                      borderColor: 'white', 
-                      bgcolor: 'rgba(255,255,255,0.1)',
-                      borderWidth: 2
-                    },
-                    fontWeight: 600,
-                    fontSize: { xs: '1rem', md: '1.125rem' },
-                    borderRadius: 3,
-                    textTransform: 'none'
-                  }}
-                  onClick={() => navigate('/features')}
-                >
-                  Learn More
-                </Button>
-              </Stack>
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={3} sx={{ justifyContent: 'center' }}>
+              <Button
+                variant="contained"
+                size="large"
+                sx={{ 
+                  background: 'linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%)',
+                  color: 'white',
+                  px: { xs: 4, md: 6 },
+                  py: { xs: 2, md: 2.5 },
+                  '&:hover': { 
+                    background: 'linear-gradient(135deg, #2563EB 0%, #3B82F6 100%)',
+                    transform: 'translateY(-2px)',
+                    boxShadow: '0 12px 30px rgba(59, 130, 246, 0.4)'
+                  },
+                  fontWeight: 700,
+                  fontSize: { xs: '1rem', md: '1.125rem' },
+                  borderRadius: 3,
+                  boxShadow: '0 8px 25px rgba(59, 130, 246, 0.3)',
+                  textTransform: 'none',
+                  transition: 'all 0.3s ease-in-out'
+                }}
+                onClick={handleNewSchool}
+                endIcon={<ArrowForward />}
+              >
+                Get Started Now
+              </Button>
+              <Button
+                variant="outlined"
+                size="large"
+                sx={{ 
+                  color: 'white', 
+                  borderColor: 'white',
+                  borderWidth: 2,
+                  px: { xs: 4, md: 6 },
+                  py: { xs: 2, md: 2.5 },
+                  '&:hover': { 
+                    borderColor: 'white', 
+                    bgcolor: 'rgba(255,255,255,0.1)',
+                    borderWidth: 2
+                  },
+                  fontWeight: 600,
+                  fontSize: { xs: '1rem', md: '1.125rem' },
+                  borderRadius: 3,
+                  textTransform: 'none'
+                }}
+                onClick={handleExistingUser}
+              >
+                Sign In
+              </Button>
+            </Stack>
           </Box>
         </Container>
       </Box>
@@ -837,7 +649,6 @@ const LandingPage: React.FC = () => {
                     textTransform: 'none',
                     '&:hover': { opacity: 1 }
                   }}
-                  onClick={() => navigate('/features')}
                 >
                   Features
                 </Button>
@@ -849,7 +660,6 @@ const LandingPage: React.FC = () => {
                     textTransform: 'none',
                     '&:hover': { opacity: 1 }
                   }}
-                  onClick={() => navigate('/pricing')}
                 >
                   Pricing
                 </Button>
@@ -861,7 +671,6 @@ const LandingPage: React.FC = () => {
                     textTransform: 'none',
                     '&:hover': { opacity: 1 }
                   }}
-                  onClick={() => navigate('/about')}
                 >
                   About Us
                 </Button>
@@ -882,7 +691,6 @@ const LandingPage: React.FC = () => {
                     textTransform: 'none',
                     '&:hover': { opacity: 1 }
                   }}
-                  onClick={() => navigate('/help')}
                 >
                   Help Center
                 </Button>
@@ -894,7 +702,6 @@ const LandingPage: React.FC = () => {
                     textTransform: 'none',
                     '&:hover': { opacity: 1 }
                   }}
-                  onClick={() => navigate('/contact')}
                 >
                   Contact Us
                 </Button>
@@ -906,7 +713,6 @@ const LandingPage: React.FC = () => {
                     textTransform: 'none',
                     '&:hover': { opacity: 1 }
                   }}
-                  onClick={() => navigate('/docs')}
                 >
                   Documentation
                 </Button>
@@ -927,7 +733,6 @@ const LandingPage: React.FC = () => {
                     textTransform: 'none',
                     '&:hover': { opacity: 1 }
                   }}
-                  onClick={() => navigate('/privacy')}
                 >
                   Privacy Policy
                 </Button>
@@ -939,7 +744,6 @@ const LandingPage: React.FC = () => {
                     textTransform: 'none',
                     '&:hover': { opacity: 1 }
                   }}
-                  onClick={() => navigate('/terms')}
                 >
                   Terms of Service
                 </Button>
@@ -951,19 +755,12 @@ const LandingPage: React.FC = () => {
           
           <Box sx={{ 
             display: 'flex', 
-            justifyContent: 'space-between', 
-            alignItems: 'center',
-            flexWrap: { xs: 'wrap', sm: 'nowrap' },
-            gap: { xs: 3, md: 4 }
+            justifyContent: 'center', 
+            alignItems: 'center'
           }}>
             <Typography variant="body2" sx={{ opacity: 0.7 }}>
               © 2024 VidyaHive. All rights reserved.
             </Typography>
-            <Box sx={{ display: 'flex', gap: { xs: 2, md: 3 } }}>
-              <Typography variant="body2" sx={{ opacity: 0.7 }}>
-                Made with ❤️ for education
-              </Typography>
-            </Box>
           </Box>
         </Container>
       </Box>
@@ -1005,11 +802,16 @@ const LandingPage: React.FC = () => {
                 <Card
                   sx={{
                     p: 3,
+                    height: 120,
                     textAlign: 'center',
                     cursor: 'pointer',
                     transition: 'all 0.3s ease-in-out',
                     border: '2px solid transparent',
                     bgcolor: 'background.paper',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'center',
+                    alignItems: 'center',
                     '&:hover': {
                       borderColor: role.color,
                       transform: 'translateY(-4px)',
@@ -1030,290 +832,6 @@ const LandingPage: React.FC = () => {
             ))}
           </Box>
         </DialogContent>
-      </Dialog>
-
-      {/* Login Dialog */}
-      <Dialog open={loginOpen} onClose={() => setLoginOpen(false)} maxWidth="sm" fullWidth>
-        <DialogTitle>
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Typography variant="h6" fontWeight="bold">
-              Welcome Back
-            </Typography>
-            <IconButton onClick={() => setLoginOpen(false)}>
-              <Close />
-            </IconButton>
-          </Box>
-        </DialogTitle>
-        <DialogContent>
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-            Sign in to access your VidyaHive dashboard
-          </Typography>
-          <TextField
-            fullWidth
-            label="Email"
-            type="email"
-            margin="normal"
-            variant="outlined"
-            value={loginForm.email}
-            onChange={(e) => handleLoginInputChange('email', e.target.value)}
-            disabled={loginLoading}
-          />
-          <TextField
-            fullWidth
-            label="Password"
-            type="password"
-            margin="normal"
-            variant="outlined"
-            value={loginForm.password}
-            onChange={(e) => handleLoginInputChange('password', e.target.value)}
-            disabled={loginLoading}
-          />
-        </DialogContent>
-        <DialogActions sx={{ p: 3 }}>
-          <Button 
-            onClick={() => setLoginOpen(false)}
-            disabled={loginLoading}
-          >
-            Cancel
-          </Button>
-          <Button
-            variant="contained"
-            onClick={handleLoginSubmit}
-            disabled={loginLoading || !loginForm.email || !loginForm.password}
-            sx={{ px: 4 }}
-          >
-            {loginLoading ? 'Signing In...' : 'Sign In'}
-          </Button>
-        </DialogActions>
-      </Dialog>
-
-      {/* Get Started Dialog */}
-      <Dialog open={signupOpen} onClose={() => setSignupOpen(false)} maxWidth="md" fullWidth>
-        <DialogTitle>
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Typography variant="h5" fontWeight="bold" sx={{ color: '#2F80ED' }}>
-              Get Started with VidyaHive
-            </Typography>
-            <IconButton onClick={() => setSignupOpen(false)}>
-              <Close />
-            </IconButton>
-          </Box>
-        </DialogTitle>
-        <DialogContent>
-          <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
-            Choose how you'd like to experience VidyaHive and transform your school management
-          </Typography>
-          
-          {/* Options Grid */}
-          <Box sx={{ 
-            display: 'grid', 
-            gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
-            gap: 3,
-            mb: 4
-          }}>
-            {/* Live Demo Option */}
-            <Card sx={{ 
-              p: 3, 
-              textAlign: 'center',
-              cursor: 'pointer',
-              border: '2px solid transparent',
-              transition: 'all 0.2s',
-              '&:hover': {
-                borderColor: '#1E40AF',
-                transform: 'translateY(-2px)',
-                boxShadow: '0 8px 25px rgba(30, 64, 175, 0.15)'
-              }
-            }}>
-              <Box sx={{
-                width: 60,
-                height: 60,
-                borderRadius: '50%',
-                bgcolor: '#2F80ED',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                mx: 'auto',
-                mb: 2
-              }}>
-                <PlayArrow sx={{ fontSize: 30, color: 'white' }} />
-              </Box>
-              <Typography variant="h6" fontWeight="bold" gutterBottom>
-                Live Demo
-              </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-                Experience VidyaHive in action with a guided tour
-              </Typography>
-              <Button
-                variant="contained"
-                size="small"
-                sx={{ 
-                  bgcolor: '#1E40AF',
-                  '&:hover': { bgcolor: '#1E3A8A' }
-                }}
-              >
-                Start Demo
-              </Button>
-            </Card>
-
-            {/* Sign Up Option */}
-            <Card sx={{ 
-              p: 3, 
-              textAlign: 'center',
-              cursor: 'pointer',
-              border: '2px solid transparent',
-              transition: 'all 0.2s',
-              '&:hover': {
-                borderColor: '#1E40AF',
-                transform: 'translateY(-2px)',
-                boxShadow: '0 8px 25px rgba(30, 64, 175, 0.15)'
-              }
-            }}>
-              <Box sx={{
-                width: 60,
-                height: 60,
-                borderRadius: '50%',
-                bgcolor: '#3B82F6',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                mx: 'auto',
-                mb: 2
-              }}>
-                <School sx={{ fontSize: 30, color: 'white' }} />
-              </Box>
-              <Typography variant="h6" fontWeight="bold" gutterBottom>
-                Sign Up
-              </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-                Create your school account and start managing
-              </Typography>
-              <Button
-                variant="contained"
-                size="small"
-                sx={{ 
-                  bgcolor: '#3B82F6',
-                  '&:hover': { bgcolor: '#2563EB' }
-                }}
-              >
-                Create Account
-              </Button>
-            </Card>
-
-            {/* Request Trial Option */}
-            <Card sx={{ 
-              p: 3, 
-              textAlign: 'center',
-              cursor: 'pointer',
-              border: '2px solid transparent',
-              transition: 'all 0.2s',
-              '&:hover': {
-                borderColor: '#1E40AF',
-                transform: 'translateY(-2px)',
-                boxShadow: '0 8px 25px rgba(30, 64, 175, 0.15)'
-              }
-            }}>
-              <Box sx={{
-                width: 60,
-                height: 60,
-                borderRadius: '50%',
-                bgcolor: '#3B82F6',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                mx: 'auto',
-                mb: 2
-              }}>
-                <CalendarToday sx={{ fontSize: 30, color: 'white' }} />
-              </Box>
-              <Typography variant="h6" fontWeight="bold" gutterBottom>
-                Request Trial
-              </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-                Get a free trial with personalized setup
-              </Typography>
-              <Button
-                variant="contained"
-                size="small"
-                sx={{ 
-                  bgcolor: '#3B82F6',
-                  '&:hover': { bgcolor: '#2563EB' }
-                }}
-                onClick={() => {
-                  // Show the form below
-                }}
-              >
-                Request Trial
-              </Button>
-            </Card>
-          </Box>
-
-          <Divider sx={{ my: 3 }} />
-          
-          <Typography variant="h6" fontWeight="bold" sx={{ mb: 3, color: '#1E40AF' }}>
-            Request Free Trial
-          </Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-            Fill in your school details and we'll set up your free trial
-          </Typography>
-          <TextField
-            fullWidth
-            label="School Name"
-            margin="normal"
-            variant="outlined"
-            value={demoForm.schoolName}
-            onChange={(e) => handleDemoInputChange('schoolName', e.target.value)}
-            disabled={demoLoading}
-            required
-          />
-          <TextField
-            fullWidth
-            label="Email"
-            type="email"
-            margin="normal"
-            variant="outlined"
-            value={demoForm.email}
-            onChange={(e) => handleDemoInputChange('email', e.target.value)}
-            disabled={demoLoading}
-            required
-          />
-          <TextField
-            fullWidth
-            label="Phone Number"
-            margin="normal"
-            variant="outlined"
-            value={demoForm.phoneNumber}
-            onChange={(e) => handleDemoInputChange('phoneNumber', e.target.value)}
-            disabled={demoLoading}
-            required
-          />
-          <TextField
-            fullWidth
-            label="Affiliated Board"
-            margin="normal"
-            variant="outlined"
-            value={demoForm.affiliatedBoard}
-            onChange={(e) => handleDemoInputChange('affiliatedBoard', e.target.value)}
-            disabled={demoLoading}
-            placeholder="e.g., CBSE, ICSE, State Board"
-            required
-          />
-        </DialogContent>
-        <DialogActions sx={{ p: 3 }}>
-          <Button 
-            onClick={() => setSignupOpen(false)}
-            disabled={demoLoading}
-          >
-            Cancel
-          </Button>
-          <Button
-            variant="contained"
-            onClick={handleDemoSubmit}
-            disabled={demoLoading || !demoForm.schoolName || !demoForm.email || !demoForm.phoneNumber || !demoForm.affiliatedBoard}
-            sx={{ px: 4 }}
-          >
-            {demoLoading ? 'Submitting...' : 'Request Demo'}
-          </Button>
-        </DialogActions>
       </Dialog>
     </Box>
   );

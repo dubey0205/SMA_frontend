@@ -224,7 +224,7 @@ const UserManagement: React.FC = () => {
   };
 
   return (
-    <Box sx={{ p: 3 }}>
+    <Box sx={{ p: { xs: 2, md: 1 }, width: '100%', maxWidth: '100%', overflow: 'hidden' }}>
       <Box sx={{ mb: 4 }}>
         <Typography variant="h4" component="h1" gutterBottom fontWeight="bold">
           User Management
@@ -234,8 +234,8 @@ const UserManagement: React.FC = () => {
         </Typography>
       </Box>
 
-      <Card>
-        <CardContent>
+      <Card sx={{ width: '100%', maxWidth: '100%' }}>
+        <CardContent sx={{ p: { xs: 2, md: 3 } }}>
           <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
             <Tabs value={tabValue} onChange={handleTabChange} aria-label="user management tabs">
               <Tab label="All Users" />
@@ -246,7 +246,14 @@ const UserManagement: React.FC = () => {
           </Box>
 
           {/* Search and Filter Bar */}
-          <Box sx={{ display: 'flex', gap: 2, mb: 3, mt: 2 }}>
+          <Box sx={{ 
+            display: 'flex', 
+            gap: 2, 
+            mb: 3, 
+            mt: 2,
+            flexDirection: { xs: 'column', sm: 'row' },
+            alignItems: { xs: 'stretch', sm: 'center' }
+          }}>
             <TextField
               placeholder="Search users..."
               value={searchTerm}
@@ -254,9 +261,9 @@ const UserManagement: React.FC = () => {
               InputProps={{
                 startAdornment: <Search sx={{ mr: 1, color: 'text.secondary' }} />,
               }}
-              sx={{ flexGrow: 1 }}
+              sx={{ flexGrow: 1, minWidth: { xs: '100%', sm: 200 } }}
             />
-            <FormControl sx={{ minWidth: 120 }}>
+            <FormControl sx={{ minWidth: { xs: '100%', sm: 120 } }}>
               <InputLabel>Filter by Role</InputLabel>
               <Select
                 value={filterRole}
@@ -274,7 +281,10 @@ const UserManagement: React.FC = () => {
               variant="contained"
               startIcon={<Add />}
               onClick={handleAddUser}
-              sx={{ px: 3 }}
+              sx={{ 
+                px: 3,
+                minWidth: { xs: '100%', sm: 'auto' }
+              }}
             >
               Add User
             </Button>
@@ -327,8 +337,12 @@ interface UserTableProps {
 
 const UserTable: React.FC<UserTableProps> = ({ users, onEdit, onDelete }) => {
   return (
-    <TableContainer component={Paper} sx={{ maxHeight: 600 }}>
-      <Table stickyHeader>
+    <TableContainer component={Paper} sx={{ 
+      maxHeight: 600,
+      width: '100%',
+      overflowX: 'auto'
+    }}>
+      <Table stickyHeader sx={{ minWidth: 800 }}>
         <TableHead>
           <TableRow>
             <TableCell>User</TableCell>

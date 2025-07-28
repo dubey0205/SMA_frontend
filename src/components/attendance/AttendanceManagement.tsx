@@ -43,6 +43,65 @@ const AttendanceManagement: React.FC = () => {
   const [openHistoryDialog, setOpenHistoryDialog] = useState(false);
   const [saving, setSaving] = useState(false);
 
+  // Mock attendance history data
+  const attendanceHistory = [
+    {
+      id: '1',
+      date: '2024-01-15',
+      class: 'Grade 10A',
+      totalStudents: 32,
+      present: 28,
+      absent: 2,
+      late: 1,
+      excused: 1,
+      attendanceRate: 87.5,
+    },
+    {
+      id: '2',
+      date: '2024-01-14',
+      class: 'Grade 10A',
+      totalStudents: 32,
+      present: 30,
+      absent: 1,
+      late: 0,
+      excused: 1,
+      attendanceRate: 93.8,
+    },
+    {
+      id: '3',
+      date: '2024-01-13',
+      class: 'Grade 10A',
+      totalStudents: 32,
+      present: 29,
+      absent: 2,
+      late: 1,
+      excused: 0,
+      attendanceRate: 90.6,
+    },
+    {
+      id: '4',
+      date: '2024-01-12',
+      class: 'Grade 10A',
+      totalStudents: 32,
+      present: 31,
+      absent: 0,
+      late: 1,
+      excused: 0,
+      attendanceRate: 96.9,
+    },
+    {
+      id: '5',
+      date: '2024-01-11',
+      class: 'Grade 10A',
+      totalStudents: 32,
+      present: 27,
+      absent: 3,
+      late: 2,
+      excused: 0,
+      attendanceRate: 84.4,
+    },
+  ];
+
   // Mock data
   const classes = [
     { id: '1', name: 'Grade 10A', teacher: 'Sarah Johnson' },
@@ -101,6 +160,40 @@ const AttendanceManagement: React.FC = () => {
       address: '789 Pine Rd, Village',
       emergencyContact: '+1-555-0789',
       avatar: 'SW',
+    },
+    {
+      id: '4',
+      email: 'alex.chen@school.com',
+      firstName: 'Alex',
+      lastName: 'Chen',
+      role: 'student' as any,
+      isActive: true,
+      createdAt: '2024-01-18T10:00:00Z',
+      studentId: 'STU004',
+      grade: 'Grade 10',
+      section: 'A',
+      parentId: 'PAR004',
+      dateOfBirth: '2008-11-05',
+      address: '321 Elm St, City',
+      emergencyContact: '+1-555-0321',
+      avatar: 'AC',
+    },
+    {
+      id: '5',
+      email: 'lisa.garcia@school.com',
+      firstName: 'Lisa',
+      lastName: 'Garcia',
+      role: 'student' as any,
+      isActive: true,
+      createdAt: '2024-01-22T10:00:00Z',
+      studentId: 'STU005',
+      grade: 'Grade 10',
+      section: 'A',
+      parentId: 'PAR005',
+      dateOfBirth: '2008-07-12',
+      address: '654 Maple Dr, Town',
+      emergencyContact: '+1-555-0654',
+      avatar: 'LG',
     },
   ];
 
@@ -366,17 +459,134 @@ const AttendanceManagement: React.FC = () => {
       )}
 
       {/* Attendance History Dialog */}
-      <Dialog open={openHistoryDialog} onClose={() => setOpenHistoryDialog(false)} maxWidth="md" fullWidth>
+      <Dialog open={openHistoryDialog} onClose={() => setOpenHistoryDialog(false)} maxWidth="lg" fullWidth>
         <DialogTitle>
-          <Box sx={{ display: 'flex', alignItems: 'center' }}>
-            <History sx={{ mr: 1 }} />
-            Attendance History
+          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <Box sx={{ display: 'flex', alignItems: 'center' }}>
+              <History sx={{ mr: 1 }} />
+              <Typography variant="h6">Attendance History</Typography>
+            </Box>
+            <Typography variant="body2" color="text.secondary">
+              Grade 10A - Last 5 Days
+            </Typography>
           </Box>
         </DialogTitle>
         <DialogContent>
-          <Typography variant="body1" color="text.secondary">
-            Attendance history feature will be implemented here.
-          </Typography>
+          <TableContainer>
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableCell>Date</TableCell>
+                  <TableCell>Class</TableCell>
+                  <TableCell align="center">Total Students</TableCell>
+                  <TableCell align="center">Present</TableCell>
+                  <TableCell align="center">Absent</TableCell>
+                  <TableCell align="center">Late</TableCell>
+                  <TableCell align="center">Excused</TableCell>
+                  <TableCell align="center">Attendance Rate</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {attendanceHistory.map((record) => (
+                  <TableRow key={record.id} hover>
+                    <TableCell>
+                      <Typography variant="body2" fontWeight="bold">
+                        {new Date(record.date).toLocaleDateString()}
+                      </Typography>
+                    </TableCell>
+                    <TableCell>
+                      <Typography variant="body2">
+                        {record.class}
+                      </Typography>
+                    </TableCell>
+                    <TableCell align="center">
+                      <Typography variant="body2" fontWeight="bold">
+                        {record.totalStudents}
+                      </Typography>
+                    </TableCell>
+                    <TableCell align="center">
+                      <Chip
+                        label={record.present}
+                        size="small"
+                        color="success"
+                        variant="outlined"
+                      />
+                    </TableCell>
+                    <TableCell align="center">
+                      <Chip
+                        label={record.absent}
+                        size="small"
+                        color="error"
+                        variant="outlined"
+                      />
+                    </TableCell>
+                    <TableCell align="center">
+                      <Chip
+                        label={record.late}
+                        size="small"
+                        color="warning"
+                        variant="outlined"
+                      />
+                    </TableCell>
+                    <TableCell align="center">
+                      <Chip
+                        label={record.excused}
+                        size="small"
+                        color="info"
+                        variant="outlined"
+                      />
+                    </TableCell>
+                    <TableCell align="center">
+                      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <Typography variant="body2" fontWeight="bold" sx={{ mr: 1 }}>
+                          {record.attendanceRate}%
+                        </Typography>
+                        <LinearProgress
+                          variant="determinate"
+                          value={record.attendanceRate}
+                          sx={{ width: 60, height: 6, borderRadius: 3 }}
+                          color={record.attendanceRate >= 90 ? 'success' : record.attendanceRate >= 80 ? 'warning' : 'error'}
+                        />
+                      </Box>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+          
+          {/* Summary Statistics */}
+          <Box sx={{ mt: 3, p: 2, bgcolor: 'grey.50', borderRadius: 2 }}>
+            <Typography variant="h6" fontWeight="bold" gutterBottom>
+              Summary Statistics
+            </Typography>
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3 }}>
+              <Box>
+                <Typography variant="body2" color="text.secondary">Average Attendance Rate</Typography>
+                <Typography variant="h6" fontWeight="bold" color="primary">
+                  {(attendanceHistory.reduce((sum, record) => sum + record.attendanceRate, 0) / attendanceHistory.length).toFixed(1)}%
+                </Typography>
+              </Box>
+              <Box>
+                <Typography variant="body2" color="text.secondary">Total Days</Typography>
+                <Typography variant="h6" fontWeight="bold">
+                  {attendanceHistory.length}
+                </Typography>
+              </Box>
+              <Box>
+                <Typography variant="body2" color="text.secondary">Best Day</Typography>
+                <Typography variant="h6" fontWeight="bold" color="success.main">
+                  {Math.max(...attendanceHistory.map(r => r.attendanceRate))}%
+                </Typography>
+              </Box>
+              <Box>
+                <Typography variant="body2" color="text.secondary">Worst Day</Typography>
+                <Typography variant="h6" fontWeight="bold" color="error.main">
+                  {Math.min(...attendanceHistory.map(r => r.attendanceRate))}%
+                </Typography>
+              </Box>
+            </Box>
+          </Box>
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setOpenHistoryDialog(false)}>Close</Button>

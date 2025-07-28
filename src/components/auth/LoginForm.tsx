@@ -50,9 +50,9 @@ const LoginForm: React.FC = () => {
 
   const onSubmit = async (data: LoginFormData) => {
     setError('');
-    const success = await login(data.email, data.password);
-    if (!success) {
-      setError('Invalid email or password');
+    const result = await login(data.email, data.password);
+    if (!result.success) {
+      setError(result.error || 'Invalid email or password');
     }
   };
 

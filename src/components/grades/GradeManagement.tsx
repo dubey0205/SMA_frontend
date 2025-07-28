@@ -30,10 +30,7 @@ import {
   Add,
   Edit,
   Save,
-  Cancel,
-  Assessment,
   Person,
-  School,
 } from '@mui/icons-material';
 import type { Student } from '../../types';
 
@@ -198,6 +195,7 @@ const GradeManagement: React.FC = () => {
   };
 
   const handleSaveGrade = (gradeData: Partial<Grade>) => {
+    console.log('Saving grade:', gradeData);
     // Simulate saving grade
     setSnackbar({ open: true, message: 'Grade saved successfully', severity: 'success' });
     setOpenDialog(false);
