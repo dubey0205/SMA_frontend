@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Typography, useTheme } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 
 interface VidyaHiveLogoProps {
   size?: 'small' | 'medium' | 'large';
@@ -14,8 +14,6 @@ const VidyaHiveLogo: React.FC<VidyaHiveLogoProps> = ({
   color = 'primary',
   sx = {}
 }) => {
-  const theme = useTheme();
-
   const sizeMap = {
     small: { fontSize: 16, iconSize: 24 },
     medium: { fontSize: 20, iconSize: 32 },

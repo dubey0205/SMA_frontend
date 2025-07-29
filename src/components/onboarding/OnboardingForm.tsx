@@ -9,7 +9,6 @@ import {
   Stepper,
   Step,
   StepLabel,
-  Grid,
   Avatar,
   LinearProgress,
   Alert,

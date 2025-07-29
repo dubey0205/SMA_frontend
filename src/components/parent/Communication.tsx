@@ -25,20 +25,14 @@ import {
   Select,
   MenuItem,
   Badge,
-  Paper,
-  Grid,
 } from '@mui/material';
 import {
   Message,
   Send,
   Notifications,
   Announcement,
-  Person,
-  School,
-  Schedule,
   Close,
   Reply,
-  AttachFile,
 } from '@mui/icons-material';
 
 interface Message {
@@ -188,7 +182,7 @@ const Communication: React.FC = () => {
     { id: '4', name: 'Lisa Wilson', subject: 'English', avatar: 'LW' },
   ];
 
-  const handleTabChange = (event: React.SyntheticEvent, newValue: number) => {
+  const handleTabChange = (_event: React.SyntheticEvent, newValue: number) => {
     setActiveTab(newValue);
   };
 

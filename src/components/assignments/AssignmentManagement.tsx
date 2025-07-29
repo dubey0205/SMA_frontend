@@ -22,28 +22,20 @@ import {
   DialogContent,
   DialogActions,
   IconButton,
-  Avatar,
   Alert,
   Snackbar,
-  TextareaAutosize,
 } from '@mui/material';
 import {
   Add,
   Edit,
   Delete,
   Save,
-  Cancel,
   Assignment,
-  Person,
-  School,
-  CalendarToday,
-  Description,
   Upload,
   Visibility,
 } from '@mui/icons-material';
 import { useAuth } from '../../contexts/AuthContext';
 import { UserRole } from '../../types';
-import type { Student } from '../../types';
 
 interface Assignment {
   id: string;
@@ -227,11 +219,38 @@ const AssignmentManagement: React.FC = () => {
 
   const handleDeleteAssignment = (assignmentId: string) => {
     // Simulate deleting assignment
+    setAssignmentsData(prev => prev.filter(assignment => assignment.id !== assignmentId));
     setSnackbar({ open: true, message: 'Assignment deleted successfully', severity: 'success' });
   };
 
   const handleSaveAssignment = (assignmentData: Partial<Assignment>) => {
     // Simulate saving assignment
+    if (editingAssignment) {
+      setAssignmentsData(prev => 
+        prev.map(assignment => 
+          assignment.id === editingAssignment.id 
+            ? { ...assignment, ...assignmentData }
+            : assignment
+        )
+      );
+    } else {
+      // Add new assignment
+      const newAssignment: Assignment = {
+        id: Date.now().toString(),
+        title: assignmentData.title || '',
+        description: assignmentData.description || '',
+        subject: assignmentData.subject || '',
+        classId: assignmentData.classId || '',
+        className: classes.find(c => c.id === assignmentData.classId)?.name || '',
+        dueDate: assignmentData.dueDate || '',
+        maxScore: assignmentData.maxScore || 0,
+        totalStudents: 0,
+        submittedCount: 0,
+        status: assignmentData.status || 'draft',
+        createdAt: new Date().toISOString(),
+      };
+      setAssignmentsData(prev => [...prev, newAssignment]);
+    }
     setSnackbar({ open: true, message: 'Assignment saved successfully', severity: 'success' });
     setOpenDialog(false);
   };
