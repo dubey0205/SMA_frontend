@@ -32,6 +32,8 @@ import {
   Save,
   Person,
 } from '@mui/icons-material';
+import { useAuth } from '../../contexts/AuthContext';
+import { UserRole } from '../../types';
 import type { Student } from '../../types';
 
 interface Grade {
@@ -48,12 +50,16 @@ interface Grade {
 }
 
 const GradeManagement: React.FC = () => {
+  const { user } = useAuth();
   const [selectedClass, setSelectedClass] = useState('');
   const [selectedSubject, setSelectedSubject] = useState('');
   const [selectedAssignment, setSelectedAssignment] = useState('');
   const [openDialog, setOpenDialog] = useState(false);
   const [editingGrade, setEditingGrade] = useState<Grade | null>(null);
   const [snackbar, setSnackbar] = useState({ open: false, message: '', severity: 'success' as 'success' | 'error' });
+
+  // Check if current user is a student
+  const isStudent = user?.role === UserRole.STUDENT;
 
   // Mock data
   const classes = [
@@ -156,9 +162,66 @@ const GradeManagement: React.FC = () => {
       score: 89,
       date: '2024-01-15',
     },
+    // Grades for Emma Student (student@school.com)
+    {
+      id: '4',
+      studentId: '4',
+      studentName: 'Emma Student',
+      subject: 'Mathematics',
+      assignment: 'Quiz 1',
+      grade: 'A+',
+      percentage: 95,
+      maxScore: 100,
+      score: 95,
+      date: '2024-01-15',
+    },
+    {
+      id: '5',
+      studentId: '4',
+      studentName: 'Emma Student',
+      subject: 'Physics',
+      assignment: 'Midterm Exam',
+      grade: 'A',
+      percentage: 88,
+      maxScore: 100,
+      score: 88,
+      date: '2024-01-10',
+    },
+    {
+      id: '6',
+      studentId: '4',
+      studentName: 'Emma Student',
+      subject: 'English',
+      assignment: 'Essay Assignment',
+      grade: 'A-',
+      percentage: 85,
+      maxScore: 100,
+      score: 85,
+      date: '2024-01-12',
+    },
+    {
+      id: '7',
+      studentId: '4',
+      studentName: 'Emma Student',
+      subject: 'Chemistry',
+      assignment: 'Lab Report',
+      grade: 'B+',
+      percentage: 82,
+      maxScore: 100,
+      score: 82,
+      date: '2024-01-08',
+    },
   ];
 
   const filteredGrades = grades.filter(grade => {
+    // If user is a student, only show their own grades
+    if (isStudent) {
+      const studentName = `${user?.firstName} ${user?.lastName}`;
+      if (grade.studentName !== studentName) {
+        return false;
+      }
+    }
+    
     const matchesClass = !selectedClass || grade.subject === classes.find(c => c.id === selectedClass)?.subject;
     const matchesSubject = !selectedSubject || grade.subject === selectedSubject;
     const matchesAssignment = !selectedAssignment || grade.assignment === selectedAssignment;
@@ -210,81 +273,130 @@ const GradeManagement: React.FC = () => {
     <Box sx={{ p: 3 }}>
       <Box sx={{ mb: 4 }}>
         <Typography variant="h4" component="h1" gutterBottom fontWeight="bold">
-          Grade Management
+          {isStudent ? 'My Grades' : 'Grade Management'}
         </Typography>
         <Typography variant="body1" color="text.secondary">
-          Manage and update student grades for your classes.
+          {isStudent 
+            ? 'View your academic performance and grades across all subjects.'
+            : 'Manage and update student grades for your classes.'
+          }
         </Typography>
       </Box>
 
-      {/* Filters */}
-      <Card sx={{ mb: 3 }}>
-        <CardContent>
-          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3, alignItems: 'center' }}>
-            <Box sx={{ flex: '1 1 250px', minWidth: 0 }}>
-              <FormControl fullWidth>
-                <InputLabel>Select Class</InputLabel>
-                <Select
-                  value={selectedClass}
-                  label="Select Class"
-                  onChange={(e) => setSelectedClass(e.target.value)}
+      {/* Filters - Only show for teachers/admins */}
+      {!isStudent && (
+        <Card sx={{ mb: 3 }}>
+          <CardContent>
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3, alignItems: 'center' }}>
+              <Box sx={{ flex: '1 1 250px', minWidth: 0 }}>
+                <FormControl fullWidth>
+                  <InputLabel>Select Class</InputLabel>
+                  <Select
+                    value={selectedClass}
+                    label="Select Class"
+                    onChange={(e) => setSelectedClass(e.target.value)}
+                  >
+                    <MenuItem value="">All Classes</MenuItem>
+                    {classes.map((cls) => (
+                      <MenuItem key={cls.id} value={cls.id}>
+                        {cls.name} - {cls.subject}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+              </Box>
+              <Box sx={{ flex: '1 1 200px', minWidth: 0 }}>
+                <FormControl fullWidth>
+                  <InputLabel>Subject</InputLabel>
+                  <Select
+                    value={selectedSubject}
+                    label="Subject"
+                    onChange={(e) => setSelectedSubject(e.target.value)}
+                  >
+                    <MenuItem value="">All Subjects</MenuItem>
+                    {subjects.map((subject) => (
+                      <MenuItem key={subject} value={subject}>
+                        {subject}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+              </Box>
+              <Box sx={{ flex: '1 1 200px', minWidth: 0 }}>
+                <FormControl fullWidth>
+                  <InputLabel>Assignment</InputLabel>
+                  <Select
+                    value={selectedAssignment}
+                    label="Assignment"
+                    onChange={(e) => setSelectedAssignment(e.target.value)}
+                  >
+                    <MenuItem value="">All Assignments</MenuItem>
+                    {assignments.map((assignment) => (
+                      <MenuItem key={assignment} value={assignment}>
+                        {assignment}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+              </Box>
+              <Box sx={{ flex: '1 1 150px', minWidth: 0 }}>
+                <Button
+                  variant="contained"
+                  fullWidth
+                  startIcon={<Add />}
+                  onClick={handleAddGrade}
                 >
-                  <MenuItem value="">All Classes</MenuItem>
-                  {classes.map((cls) => (
-                    <MenuItem key={cls.id} value={cls.id}>
-                      {cls.name} - {cls.subject}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
+                  Add Grade
+                </Button>
+              </Box>
             </Box>
-            <Box sx={{ flex: '1 1 200px', minWidth: 0 }}>
-              <FormControl fullWidth>
-                <InputLabel>Subject</InputLabel>
-                <Select
-                  value={selectedSubject}
-                  label="Subject"
-                  onChange={(e) => setSelectedSubject(e.target.value)}
-                >
-                  <MenuItem value="">All Subjects</MenuItem>
-                  {subjects.map((subject) => (
-                    <MenuItem key={subject} value={subject}>
-                      {subject}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Simple filters for students */}
+      {isStudent && (
+        <Card sx={{ mb: 3 }}>
+          <CardContent>
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3, alignItems: 'center' }}>
+              <Box sx={{ flex: '1 1 200px', minWidth: 0 }}>
+                <FormControl fullWidth>
+                  <InputLabel>Subject</InputLabel>
+                  <Select
+                    value={selectedSubject}
+                    label="Subject"
+                    onChange={(e) => setSelectedSubject(e.target.value)}
+                  >
+                    <MenuItem value="">All Subjects</MenuItem>
+                    {subjects.map((subject) => (
+                      <MenuItem key={subject} value={subject}>
+                        {subject}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+              </Box>
+              <Box sx={{ flex: '1 1 200px', minWidth: 0 }}>
+                <FormControl fullWidth>
+                  <InputLabel>Assignment</InputLabel>
+                  <Select
+                    value={selectedAssignment}
+                    label="Assignment"
+                    onChange={(e) => setSelectedAssignment(e.target.value)}
+                  >
+                    <MenuItem value="">All Assignments</MenuItem>
+                    {assignments.map((assignment) => (
+                      <MenuItem key={assignment} value={assignment}>
+                        {assignment}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+              </Box>
             </Box>
-            <Box sx={{ flex: '1 1 200px', minWidth: 0 }}>
-              <FormControl fullWidth>
-                <InputLabel>Assignment</InputLabel>
-                <Select
-                  value={selectedAssignment}
-                  label="Assignment"
-                  onChange={(e) => setSelectedAssignment(e.target.value)}
-                >
-                  <MenuItem value="">All Assignments</MenuItem>
-                  {assignments.map((assignment) => (
-                    <MenuItem key={assignment} value={assignment}>
-                      {assignment}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-            </Box>
-            <Box sx={{ flex: '1 1 150px', minWidth: 0 }}>
-              <Button
-                variant="contained"
-                fullWidth
-                startIcon={<Add />}
-                onClick={handleAddGrade}
-              >
-                Add Grade
-              </Button>
-            </Box>
-          </Box>
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Grades Table */}
       <Card>
@@ -293,29 +405,31 @@ const GradeManagement: React.FC = () => {
             <Table>
               <TableHead>
                 <TableRow>
-                  <TableCell>Student</TableCell>
+                  {!isStudent && <TableCell>Student</TableCell>}
                   <TableCell>Subject</TableCell>
                   <TableCell>Assignment</TableCell>
                   <TableCell>Grade</TableCell>
                   <TableCell>Score</TableCell>
                   <TableCell>Percentage</TableCell>
                   <TableCell>Date</TableCell>
-                  <TableCell>Actions</TableCell>
+                  {!isStudent && <TableCell>Actions</TableCell>}
                 </TableRow>
               </TableHead>
               <TableBody>
                 {filteredGrades.map((grade) => (
                   <TableRow key={grade.id}>
-                    <TableCell>
-                      <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                        <Avatar sx={{ mr: 2, bgcolor: 'primary.main' }}>
-                          <Person />
-                        </Avatar>
-                        <Typography variant="body2" fontWeight="bold">
-                          {grade.studentName}
-                        </Typography>
-                      </Box>
-                    </TableCell>
+                    {!isStudent && (
+                      <TableCell>
+                        <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                          <Avatar sx={{ mr: 2, bgcolor: 'primary.main' }}>
+                            <Person />
+                          </Avatar>
+                          <Typography variant="body2" fontWeight="bold">
+                            {grade.studentName}
+                          </Typography>
+                        </Box>
+                      </TableCell>
+                    )}
                     <TableCell>
                       <Typography variant="body2">{grade.subject}</Typography>
                     </TableCell>
@@ -346,14 +460,16 @@ const GradeManagement: React.FC = () => {
                     <TableCell>
                       <Typography variant="body2">{grade.date}</Typography>
                     </TableCell>
-                    <TableCell>
-                      <IconButton
-                        size="small"
-                        onClick={() => handleEditGrade(grade)}
-                      >
-                        <Edit />
-                      </IconButton>
-                    </TableCell>
+                    {!isStudent && (
+                      <TableCell>
+                        <IconButton
+                          size="small"
+                          onClick={() => handleEditGrade(grade)}
+                        >
+                          <Edit />
+                        </IconButton>
+                      </TableCell>
+                    )}
                   </TableRow>
                 ))}
               </TableBody>

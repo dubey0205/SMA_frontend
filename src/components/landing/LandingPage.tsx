@@ -16,22 +16,11 @@ import {
   Divider,
 } from '@mui/material';
 import {
-  School,
   People,
   Close,
-  Person,
   Group,
-  Book,
-  Business,
   SupervisorAccount,
-  Settings,
   CheckCircle,
-  PlayArrow,
-  Facebook,
-  Twitter,
-  LinkedIn,
-  Instagram,
-  TrendingUp,
   Shield,
   Smartphone,
   Headset,
@@ -42,8 +31,21 @@ import {
   Description as FileText,
   BarChart as BarChart3,
   CalendarToday,
+  AccountBalance,
+  Class,
+  Subject,
+  FamilyRestroom,
+  School as StudentIcon,
+  Engineering,
+  PlayArrow,
+  TrendingUp,
+  Facebook,
+  Twitter,
+  LinkedIn,
+  Instagram,
 } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
+import VidyaHiveLogo from '../common/VidyaHiveLogo';
 
 const LandingPage: React.FC = () => {
   const theme = useTheme();
@@ -64,13 +66,13 @@ const LandingPage: React.FC = () => {
   }, []);
 
   const roles = [
-    { name: 'Academic Owner', icon: <Business sx={{ fontSize: 32, color: '#004170' }} />, color: '#004170' },
-    { name: 'Principal', icon: <SupervisorAccount sx={{ fontSize: 32, color: '#0056B3' }} />, color: '#0056B3' },
-    { name: 'Class Teacher', icon: <Group sx={{ fontSize: 32, color: '#0077CC' }} />, color: '#0077CC' },
-    { name: 'Subject Teacher', icon: <Book sx={{ fontSize: 32, color: '#6B7280' }} />, color: '#6B7280' },
-    { name: 'Parent', icon: <Person sx={{ fontSize: 32, color: '#0056B3' }} />, color: '#0056B3' },
-    { name: 'Student', icon: <School sx={{ fontSize: 32, color: '#0077CC' }} />, color: '#0077CC' },
-    { name: 'Other Staff', icon: <Settings sx={{ fontSize: 32, color: '#9CA3AF' }} />, color: '#9CA3AF' },
+    { name: 'Academic Owner', icon: <AccountBalance sx={{ fontSize: 40, color: '#004170' }} />, color: '#004170' },
+    { name: 'Principal', icon: <SupervisorAccount sx={{ fontSize: 40, color: '#0056B3' }} />, color: '#0056B3' },
+    { name: 'Class Teacher', icon: <Class sx={{ fontSize: 40, color: '#0077CC' }} />, color: '#0077CC' },
+    { name: 'Subject Teacher', icon: <Subject sx={{ fontSize: 40, color: '#6B7280' }} />, color: '#6B7280' },
+    { name: 'Parent', icon: <FamilyRestroom sx={{ fontSize: 40, color: '#0056B3' }} />, color: '#0056B3' },
+    { name: 'Student', icon: <StudentIcon sx={{ fontSize: 40, color: '#0077CC' }} />, color: '#0077CC' },
+    { name: 'Other Staff', icon: <Engineering sx={{ fontSize: 40, color: '#9CA3AF' }} />, color: '#9CA3AF' },
   ];
 
   const features = [
@@ -206,24 +208,16 @@ const LandingPage: React.FC = () => {
             flexWrap: { xs: 'wrap', sm: 'nowrap' },
             gap: 2
           }}>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <Box sx={{
-                width: { xs: 32, md: 40 },
-                height: { xs: 32, md: 40 },
-                bgcolor: '#004170',
-                borderRadius: 2,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}>
-                <Typography sx={{ fontSize: { xs: 16, md: 20 }, color: 'white', fontWeight: 'bold' }}>
-                  VH
-                </Typography>
-              </Box>
-              <Typography variant={isMobile ? 'h6' : 'h5'} fontWeight="bold" sx={{ color: '#1F2937' }}>
-                VidyaHive
-              </Typography>
-            </Box>
+            <VidyaHiveLogo 
+              size="large" 
+              variant="full" 
+              color="dark"
+              sx={{ 
+                cursor: 'pointer',
+                '&:hover': { transform: 'scale(1.05)' },
+                transition: 'transform 0.2s ease-in-out'
+              }}
+            />
             
             {/* Navigation Links - Removed as requested */}
 
@@ -940,21 +934,13 @@ const LandingPage: React.FC = () => {
            }}>
              {/* Column 1: VidyaHive */}
              <Box>
-               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 3 }}>
-                 <Box sx={{
-                   width: 40,
-                   height: 40,
-                   bgcolor: '#004170',
-                   borderRadius: 2,
-                   display: 'flex',
-                   alignItems: 'center',
-                   justifyContent: 'center',
-                 }}>
-                   <School sx={{ fontSize: 20, color: 'white' }} />
-                 </Box>
-                 <Typography variant="h6" fontWeight="bold">
-                   VidyaHive
-                 </Typography>
+               <Box sx={{ mb: 3 }}>
+                 <VidyaHiveLogo 
+                   size="medium" 
+                   variant="full" 
+                   color="white"
+                   sx={{ mb: 1 }}
+                 />
                </Box>
                <Typography variant="body2" sx={{ opacity: 0.7, mb: 4, lineHeight: 1.6 }}>
                  Comprehensive school management solution designed to streamline educational administration and enhance learning outcomes.
@@ -1235,33 +1221,42 @@ const LandingPage: React.FC = () => {
        <Dialog 
          open={roleModalOpen} 
          onClose={() => setRoleModalOpen(false)} 
-         maxWidth="sm" 
+         maxWidth="md" 
          fullWidth
          PaperProps={{
            sx: {
              borderRadius: 3,
-             maxWidth: { xs: '95vw', sm: 600 }
+             maxWidth: { xs: '95vw', sm: 700 },
+             maxHeight: { xs: '85vh', sm: '75vh' }
            }
          }}
        >
-         <DialogTitle>
+         <DialogTitle sx={{ pb: 2, px: 3 }}>
            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-             <Typography variant="h5" fontWeight="bold" sx={{ color: '#004170' }}>
-               Welcome to VidyaHive
-             </Typography>
+             <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+               <VidyaHiveLogo 
+                 size="medium" 
+                 variant="full" 
+                 color="primary"
+               />
+               <Typography variant="h5" fontWeight="bold" sx={{ color: '#004170' }}>
+                 Welcome to VidyaHive
+               </Typography>
+             </Box>
              <IconButton onClick={() => setRoleModalOpen(false)}>
                <Close />
              </IconButton>
            </Box>
          </DialogTitle>
-         <DialogContent>
-           <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
+         <DialogContent sx={{ p: 3, maxHeight: '65vh', overflow: 'hidden' }}>
+           <Typography variant="body1" color="text.secondary" sx={{ mb: 3, textAlign: 'center' }}>
              Please select your role to continue to your dashboard.
            </Typography>
            <Box sx={{ 
              display: 'grid', 
-             gridTemplateColumns: { xs: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
-             gap: 2
+             gridTemplateColumns: { xs: 'repeat(2, 1fr)', sm: 'repeat(3, 1fr)' },
+             gap: 3,
+             height: 'fit-content'
            }}>
              {roles.map((role, index) => (
                <Card
@@ -1292,7 +1287,7 @@ const LandingPage: React.FC = () => {
                  <Box sx={{ mb: 2 }}>
                    {role.icon}
                  </Box>
-                 <Typography variant="body1" fontWeight="600">
+                 <Typography variant="body1" fontWeight="600" sx={{ fontSize: '0.9rem' }}>
                    {role.name}
                  </Typography>
                </Card>

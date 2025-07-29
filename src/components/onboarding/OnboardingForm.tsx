@@ -38,6 +38,7 @@ import { useForm, Controller } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import { useNavigate } from 'react-router-dom';
+import VidyaHiveLogo from '../common/VidyaHiveLogo';
 
 // Validation schemas for each step
 const schoolCodeSchema = yup.object({
@@ -239,7 +240,7 @@ const OnboardingForm: React.FC = () => {
 
   const renderSchoolForm = () => (
     <Box component="form" onSubmit={schoolForm.handleSubmit(handleNext)}>
-      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 4, width: '100%', minHeight: '400px' }}>
+      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, width: '100%' }}>
         <Controller
           name="schoolName"
           control={schoolForm.control}
@@ -251,7 +252,6 @@ const OnboardingForm: React.FC = () => {
               placeholder="Enter your school name (e.g., Greenwood High School)"
               error={!!fieldState.error}
               helperText={fieldState.error?.message || "Enter the official name of your educational institution"}
-              sx={{ minHeight: 80 }}
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
@@ -276,7 +276,6 @@ const OnboardingForm: React.FC = () => {
               rows={3}
               error={!!fieldState.error}
               helperText={fieldState.error?.message || "Include street address, city, state, and postal code"}
-              sx={{ minHeight: 120 }}
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
@@ -305,7 +304,7 @@ const OnboardingForm: React.FC = () => {
                 placeholder="+1 (555) 123-4567"
                 error={!!fieldState.error}
                 helperText={fieldState.error?.message || "Main contact number for the school"}
-                sx={{ minHeight: 80, flex: 1 }}
+                sx={{ flex: 1 }}
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
@@ -329,7 +328,7 @@ const OnboardingForm: React.FC = () => {
                 placeholder="admin@schoolname.edu"
                 error={!!fieldState.error}
                 helperText={fieldState.error?.message || "Primary email address for school communications"}
-                sx={{ minHeight: 80, flex: 1 }}
+                sx={{ flex: 1 }}
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
@@ -353,7 +352,6 @@ const OnboardingForm: React.FC = () => {
               placeholder="e.g., CBSE, ICSE, State Board, International Baccalaureate"
               error={!!fieldState.error}
               helperText={fieldState.error?.message || "Educational board your school is affiliated with"}
-              sx={{ minHeight: 80 }}
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
@@ -713,9 +711,16 @@ const OnboardingForm: React.FC = () => {
         fullWidth
       >
         <DialogTitle>
-          <Typography variant="h6" fontWeight="bold">
-            Request Demo Access
-          </Typography>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+            <VidyaHiveLogo 
+              size="small" 
+              variant="icon" 
+              color="primary"
+            />
+            <Typography variant="h6" fontWeight="bold">
+              Request Demo Access
+            </Typography>
+          </Box>
         </DialogTitle>
         <DialogContent>
           {!demoRequestSuccess ? (
@@ -802,7 +807,12 @@ const OnboardingForm: React.FC = () => {
             </>
           ) : (
             <Box sx={{ textAlign: 'center', py: 2 }}>
-              <CheckCircle sx={{ fontSize: 60, color: 'success.main', mb: 2 }} />
+              <VidyaHiveLogo 
+                size="large" 
+                variant="full" 
+                color="primary"
+                sx={{ mb: 2 }}
+              />
               <Typography variant="h6" gutterBottom fontWeight="bold">
                 Request Submitted!
               </Typography>

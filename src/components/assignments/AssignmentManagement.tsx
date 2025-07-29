@@ -38,7 +38,11 @@ import {
   School,
   CalendarToday,
   Description,
+  Upload,
+  Visibility,
 } from '@mui/icons-material';
+import { useAuth } from '../../contexts/AuthContext';
+import { UserRole } from '../../types';
 import type { Student } from '../../types';
 
 interface Assignment {
@@ -57,12 +61,23 @@ interface Assignment {
 }
 
 const AssignmentManagement: React.FC = () => {
+  const { user } = useAuth();
   const [selectedClass, setSelectedClass] = useState('');
   const [selectedSubject, setSelectedSubject] = useState('');
   const [selectedStatus, setSelectedStatus] = useState('');
   const [openDialog, setOpenDialog] = useState(false);
+  const [openUploadDialog, setOpenUploadDialog] = useState(false);
+  const [selectedAssignment, setSelectedAssignment] = useState<Assignment | null>(null);
   const [editingAssignment, setEditingAssignment] = useState<Assignment | null>(null);
   const [snackbar, setSnackbar] = useState({ open: false, message: '', severity: 'success' as 'success' | 'error' });
+
+  // Check if current user is a student
+  const isStudent = user?.role === UserRole.STUDENT;
+  
+  // Debug logging
+  console.log('Current user:', user);
+  console.log('User role:', user?.role);
+  console.log('Is student:', isStudent);
 
   // Mock data
   const classes = [
@@ -73,7 +88,7 @@ const AssignmentManagement: React.FC = () => {
 
   const subjects = ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'History', 'English'];
 
-  const assignments: Assignment[] = [
+  const initialAssignments: Assignment[] = [
     {
       id: '1',
       title: 'Algebra Quiz',
@@ -116,14 +131,72 @@ const AssignmentManagement: React.FC = () => {
       status: 'completed',
       createdAt: '2024-01-10',
     },
+    // Emma Student's assignments
+    {
+      id: '4',
+      title: 'Mathematics Assignment',
+      description: 'Complete exercises 1-20 from Chapter 5 on quadratic equations.',
+      subject: 'Mathematics',
+      classId: '1',
+      className: 'Grade 10A',
+      dueDate: '2024-02-18',
+      maxScore: 50,
+      totalStudents: 1,
+      submittedCount: 0,
+      status: 'active',
+      createdAt: '2024-01-25',
+    },
+    {
+      id: '5',
+      title: 'English Essay',
+      description: 'Write a 1000-word essay on Shakespeare\'s influence on modern literature.',
+      subject: 'English',
+      classId: '1',
+      className: 'Grade 10A',
+      dueDate: '2024-02-22',
+      maxScore: 75,
+      totalStudents: 1,
+      submittedCount: 1,
+      status: 'completed',
+      createdAt: '2024-01-28',
+    },
+    {
+      id: '6',
+      title: 'Science Project',
+      description: 'Create a presentation on renewable energy sources.',
+      subject: 'Physics',
+      classId: '1',
+      className: 'Grade 10A',
+      dueDate: '2024-02-25',
+      maxScore: 100,
+      totalStudents: 1,
+      submittedCount: 0,
+      status: 'active',
+      createdAt: '2024-01-30',
+    },
   ];
 
-  const filteredAssignments = assignments.filter(assignment => {
+  const [assignmentsData, setAssignmentsData] = useState<Assignment[]>(initialAssignments);
+
+  const filteredAssignments = assignmentsData.filter(assignment => {
+    // If user is a student, only show their assignments (Grade 10A for Emma Student)
+    if (isStudent) {
+      const studentName = `${user?.firstName} ${user?.lastName}`;
+      console.log('Filtering for student:', studentName, 'Assignment class:', assignment.className);
+      if (studentName === 'Emma Student' && assignment.className !== 'Grade 10A') {
+        console.log('Filtering out assignment:', assignment.title, 'for student');
+        return false;
+      }
+    }
+    
     const matchesClass = !selectedClass || assignment.classId === selectedClass;
     const matchesSubject = !selectedSubject || assignment.subject === selectedSubject;
     const matchesStatus = !selectedStatus || assignment.status === selectedStatus;
     return matchesClass && matchesSubject && matchesStatus;
   });
+
+  console.log('Filtered assignments count:', filteredAssignments.length);
+  console.log('Is student view:', isStudent);
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -168,83 +241,168 @@ const AssignmentManagement: React.FC = () => {
     setEditingAssignment(null);
   };
 
+  const handleUploadAssignment = (assignment: Assignment) => {
+    setSelectedAssignment(assignment);
+    setOpenUploadDialog(true);
+  };
+
+  const handleUploadDialogClose = () => {
+    setOpenUploadDialog(false);
+    setSelectedAssignment(null);
+  };
+
+  const handleFileUpload = () => {
+    // Simulate file upload and update assignment status
+    if (selectedAssignment) {
+      // Update the assignment to show as submitted
+      setAssignmentsData(prev => 
+        prev.map(assignment => 
+          assignment.id === selectedAssignment.id 
+            ? { ...assignment, submittedCount: 1 }
+            : assignment
+        )
+      );
+      setSnackbar({ open: true, message: 'Assignment uploaded successfully!', severity: 'success' });
+    }
+    setOpenUploadDialog(false);
+    setSelectedAssignment(null);
+  };
+
+  const handleDeleteSubmission = (assignmentId: string) => {
+    // Simulate deleting submission
+    setAssignmentsData(prev => 
+      prev.map(assignment => 
+        assignment.id === assignmentId 
+          ? { ...assignment, submittedCount: 0 }
+          : assignment
+      )
+    );
+    setSnackbar({ open: true, message: 'Submission deleted successfully!', severity: 'success' });
+  };
+
   return (
     <Box sx={{ p: 3 }}>
       <Box sx={{ mb: 4 }}>
         <Typography variant="h4" component="h1" gutterBottom fontWeight="bold">
-          Assignment Management
+          {isStudent ? 'My Assignments' : 'Assignment Management'}
         </Typography>
         <Typography variant="body1" color="text.secondary">
-          Create and manage assignments for your classes.
+          {isStudent 
+            ? 'View and submit your assignments for all subjects.'
+            : 'Create and manage assignments for your classes.'
+          }
         </Typography>
       </Box>
 
-      {/* Filters */}
-      <Card sx={{ mb: 3 }}>
-        <CardContent>
-          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3, alignItems: 'center' }}>
-            <Box sx={{ flex: '1 1 250px', minWidth: 0 }}>
-              <FormControl fullWidth>
-                <InputLabel>Select Class</InputLabel>
-                <Select
-                  value={selectedClass}
-                  label="Select Class"
-                  onChange={(e) => setSelectedClass(e.target.value)}
+      {/* Filters - Only for teachers/admins */}
+      {!isStudent && (
+        <Card sx={{ mb: 3 }}>
+          <CardContent>
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3, alignItems: 'center' }}>
+              <Box sx={{ flex: '1 1 250px', minWidth: 0 }}>
+                <FormControl fullWidth>
+                  <InputLabel>Select Class</InputLabel>
+                  <Select
+                    value={selectedClass}
+                    label="Select Class"
+                    onChange={(e) => setSelectedClass(e.target.value)}
+                  >
+                    <MenuItem value="">All Classes</MenuItem>
+                    {classes.map((cls) => (
+                      <MenuItem key={cls.id} value={cls.id}>
+                        {cls.name} - {cls.subject}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+              </Box>
+              <Box sx={{ flex: '1 1 200px', minWidth: 0 }}>
+                <FormControl fullWidth>
+                  <InputLabel>Subject</InputLabel>
+                  <Select
+                    value={selectedSubject}
+                    label="Subject"
+                    onChange={(e) => setSelectedSubject(e.target.value)}
+                  >
+                    <MenuItem value="">All Subjects</MenuItem>
+                    {subjects.map((subject) => (
+                      <MenuItem key={subject} value={subject}>
+                        {subject}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+              </Box>
+              <Box sx={{ flex: '1 1 200px', minWidth: 0 }}>
+                <FormControl fullWidth>
+                  <InputLabel>Status</InputLabel>
+                  <Select
+                    value={selectedStatus}
+                    label="Status"
+                    onChange={(e) => setSelectedStatus(e.target.value)}
+                  >
+                    <MenuItem value="">All Status</MenuItem>
+                    <MenuItem value="active">Active</MenuItem>
+                    <MenuItem value="completed">Completed</MenuItem>
+                    <MenuItem value="draft">Draft</MenuItem>
+                  </Select>
+                </FormControl>
+              </Box>
+              <Box sx={{ flex: '1 1 150px', minWidth: 0 }}>
+                <Button
+                  variant="contained"
+                  fullWidth
+                  startIcon={<Add />}
+                  onClick={handleAddAssignment}
                 >
-                  <MenuItem value="">All Classes</MenuItem>
-                  {classes.map((cls) => (
-                    <MenuItem key={cls.id} value={cls.id}>
-                      {cls.name} - {cls.subject}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
+                  Add Assignment
+                </Button>
+              </Box>
             </Box>
-            <Box sx={{ flex: '1 1 200px', minWidth: 0 }}>
-              <FormControl fullWidth>
-                <InputLabel>Subject</InputLabel>
-                <Select
-                  value={selectedSubject}
-                  label="Subject"
-                  onChange={(e) => setSelectedSubject(e.target.value)}
-                >
-                  <MenuItem value="">All Subjects</MenuItem>
-                  {subjects.map((subject) => (
-                    <MenuItem key={subject} value={subject}>
-                      {subject}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Simple filters for students */}
+      {isStudent && (
+        <Card sx={{ mb: 3 }}>
+          <CardContent>
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3, alignItems: 'center' }}>
+              <Box sx={{ flex: '1 1 200px', minWidth: 0 }}>
+                <FormControl fullWidth>
+                  <InputLabel>Subject</InputLabel>
+                  <Select
+                    value={selectedSubject}
+                    label="Subject"
+                    onChange={(e) => setSelectedSubject(e.target.value)}
+                  >
+                    <MenuItem value="">All Subjects</MenuItem>
+                    {subjects.map((subject) => (
+                      <MenuItem key={subject} value={subject}>
+                        {subject}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+              </Box>
+              <Box sx={{ flex: '1 1 200px', minWidth: 0 }}>
+                <FormControl fullWidth>
+                  <InputLabel>Status</InputLabel>
+                  <Select
+                    value={selectedStatus}
+                    label="Status"
+                    onChange={(e) => setSelectedStatus(e.target.value)}
+                  >
+                    <MenuItem value="">All Status</MenuItem>
+                    <MenuItem value="active">Active</MenuItem>
+                    <MenuItem value="completed">Completed</MenuItem>
+                  </Select>
+                </FormControl>
+              </Box>
             </Box>
-            <Box sx={{ flex: '1 1 200px', minWidth: 0 }}>
-              <FormControl fullWidth>
-                <InputLabel>Status</InputLabel>
-                <Select
-                  value={selectedStatus}
-                  label="Status"
-                  onChange={(e) => setSelectedStatus(e.target.value)}
-                >
-                  <MenuItem value="">All Status</MenuItem>
-                  <MenuItem value="active">Active</MenuItem>
-                  <MenuItem value="completed">Completed</MenuItem>
-                  <MenuItem value="draft">Draft</MenuItem>
-                </Select>
-              </FormControl>
-            </Box>
-            <Box sx={{ flex: '1 1 150px', minWidth: 0 }}>
-              <Button
-                variant="contained"
-                fullWidth
-                startIcon={<Add />}
-                onClick={handleAddAssignment}
-              >
-                Add Assignment
-              </Button>
-            </Box>
-          </Box>
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Assignments Table */}
       <Card>
@@ -255,11 +413,12 @@ const AssignmentManagement: React.FC = () => {
                 <TableRow>
                   <TableCell>Title</TableCell>
                   <TableCell>Subject</TableCell>
-                  <TableCell>Class</TableCell>
+                  {!isStudent && <TableCell>Class</TableCell>}
                   <TableCell>Due Date</TableCell>
                   <TableCell>Max Score</TableCell>
-                  <TableCell>Submissions</TableCell>
-                  <TableCell>Status</TableCell>
+                  {!isStudent && <TableCell>Submissions</TableCell>}
+                  {isStudent && <TableCell>My Status</TableCell>}
+                  {!isStudent && <TableCell>Status</TableCell>}
                   <TableCell>Actions</TableCell>
                 </TableRow>
               </TableHead>
@@ -279,50 +438,117 @@ const AssignmentManagement: React.FC = () => {
                     <TableCell>
                       <Typography variant="body2">{assignment.subject}</Typography>
                     </TableCell>
-                    <TableCell>
-                      <Typography variant="body2">{assignment.className}</Typography>
-                    </TableCell>
+                    {!isStudent && (
+                      <TableCell>
+                        <Typography variant="body2">{assignment.className}</Typography>
+                      </TableCell>
+                    )}
                     <TableCell>
                       <Typography variant="body2">{assignment.dueDate}</Typography>
                     </TableCell>
                     <TableCell>
                       <Typography variant="body2">{assignment.maxScore}</Typography>
                     </TableCell>
-                    <TableCell>
-                      <Box>
-                        <Typography variant="body2">
-                          {assignment.submittedCount}/{assignment.totalStudents}
-                        </Typography>
-                        <Typography variant="caption" color="text.secondary">
-                          {getSubmissionRate(assignment.submittedCount, assignment.totalStudents)}%
-                        </Typography>
-                      </Box>
-                    </TableCell>
-                    <TableCell>
-                      <Chip
-                        label={assignment.status}
-                        size="small"
-                        sx={{
-                          bgcolor: getStatusColor(assignment.status),
-                          color: 'white',
-                          fontWeight: 'bold',
-                        }}
-                      />
-                    </TableCell>
+                    {!isStudent && (
+                      <TableCell>
+                        <Box>
+                          <Typography variant="body2">
+                            {assignment.submittedCount}/{assignment.totalStudents}
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary">
+                            {getSubmissionRate(assignment.submittedCount, assignment.totalStudents)}%
+                          </Typography>
+                        </Box>
+                      </TableCell>
+                    )}
+                    {isStudent && (
+                      <TableCell>
+                        <Chip
+                          label={assignment.submittedCount > 0 ? 'Submitted' : 'Not Submitted'}
+                          size="small"
+                          sx={{
+                            bgcolor: assignment.submittedCount > 0 ? '#10b981' : '#f59e0b',
+                            color: 'white',
+                            fontWeight: 'bold',
+                          }}
+                        />
+                      </TableCell>
+                    )}
+                    {!isStudent && (
+                      <TableCell>
+                        <Chip
+                          label={assignment.status}
+                          size="small"
+                          sx={{
+                            bgcolor: getStatusColor(assignment.status),
+                            color: 'white',
+                            fontWeight: 'bold',
+                          }}
+                        />
+                      </TableCell>
+                    )}
                     <TableCell>
                       <Box sx={{ display: 'flex', gap: 1 }}>
-                        <IconButton
-                          size="small"
-                          onClick={() => handleEditAssignment(assignment)}
-                        >
-                          <Edit />
-                        </IconButton>
-                        <IconButton
-                          size="small"
-                          onClick={() => handleDeleteAssignment(assignment.id)}
-                        >
-                          <Delete />
-                        </IconButton>
+                        {!isStudent ? (
+                          // Teacher actions
+                          <>
+                            <IconButton
+                              size="small"
+                              onClick={() => handleEditAssignment(assignment)}
+                            >
+                              <Edit />
+                            </IconButton>
+                            <IconButton
+                              size="small"
+                              onClick={() => handleDeleteAssignment(assignment.id)}
+                            >
+                              <Delete />
+                            </IconButton>
+                          </>
+                        ) : (
+                          // Student actions
+                          <>
+                            {assignment.submittedCount > 0 ? (
+                              // Submitted assignment - show delete and view
+                              <>
+                                <IconButton
+                                  size="small"
+                                  color="error"
+                                  title="Delete Submission"
+                                  onClick={() => handleDeleteSubmission(assignment.id)}
+                                >
+                                  <Delete />
+                                </IconButton>
+                                <IconButton
+                                  size="small"
+                                  color="success"
+                                  title="View Submission"
+                                >
+                                  <Visibility />
+                                </IconButton>
+                              </>
+                            ) : (
+                              // Not submitted - show upload and view
+                              <>
+                                <IconButton
+                                  size="small"
+                                  color="primary"
+                                  title="Upload Assignment"
+                                  onClick={() => handleUploadAssignment(assignment)}
+                                >
+                                  <Upload />
+                                </IconButton>
+                                <IconButton
+                                  size="small"
+                                  color="info"
+                                  title="View Details"
+                                >
+                                  <Visibility />
+                                </IconButton>
+                              </>
+                            )}
+                          </>
+                        )}
                       </Box>
                     </TableCell>
                   </TableRow>
@@ -423,6 +649,106 @@ const AssignmentManagement: React.FC = () => {
             onClick={() => handleSaveAssignment(editingAssignment || {})}
           >
             Save
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* Upload Assignment Dialog */}
+      <Dialog open={openUploadDialog} onClose={handleUploadDialogClose} maxWidth="sm" fullWidth>
+        <DialogTitle>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+            <Upload sx={{ color: '#004170' }} />
+            <Typography variant="h6" sx={{ color: '#004170' }}>
+              Upload Assignment
+            </Typography>
+          </Box>
+        </DialogTitle>
+        <DialogContent>
+          {selectedAssignment && (
+            <Box sx={{ mt: 2 }}>
+              <Typography variant="h6" gutterBottom>
+                {selectedAssignment.title}
+              </Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+                {selectedAssignment.description}
+              </Typography>
+              
+              <Box sx={{ mb: 3 }}>
+                <Typography variant="body2" fontWeight="bold" gutterBottom>
+                  Assignment Details:
+                </Typography>
+                <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2, mb: 3 }}>
+                  <Box>
+                    <Typography variant="caption" color="text.secondary">Subject</Typography>
+                    <Typography variant="body2">{selectedAssignment.subject}</Typography>
+                  </Box>
+                  <Box>
+                    <Typography variant="caption" color="text.secondary">Due Date</Typography>
+                    <Typography variant="body2">{selectedAssignment.dueDate}</Typography>
+                  </Box>
+                  <Box>
+                    <Typography variant="caption" color="text.secondary">Max Score</Typography>
+                    <Typography variant="body2">{selectedAssignment.maxScore} points</Typography>
+                  </Box>
+                  <Box>
+                    <Typography variant="caption" color="text.secondary">Status</Typography>
+                    <Typography variant="body2">
+                      {selectedAssignment.submittedCount > 0 ? 'Submitted' : 'Not Submitted'}
+                    </Typography>
+                  </Box>
+                </Box>
+              </Box>
+
+              <Box sx={{ mb: 3 }}>
+                <Typography variant="body2" fontWeight="bold" gutterBottom>
+                  Upload Your Work:
+                </Typography>
+                <Box sx={{ 
+                  border: '2px dashed #d1d5db', 
+                  borderRadius: 2, 
+                  p: 3, 
+                  textAlign: 'center',
+                  bgcolor: '#f9fafb',
+                  cursor: 'pointer',
+                  '&:hover': { 
+                    borderColor: '#004170', 
+                    bgcolor: '#f0f9ff' 
+                  }
+                }}>
+                  <Upload sx={{ fontSize: 48, color: '#6b7280', mb: 2 }} />
+                  <Typography variant="body1" gutterBottom>
+                    Click to upload or drag and drop
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    PDF, DOC, DOCX, or ZIP files (Max 10MB)
+                  </Typography>
+                </Box>
+              </Box>
+
+              <Box sx={{ mb: 2 }}>
+                <Typography variant="body2" fontWeight="bold" gutterBottom>
+                  Additional Comments (Optional):
+                </Typography>
+                <TextField
+                  fullWidth
+                  multiline
+                  rows={3}
+                  placeholder="Add any comments or notes about your submission..."
+                  variant="outlined"
+                />
+              </Box>
+            </Box>
+          )}
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleUploadDialogClose}>Cancel</Button>
+          <Button
+            variant="contained"
+            startIcon={<Upload />}
+            onClick={handleFileUpload}
+            sx={{ bgcolor: '#004170', '&:hover': { bgcolor: '#002E4D' } }}
+          >
+            Upload Assignment
           </Button>
         </DialogActions>
       </Dialog>

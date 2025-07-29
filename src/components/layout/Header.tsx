@@ -24,6 +24,7 @@ import {
   LightMode,
 } from '@mui/icons-material';
 import { useAuth } from '../../contexts/AuthContext';
+import VidyaHiveLogo from '../common/VidyaHiveLogo';
 
 interface HeaderProps {
   onSidebarToggle: () => void;
@@ -107,14 +108,22 @@ const Header: React.FC<HeaderProps> = ({ onSidebarToggle, onThemeToggle, isDarkM
           <MenuIcon />
         </IconButton>
 
-        <Typography
-          variant="h6"
-          noWrap
-          component="div"
-          sx={{ flexGrow: 1, fontWeight: 600, color: 'primary.main' }}
-        >
-          School Management System
-        </Typography>
+        <Box sx={{ flexGrow: 1, display: 'flex', alignItems: 'center' }}>
+          <VidyaHiveLogo 
+            size="medium" 
+            variant="full" 
+            color="primary"
+            sx={{ mr: 2 }}
+          />
+          <Typography
+            variant="h6"
+            noWrap
+            component="div"
+            sx={{ fontWeight: 600, color: 'text.secondary' }}
+          >
+            School Management System
+          </Typography>
+        </Box>
 
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           {/* Theme Toggle */}
@@ -218,13 +227,13 @@ const Header: React.FC<HeaderProps> = ({ onSidebarToggle, onThemeToggle, isDarkM
         >
           <Box sx={{ p: 2, borderBottom: '1px solid', borderColor: 'divider' }}>
             <Typography variant="subtitle1" fontWeight="bold">
-              {user?.firstName} {user?.lastName}
+              {user?.firstName || ''} {user?.lastName || ''}
             </Typography>
             <Typography variant="body2" color="text.secondary">
-              {user?.email}
+              {user?.email || ''}
             </Typography>
             <Typography variant="caption" color="primary.main" sx={{ fontWeight: 600 }}>
-              {user?.role?.charAt(0).toUpperCase() + user?.role?.slice(1)}
+              {user?.role ? user.role.charAt(0).toUpperCase() + user.role.slice(1) : ''}
             </Typography>
           </Box>
           <MenuItem onClick={handleMenuClose}>

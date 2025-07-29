@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Box } from '@mui/material';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { UserRole } from './types';
 import Layout from './components/layout/Layout';
 import LandingPage from './components/landing/LandingPage';
 import LoginForm from './components/auth/LoginForm';
@@ -13,6 +14,9 @@ import TeacherList from './components/teachers/TeacherList';
 import Analytics from './components/analytics/Analytics';
 import Settings from './components/settings/Settings';
 import SchoolManagement from './components/school/SchoolManagement';
+import ClassesManagement from './components/school/ClassesManagement';
+import SubjectsManagement from './components/school/SubjectsManagement';
+import ScheduleManagement from './components/school/ScheduleManagement';
 import AttendanceManagement from './components/attendance/AttendanceManagement';
 import ClassList from './components/classes/ClassList';
 import GradeManagement from './components/grades/GradeManagement';
@@ -21,7 +25,19 @@ import ChildrenManagement from './components/parent/ChildrenManagement';
 import PaymentManagement from './components/parent/PaymentManagement';
 import AcademicProgress from './components/parent/AcademicProgress';
 import Communication from './components/parent/Communication';
+import AttendanceView from './components/parent/AttendanceView';
 import './App.css';
+
+// Conditional Attendance Component
+const AttendanceRoute: React.FC = () => {
+  const { user } = useAuth();
+  
+  if (user?.role === UserRole.PARENT) {
+    return <AttendanceView />;
+  }
+  
+  return <AttendanceManagement />;
+};
 
 // Protected Route Component
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -190,7 +206,7 @@ const AppContent: React.FC = () => {
           element={
             <ProtectedRoute>
               <Layout>
-                <SchoolManagement />
+                <ClassesManagement />
               </Layout>
             </ProtectedRoute>
           }
@@ -200,7 +216,7 @@ const AppContent: React.FC = () => {
           element={
             <ProtectedRoute>
               <Layout>
-                <SchoolManagement />
+                <SubjectsManagement />
               </Layout>
             </ProtectedRoute>
           }
@@ -210,7 +226,7 @@ const AppContent: React.FC = () => {
           element={
             <ProtectedRoute>
               <Layout>
-                <SchoolManagement />
+                <ScheduleManagement />
               </Layout>
             </ProtectedRoute>
           }
@@ -231,7 +247,7 @@ const AppContent: React.FC = () => {
           element={
             <ProtectedRoute>
               <Layout>
-                <AttendanceManagement />
+                <AttendanceRoute />
               </Layout>
             </ProtectedRoute>
           }
@@ -252,6 +268,16 @@ const AppContent: React.FC = () => {
             <ProtectedRoute>
               <Layout>
                 <AssignmentManagement />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/schedule"
+          element={
+            <ProtectedRoute>
+              <Layout>
+                <ScheduleManagement />
               </Layout>
             </ProtectedRoute>
           }

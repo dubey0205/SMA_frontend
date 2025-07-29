@@ -36,6 +36,7 @@ import {
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { UserRole } from '../../types';
+import VidyaHiveLogo from '../common/VidyaHiveLogo';
 
 interface SidebarProps {
   open: boolean;
@@ -302,10 +303,12 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle, variant = 'persistent
     >
       <Box sx={{ display: 'flex', alignItems: 'center', p: 2 }}>
         <Box sx={{ flexGrow: 1, display: 'flex', alignItems: 'center' }}>
-          <School sx={{ fontSize: 32, color: 'primary.main', mr: 1 }} />
-          <Typography variant="h6" fontWeight="bold" color="primary.main">
-            SchoolMS
-          </Typography>
+          <VidyaHiveLogo 
+            size="medium" 
+            variant="full" 
+            color="primary"
+            sx={{ mr: 1 }}
+          />
         </Box>
         <IconButton onClick={onToggle}>
           <ChevronLeft />

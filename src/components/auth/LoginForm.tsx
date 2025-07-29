@@ -17,8 +17,8 @@ import {
   VisibilityOff,
   Email,
   Lock,
-  School,
 } from '@mui/icons-material';
+import VidyaHiveLogo from '../common/VidyaHiveLogo';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
@@ -63,25 +63,84 @@ const LoginForm: React.FC = () => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'linear-gradient(135deg, #1e40af 0%, #3b82f6 100%)',
+        background: 'linear-gradient(135deg, #004170 0%, #0056B3 50%, #0077CC 100%)',
+        backgroundSize: '400% 400%',
+        animation: 'gradientShift 8s ease infinite',
         p: 2,
+        position: 'relative',
+        '&::before': {
+          content: '""',
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          background: 'radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 0%, transparent 50%)',
+          pointerEvents: 'none',
+        },
+        '@keyframes gradientShift': {
+          '0%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' },
+          '100%': { backgroundPosition: '0% 50%' },
+        },
       }}
     >
       <Card
         sx={{
-          maxWidth: 400,
+          maxWidth: 450,
           width: '100%',
-          borderRadius: 3,
-          boxShadow: '0 20px 40px rgba(0,0,0,0.1)',
+          borderRadius: 4,
+          boxShadow: '0 25px 50px rgba(0,0,0,0.15), 0 10px 30px rgba(0,0,0,0.1)',
+          backdropFilter: 'blur(10px)',
+          background: 'rgba(255, 255, 255, 0.95)',
+          border: '1px solid rgba(255, 255, 255, 0.2)',
+          transform: 'translateY(0)',
+          transition: 'all 0.3s ease-in-out',
+          '&:hover': {
+            transform: 'translateY(-5px)',
+            boxShadow: '0 35px 70px rgba(0,0,0,0.2), 0 15px 40px rgba(0,0,0,0.15)',
+          },
         }}
       >
-        <CardContent sx={{ p: 4 }}>
-          <Box sx={{ textAlign: 'center', mb: 4 }}>
-            <School sx={{ fontSize: 48, color: 'primary.main', mb: 2 }} />
-            <Typography variant="h4" component="h1" gutterBottom fontWeight="bold">
+        <CardContent sx={{ p: 5 }}>
+          <Box sx={{ textAlign: 'center', mb: 5 }}>
+            <Box sx={{ display: 'flex', justifyContent: 'center', mb: 3 }}>
+              <VidyaHiveLogo 
+                size="large" 
+                variant="full" 
+                color="primary"
+                sx={{ 
+                  transform: 'scale(1)',
+                  transition: 'transform 0.3s ease-in-out',
+                  '&:hover': {
+                    transform: 'scale(1.05)',
+                  },
+                }}
+              />
+            </Box>
+            <Typography 
+              variant="h3" 
+              component="h1" 
+              gutterBottom 
+              fontWeight="bold"
+              sx={{ 
+                background: 'linear-gradient(135deg, #004170 0%, #0056B3 100%)',
+                backgroundClip: 'text',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                mb: 1,
+              }}
+            >
               Welcome Back
             </Typography>
-            <Typography variant="body2" color="text.secondary">
+            <Typography 
+              variant="h6" 
+              color="text.secondary"
+              sx={{ 
+                fontWeight: 400,
+                opacity: 0.8,
+              }}
+            >
               Sign in to your School Management Account
             </Typography>
           </Box>
@@ -101,10 +160,28 @@ const LoginForm: React.FC = () => {
               margin="normal"
               error={!!errors.email}
               helperText={errors.email?.message}
+              sx={{
+                '& .MuiOutlinedInput-root': {
+                  borderRadius: 2,
+                  transition: 'all 0.3s ease-in-out',
+                  '&:hover': {
+                    '& .MuiOutlinedInput-notchedOutline': {
+                      borderColor: '#004170',
+                      borderWidth: 2,
+                    },
+                  },
+                  '&.Mui-focused': {
+                    '& .MuiOutlinedInput-notchedOutline': {
+                      borderColor: '#004170',
+                      borderWidth: 2,
+                    },
+                  },
+                },
+              }}
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <Email color="action" />
+                    <Email sx={{ color: '#004170' }} />
                   </InputAdornment>
                 ),
               }}
@@ -118,10 +195,28 @@ const LoginForm: React.FC = () => {
               margin="normal"
               error={!!errors.password}
               helperText={errors.password?.message}
+              sx={{
+                '& .MuiOutlinedInput-root': {
+                  borderRadius: 2,
+                  transition: 'all 0.3s ease-in-out',
+                  '&:hover': {
+                    '& .MuiOutlinedInput-notchedOutline': {
+                      borderColor: '#004170',
+                      borderWidth: 2,
+                    },
+                  },
+                  '&.Mui-focused': {
+                    '& .MuiOutlinedInput-notchedOutline': {
+                      borderColor: '#004170',
+                      borderWidth: 2,
+                    },
+                  },
+                },
+              }}
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <Lock color="action" />
+                    <Lock sx={{ color: '#004170' }} />
                   </InputAdornment>
                 ),
                 endAdornment: (
@@ -129,6 +224,7 @@ const LoginForm: React.FC = () => {
                     <IconButton
                       onClick={() => setShowPassword(!showPassword)}
                       edge="end"
+                      sx={{ color: '#004170' }}
                     >
                       {showPassword ? <VisibilityOff /> : <Visibility />}
                     </IconButton>
@@ -144,48 +240,109 @@ const LoginForm: React.FC = () => {
               size="large"
               disabled={loading}
               sx={{
-                mt: 3,
-                mb: 2,
-                py: 1.5,
+                mt: 4,
+                mb: 3,
+                py: 2,
                 fontSize: '1.1rem',
                 fontWeight: 600,
+                borderRadius: 2,
+                background: 'linear-gradient(135deg, #004170 0%, #0056B3 100%)',
+                boxShadow: '0 8px 25px rgba(0, 65, 112, 0.3)',
+                transition: 'all 0.3s ease-in-out',
+                '&:hover': {
+                  background: 'linear-gradient(135deg, #002E4D 0%, #004170 100%)',
+                  boxShadow: '0 12px 35px rgba(0, 65, 112, 0.4)',
+                  transform: 'translateY(-2px)',
+                },
+                '&:active': {
+                  transform: 'translateY(0)',
+                },
               }}
             >
               {loading ? <CircularProgress size={24} /> : 'Sign In'}
             </Button>
 
-            <Box sx={{ textAlign: 'center', mt: 2 }}>
-              <Link component={RouterLink} to="/forgot-password" variant="body2" sx={{ textDecoration: 'none' }}>
+            <Box sx={{ textAlign: 'center', mt: 3 }}>
+              <Link 
+                component={RouterLink} 
+                to="/forgot-password" 
+                variant="body2" 
+                sx={{ 
+                  textDecoration: 'none', 
+                  color: '#004170',
+                  fontWeight: 500,
+                  transition: 'all 0.3s ease-in-out',
+                  '&:hover': {
+                    color: '#002E4D',
+                    textDecoration: 'underline',
+                  },
+                }}
+              >
                 Forgot password?
               </Link>
             </Box>
 
-            <Box sx={{ textAlign: 'center', mt: 3 }}>
+            <Box sx={{ textAlign: 'center', mt: 4 }}>
               <Typography variant="body2" color="text.secondary">
                 Don't have an account?{' '}
-                <Link component={RouterLink} to="/onboarding" sx={{ textDecoration: 'none', fontWeight: 600 }}>
+                <Link 
+                  component={RouterLink} 
+                  to="/onboarding" 
+                  sx={{ 
+                    textDecoration: 'none', 
+                    fontWeight: 600, 
+                    color: '#004170',
+                    transition: 'all 0.3s ease-in-out',
+                    '&:hover': {
+                      color: '#002E4D',
+                      textDecoration: 'underline',
+                    },
+                  }}
+                >
                   Sign up
                 </Link>
               </Typography>
             </Box>
           </form>
 
-          <Box sx={{ mt: 4, p: 2, bgcolor: 'grey.50', borderRadius: 2 }}>
-            <Typography variant="body2" color="text.secondary" textAlign="center">
-              <strong>Demo Accounts:</strong>
+          <Box sx={{ 
+            mt: 5, 
+            p: 3, 
+            background: 'linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%)',
+            borderRadius: 3,
+            border: '1px solid rgba(0, 65, 112, 0.1)',
+            boxShadow: '0 4px 15px rgba(0, 0, 0, 0.05)',
+          }}>
+            <Typography 
+              variant="body2" 
+              color="text.secondary" 
+              textAlign="center"
+              sx={{ 
+                fontWeight: 600,
+                color: '#004170',
+                mb: 2,
+              }}
+            >
+              Demo Accounts:
             </Typography>
-            <Typography variant="caption" color="text.secondary" display="block" textAlign="center">
-              admin@school.com / password
-            </Typography>
-            <Typography variant="caption" color="text.secondary" display="block" textAlign="center">
-              teacher@school.com / password
-            </Typography>
-            <Typography variant="caption" color="text.secondary" display="block" textAlign="center">
-              parent@school.com / password
-            </Typography>
-            <Typography variant="caption" color="text.secondary" display="block" textAlign="center">
-              student@school.com / password
-            </Typography>
+            <Box sx={{ 
+              display: 'grid', 
+              gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)' },
+              gap: 1,
+            }}>
+              <Typography variant="caption" color="text.secondary" textAlign="center" sx={{ fontFamily: 'monospace' }}>
+                admin@school.com / password
+              </Typography>
+              <Typography variant="caption" color="text.secondary" textAlign="center" sx={{ fontFamily: 'monospace' }}>
+                teacher@school.com / password
+              </Typography>
+              <Typography variant="caption" color="text.secondary" textAlign="center" sx={{ fontFamily: 'monospace' }}>
+                parent@school.com / password
+              </Typography>
+              <Typography variant="caption" color="text.secondary" textAlign="center" sx={{ fontFamily: 'monospace' }}>
+                student@school.com / password
+              </Typography>
+            </Box>
           </Box>
         </CardContent>
       </Card>

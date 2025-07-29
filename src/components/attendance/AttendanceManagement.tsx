@@ -33,15 +33,21 @@ import {
   Save,
   History,
 } from '@mui/icons-material';
+import { useAuth } from '../../contexts/AuthContext';
+import { UserRole } from '../../types';
 import type { Student } from '../../types';
 import { AttendanceStatus } from '../../types';
 
 const AttendanceManagement: React.FC = () => {
-  const [selectedClass, setSelectedClass] = useState('');
+  const { user } = useAuth();
+  const [selectedClass, setSelectedClass] = useState('1');
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
   const [attendanceData, setAttendanceData] = useState<Record<string, AttendanceStatus>>({});
   const [openHistoryDialog, setOpenHistoryDialog] = useState(false);
   const [saving, setSaving] = useState(false);
+
+  // Check if current user is a student
+  const isStudent = user?.role === UserRole.STUDENT;
 
   // Mock attendance history data
   const attendanceHistory = [
@@ -195,11 +201,39 @@ const AttendanceManagement: React.FC = () => {
       emergencyContact: '+1-555-0654',
       avatar: 'LG',
     },
+    // Emma Student (student@school.com)
+    {
+      id: '6',
+      email: 'student@school.com',
+      firstName: 'Emma',
+      lastName: 'Student',
+      role: 'student' as any,
+      isActive: true,
+      createdAt: '2024-01-15T10:00:00Z',
+      studentId: 'STU006',
+      grade: 'Grade 10',
+      section: 'A',
+      parentId: 'PAR006',
+      dateOfBirth: '2008-03-15',
+      address: '789 Student St, City',
+      emergencyContact: '+1-555-0789',
+      avatar: 'ES',
+    },
   ];
 
-  const filteredStudents = students.filter(student => 
-    selectedClass === '1' || student.grade === 'Grade 10'
-  );
+  const filteredStudents = students.filter(student => {
+    // If user is a student, only show their own attendance
+    if (isStudent) {
+      const studentName = `${user?.firstName} ${user?.lastName}`;
+      const currentStudentName = `${student.firstName} ${student.lastName}`;
+      if (currentStudentName !== studentName) {
+        return false;
+      }
+    }
+    
+    // For teachers, filter by class selection
+    return selectedClass === '1' || student.grade === 'Grade 10';
+  });
 
   const handleAttendanceChange = (studentId: string, status: AttendanceStatus) => {
     setAttendanceData(prev => ({
@@ -246,10 +280,13 @@ const AttendanceManagement: React.FC = () => {
     <Box sx={{ p: 3 }}>
       <Box sx={{ mb: 4 }}>
         <Typography variant="h4" component="h1" gutterBottom fontWeight="bold">
-          Attendance Management
+          {isStudent ? 'My Attendance' : 'Attendance Management'}
         </Typography>
         <Typography variant="body1" color="text.secondary">
-          Mark and manage student attendance for your classes.
+          {isStudent 
+            ? 'View your attendance records and track your school presence.'
+            : 'Mark and manage student attendance for your classes.'
+          }
         </Typography>
       </Box>
 
@@ -257,22 +294,24 @@ const AttendanceManagement: React.FC = () => {
       <Card sx={{ mb: 3 }}>
         <CardContent>
           <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3, alignItems: 'center' }}>
-            <Box sx={{ flex: '1 1 300px', minWidth: 0 }}>
-              <FormControl fullWidth>
-                <InputLabel>Select Class</InputLabel>
-                <Select
-                  value={selectedClass}
-                  label="Select Class"
-                  onChange={(e) => setSelectedClass(e.target.value)}
-                >
-                  {classes.map((cls) => (
-                    <MenuItem key={cls.id} value={cls.id}>
-                      {cls.name} - {cls.teacher}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-            </Box>
+            {!isStudent && (
+              <Box sx={{ flex: '1 1 300px', minWidth: 0 }}>
+                <FormControl fullWidth>
+                  <InputLabel>Select Class</InputLabel>
+                  <Select
+                    value={selectedClass}
+                    label="Select Class"
+                    onChange={(e) => setSelectedClass(e.target.value)}
+                  >
+                    {classes.map((cls) => (
+                      <MenuItem key={cls.id} value={cls.id}>
+                        {cls.name} - {cls.teacher}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+              </Box>
+            )}
             <Box sx={{ flex: '1 1 200px', minWidth: 0 }}>
               <TextField
                 fullWidth
@@ -346,115 +385,170 @@ const AttendanceManagement: React.FC = () => {
             </CardContent>
           </Card>
 
-          {/* Attendance Table */}
-          <Card sx={{ mb: 3 }}>
-            <CardContent>
-              <Typography variant="h6" fontWeight="bold" gutterBottom>
-                Mark Attendance
-              </Typography>
-              <TableContainer>
-                <Table>
-                  <TableHead>
-                    <TableRow>
-                      <TableCell>Student</TableCell>
-                      <TableCell>Student ID</TableCell>
-                      <TableCell>Present</TableCell>
-                      <TableCell>Absent</TableCell>
-                      <TableCell>Late</TableCell>
-                      <TableCell>Excused</TableCell>
-                      <TableCell>Current Status</TableCell>
-                    </TableRow>
-                  </TableHead>
-                  <TableBody>
-                    {filteredStudents.map((student) => (
-                      <TableRow key={student.id}>
-                        <TableCell>
-                          <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                            <Avatar sx={{ mr: 2, bgcolor: 'primary.main' }}>
-                              {student.avatar}
-                            </Avatar>
-                            <Box>
-                              <Typography variant="subtitle2" fontWeight="bold">
-                                {student.firstName} {student.lastName}
-                              </Typography>
-                              <Typography variant="caption" color="text.secondary">
-                                {student.email}
-                              </Typography>
-                            </Box>
-                          </Box>
-                        </TableCell>
-                        <TableCell>
-                          <Typography variant="body2" fontWeight="bold">
-                            {student.studentId}
-                          </Typography>
-                        </TableCell>
-                                                 <TableCell>
-                           <IconButton
-                             onClick={() => handleAttendanceChange(student.id, AttendanceStatus.PRESENT)}
-                             color={attendanceData[student.id] === AttendanceStatus.PRESENT ? 'success' : 'default'}
-                           >
-                             <CheckCircle />
-                           </IconButton>
-                         </TableCell>
-                         <TableCell>
-                           <IconButton
-                             onClick={() => handleAttendanceChange(student.id, AttendanceStatus.ABSENT)}
-                             color={attendanceData[student.id] === AttendanceStatus.ABSENT ? 'error' : 'default'}
-                           >
-                             <Cancel />
-                           </IconButton>
-                         </TableCell>
-                         <TableCell>
-                           <IconButton
-                             onClick={() => handleAttendanceChange(student.id, AttendanceStatus.LATE)}
-                             color={attendanceData[student.id] === AttendanceStatus.LATE ? 'warning' : 'default'}
-                           >
-                             <Schedule />
-                           </IconButton>
-                         </TableCell>
-                         <TableCell>
-                           <IconButton
-                             onClick={() => handleAttendanceChange(student.id, AttendanceStatus.EXCUSED)}
-                             color={attendanceData[student.id] === AttendanceStatus.EXCUSED ? 'info' : 'default'}
-                           >
-                             <Person />
-                           </IconButton>
-                         </TableCell>
-                        <TableCell>
-                          {attendanceData[student.id] ? (
-                            <Chip
-                              label={attendanceData[student.id]}
-                              size="small"
-                              color={getAttendanceColor(attendanceData[student.id])}
-                              icon={getAttendanceIcon(attendanceData[student.id])}
-                            />
-                          ) : (
-                            <Typography variant="body2" color="text.secondary">
-                              Not marked
-                            </Typography>
-                          )}
-                        </TableCell>
+          {/* Attendance Table - Different views for students vs teachers */}
+          {!isStudent ? (
+            // Teacher view - Mark attendance
+            <Card sx={{ mb: 3 }}>
+              <CardContent>
+                <Typography variant="h6" fontWeight="bold" gutterBottom>
+                  Mark Attendance
+                </Typography>
+                <TableContainer>
+                  <Table>
+                    <TableHead>
+                      <TableRow>
+                        <TableCell>Student</TableCell>
+                        <TableCell>Student ID</TableCell>
+                        <TableCell align="center">Present</TableCell>
+                        <TableCell align="center">Absent</TableCell>
+                        <TableCell align="center">Late</TableCell>
+                        <TableCell align="center">Excused</TableCell>
+                        <TableCell>Current Status</TableCell>
                       </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </TableContainer>
-            </CardContent>
-          </Card>
+                    </TableHead>
+                    <TableBody>
+                      {filteredStudents.map((student) => (
+                        <TableRow key={student.id}>
+                          <TableCell>
+                            <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                              <Avatar sx={{ mr: 2, bgcolor: 'primary.main' }}>
+                                {student.avatar}
+                              </Avatar>
+                              <Box>
+                                <Typography variant="subtitle2" fontWeight="bold">
+                                  {student.firstName} {student.lastName}
+                                </Typography>
+                                <Typography variant="caption" color="text.secondary">
+                                  {student.email}
+                                </Typography>
+                              </Box>
+                            </Box>
+                          </TableCell>
+                          <TableCell>
+                            <Typography variant="body2" fontWeight="bold">
+                              {student.studentId}
+                            </Typography>
+                          </TableCell>
+                          <TableCell align="center">
+                            <IconButton
+                              onClick={() => handleAttendanceChange(student.id, AttendanceStatus.PRESENT)}
+                              color={attendanceData[student.id] === AttendanceStatus.PRESENT ? 'success' : 'default'}
+                            >
+                              <CheckCircle />
+                            </IconButton>
+                          </TableCell>
+                          <TableCell align="center">
+                            <IconButton
+                              onClick={() => handleAttendanceChange(student.id, AttendanceStatus.ABSENT)}
+                              color={attendanceData[student.id] === AttendanceStatus.ABSENT ? 'error' : 'default'}
+                            >
+                              <Cancel />
+                            </IconButton>
+                          </TableCell>
+                          <TableCell align="center">
+                            <IconButton
+                              onClick={() => handleAttendanceChange(student.id, AttendanceStatus.LATE)}
+                              color={attendanceData[student.id] === AttendanceStatus.LATE ? 'warning' : 'default'}
+                            >
+                              <Schedule />
+                            </IconButton>
+                          </TableCell>
+                          <TableCell align="center">
+                            <IconButton
+                              onClick={() => handleAttendanceChange(student.id, AttendanceStatus.EXCUSED)}
+                              color={attendanceData[student.id] === AttendanceStatus.EXCUSED ? 'info' : 'default'}
+                            >
+                              <Person />
+                            </IconButton>
+                          </TableCell>
+                          <TableCell>
+                            {attendanceData[student.id] ? (
+                              <Chip
+                                label={attendanceData[student.id]}
+                                size="small"
+                                color={getAttendanceColor(attendanceData[student.id])}
+                                icon={getAttendanceIcon(attendanceData[student.id])}
+                              />
+                            ) : (
+                              <Typography variant="body2" color="text.secondary">
+                                Not marked
+                              </Typography>
+                            )}
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </TableContainer>
+              </CardContent>
+            </Card>
+          ) : (
+            // Student view - View attendance records
+            <Card sx={{ mb: 3 }}>
+              <CardContent>
+                <Typography variant="h6" fontWeight="bold" gutterBottom>
+                  My Attendance Records
+                </Typography>
+                <TableContainer>
+                  <Table>
+                    <TableHead>
+                      <TableRow>
+                        <TableCell>Date</TableCell>
+                        <TableCell>Subject</TableCell>
+                        <TableCell>Status</TableCell>
+                        <TableCell>Remarks</TableCell>
+                      </TableRow>
+                    </TableHead>
+                    <TableBody>
+                      {filteredStudents.map((student) => (
+                        <TableRow key={student.id}>
+                          <TableCell>
+                            <Typography variant="body2" fontWeight="bold">
+                              {selectedDate}
+                            </Typography>
+                          </TableCell>
+                          <TableCell>
+                            <Typography variant="body2">
+                              Mathematics
+                            </Typography>
+                          </TableCell>
+                          <TableCell>
+                            <Chip
+                              label="Present"
+                              size="small"
+                              color="success"
+                              icon={<CheckCircle />}
+                            />
+                          </TableCell>
+                          <TableCell>
+                            <Typography variant="body2" color="text.secondary">
+                              On time
+                            </Typography>
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </TableContainer>
+              </CardContent>
+            </Card>
+          )}
 
-          {/* Save Button */}
-          <Box sx={{ display: 'flex', justifyContent: 'center' }}>
-            <Button
-              variant="contained"
-              size="large"
-              startIcon={<Save />}
-              onClick={handleSaveAttendance}
-              disabled={saving || Object.keys(attendanceData).length === 0}
-              sx={{ px: 4, py: 1.5 }}
-            >
-              {saving ? 'Saving...' : 'Save Attendance'}
-            </Button>
-          </Box>
+          {/* Save Button - Only for teachers */}
+          {!isStudent && (
+            <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+              <Button
+                variant="contained"
+                size="large"
+                startIcon={<Save />}
+                onClick={handleSaveAttendance}
+                disabled={saving || Object.keys(attendanceData).length === 0}
+                sx={{ px: 4, py: 1.5 }}
+              >
+                {saving ? 'Saving...' : 'Save Attendance'}
+              </Button>
+            </Box>
+          )}
         </>
       )}
 
