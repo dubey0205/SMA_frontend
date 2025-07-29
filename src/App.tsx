@@ -313,9 +313,9 @@ const AppContent: React.FC = () => {
 const App: React.FC = () => {
   return (
     <Box sx={{ width: '100%', overflow: 'hidden' }}>
-      <AuthProvider>
-        <AppContent />
-      </AuthProvider>
+    <AuthProvider>
+      <AppContent />
+    </AuthProvider>
     </Box>
   );
 };

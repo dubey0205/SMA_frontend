@@ -6,10 +6,6 @@ import {
   Button,
   Card,
   Avatar,
-  List,
-  ListItem,
-  ListItemIcon,
-  ListItemText,
   useTheme,
   useMediaQuery,
   Dialog,
@@ -22,7 +18,6 @@ import {
 import {
   School,
   People,
-  ArrowForward,
   Close,
   Person,
   Group,
@@ -30,14 +25,23 @@ import {
   Business,
   SupervisorAccount,
   Settings,
-  Dashboard,
-  Notifications,
-  Payment,
-  Assignment,
-  Schedule,
-  Assessment,
   CheckCircle,
-  Star,
+  PlayArrow,
+  Facebook,
+  Twitter,
+  LinkedIn,
+  Instagram,
+  TrendingUp,
+  Shield,
+  Smartphone,
+  Headset,
+  Message,
+  School as GraduationCap,
+  AttachMoney as DollarSign,
+  Assignment as ClipboardCheck,
+  Description as FileText,
+  BarChart as BarChart3,
+  CalendarToday,
 } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 
@@ -60,72 +64,99 @@ const LandingPage: React.FC = () => {
   }, []);
 
   const roles = [
-    { name: 'Academic Owner', icon: <Business sx={{ fontSize: 32, color: '#1E40AF' }} />, color: '#1E40AF' },
-    { name: 'Principal', icon: <SupervisorAccount sx={{ fontSize: 32, color: '#3B82F6' }} />, color: '#3B82F6' },
-    { name: 'Class Teacher', icon: <Group sx={{ fontSize: 32, color: '#60A5FA' }} />, color: '#60A5FA' },
+    { name: 'Academic Owner', icon: <Business sx={{ fontSize: 32, color: '#004170' }} />, color: '#004170' },
+    { name: 'Principal', icon: <SupervisorAccount sx={{ fontSize: 32, color: '#0056B3' }} />, color: '#0056B3' },
+    { name: 'Class Teacher', icon: <Group sx={{ fontSize: 32, color: '#0077CC' }} />, color: '#0077CC' },
     { name: 'Subject Teacher', icon: <Book sx={{ fontSize: 32, color: '#6B7280' }} />, color: '#6B7280' },
-    { name: 'Parent', icon: <Person sx={{ fontSize: 32, color: '#3B82F6' }} />, color: '#3B82F6' },
-    { name: 'Student', icon: <School sx={{ fontSize: 32, color: '#60A5FA' }} />, color: '#60A5FA' },
+    { name: 'Parent', icon: <Person sx={{ fontSize: 32, color: '#0056B3' }} />, color: '#0056B3' },
+    { name: 'Student', icon: <School sx={{ fontSize: 32, color: '#0077CC' }} />, color: '#0077CC' },
     { name: 'Other Staff', icon: <Settings sx={{ fontSize: 32, color: '#9CA3AF' }} />, color: '#9CA3AF' },
   ];
 
   const features = [
     {
-      icon: <Dashboard sx={{ fontSize: 40, color: '#1E40AF' }} />,
-      title: 'Comprehensive Dashboard',
-      description: 'Real-time insights and analytics for informed decision-making',
-      color: '#1E40AF',
+      icon: <GraduationCap sx={{ fontSize: 40, color: 'white' }} />,
+      title: 'Student Portal',
+      description: 'Complete student management with profiles, grades, and progress tracking.',
     },
     {
-      icon: <People sx={{ fontSize: 40, color: '#3B82F6' }} />,
-      title: 'Student Management',
-      description: 'Complete student profiles, attendance tracking, and performance monitoring',
-      color: '#3B82F6',
+      icon: <Group sx={{ fontSize: 40, color: 'white' }} />,
+      title: 'Staff Management',
+      description: 'Comprehensive teacher and staff administration with role-based access.',
     },
     {
-      icon: <Assignment sx={{ fontSize: 40, color: '#60A5FA' }} />,
-      title: 'Assignment Management',
-      description: 'Create, assign, and grade assignments with automated notifications',
-      color: '#60A5FA',
+      icon: <CalendarToday sx={{ fontSize: 40, color: 'white' }} />,
+      title: 'Attendance',
+      description: 'Digital attendance tracking with real-time notifications and reports.',
     },
     {
-      icon: <Schedule sx={{ fontSize: 40, color: '#6B7280' }} />,
-      title: 'Smart Scheduling',
-      description: 'Automated timetable generation and resource allocation',
-      color: '#6B7280',
+      icon: <DollarSign sx={{ fontSize: 40, color: 'white' }} />,
+      title: 'Finance',
+      description: 'Complete financial management including fee collection and expense tracking.',
     },
     {
-      icon: <Payment sx={{ fontSize: 40, color: '#1E40AF' }} />,
-      title: 'Fee Management',
-      description: 'Streamlined fee collection and payment tracking',
-      color: '#1E40AF',
+      icon: <FileText sx={{ fontSize: 40, color: 'white' }} />,
+      title: 'Academic',
+      description: 'Curriculum planning, timetable management, and academic scheduling.',
     },
     {
-      icon: <Notifications sx={{ fontSize: 40, color: '#3B82F6' }} />,
-      title: 'Communication Hub',
-      description: 'Seamless communication between teachers, parents, and students',
-      color: '#3B82F6',
+      icon: <ClipboardCheck sx={{ fontSize: 40, color: 'white' }} />,
+      title: 'Examinations',
+      description: 'Online exam creation, scheduling, and automated result processing.',
+    },
+    {
+      icon: <Message sx={{ fontSize: 40, color: 'white' }} />,
+      title: 'Communication',
+      description: 'Integrated messaging system for seamless school-wide communication.',
+    },
+    {
+      icon: <BarChart3 sx={{ fontSize: 40, color: 'white' }} />,
+      title: 'Reports',
+      description: 'Comprehensive reporting and analytics for informed decision making.',
     },
   ];
 
   const benefits = [
-    'Reduce administrative workload by 70%',
-    'Improve parent-teacher communication by 85%',
-    'Real-time attendance and performance tracking',
-    'Automated report generation and analytics',
-    'Secure data management with regular backups',
-    '24/7 technical support and training',
+    {
+      icon: <Shield sx={{ fontSize: 40, color: 'white' }} />,
+      title: 'Secure & Reliable',
+      description: 'Enterprise-grade security with 99.9% uptime guarantee and regular data backups.',
+    },
+    {
+      icon: <Smartphone sx={{ fontSize: 40, color: 'white' }} />,
+      title: 'Mobile Ready',
+      description: 'Access from anywhere with our responsive design and dedicated mobile apps.',
+    },
+    {
+      icon: <Headset sx={{ fontSize: 40, color: 'white' }} />,
+      title: '24/7 Support',
+      description: 'Round-the-clock customer support with dedicated account managers.',
+    },
   ];
 
-  const stats = [
-    { value: '10,000+', label: 'Active Students' },
-    { value: '500+', label: 'Schools Partnered' },
-    { value: '2,000+', label: 'Teachers' },
-    { value: '99.9%', label: 'Uptime' },
+  const testimonials = [
+    {
+      name: 'Sarah Johnson',
+      title: 'Principal, Greenwood High',
+      avatar: 'SJ',
+      quote: 'VidyaHive has revolutionized how we manage our school. The analytics help us make better decisions, and parents love the communication features.',
+    },
+    {
+      name: 'Michael Chen',
+      title: 'Math Teacher, Lincoln Academy',
+      avatar: 'MC',
+      quote: 'The grade book and assignment tracking features save me hours every week. I can focus more on teaching and less on paperwork.',
+    },
+    {
+      name: 'Emily Rodriguez',
+      title: 'Administrator, Oak Valley School',
+      avatar: 'ER',
+      quote: 'The financial management module has streamlined our fee collection process. We\'ve reduced administrative overhead by 40%.',
+    },
   ];
 
   const handleExistingUser = () => setRoleModalOpen(true);
-  const handleNewSchool = () => navigate('/signup');
+  const handleNewSchool = () => navigate('/onboarding');
 
   const handleRoleSelect = (role: string) => {
     setRoleModalOpen(false);
@@ -160,6 +191,12 @@ const LandingPage: React.FC = () => {
         bgcolor: 'white !important',
         background: 'white !important',
         borderBottom: 'none',
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 1000,
+        boxShadow: isScrolled ? '0 2px 20px rgba(0,0,0,0.1)' : 'none',
       }}>
         <Container maxWidth="xl">
           <Box sx={{ 
@@ -173,18 +210,23 @@ const LandingPage: React.FC = () => {
               <Box sx={{
                 width: { xs: 32, md: 40 },
                 height: { xs: 32, md: 40 },
-                bgcolor: '#1E40AF',
+                bgcolor: '#004170',
                 borderRadius: 2,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
               }}>
-                <School sx={{ fontSize: { xs: 20, md: 24 }, color: 'white' }} />
+                <Typography sx={{ fontSize: { xs: 16, md: 20 }, color: 'white', fontWeight: 'bold' }}>
+                  VH
+                </Typography>
               </Box>
               <Typography variant={isMobile ? 'h6' : 'h5'} fontWeight="bold" sx={{ color: '#1F2937' }}>
                 VidyaHive
               </Typography>
             </Box>
+            
+            {/* Navigation Links - Removed as requested */}
+
             <Box sx={{ display: 'flex', gap: { xs: 1, md: 2 }, flexWrap: 'wrap' }}>
               <Button
                 variant="outlined"
@@ -196,52 +238,51 @@ const LandingPage: React.FC = () => {
                 }}
                 onClick={handleNewSchool}
               >
-                Get Started
+                Sign Up
               </Button>
               <Button
                 variant="contained"
                 size={isMobile ? 'small' : 'medium'}
-                sx={{ bgcolor: '#1E40AF', '&:hover': { bgcolor: '#1E3A8A' } }}
+                sx={{ bgcolor: '#004170', '&:hover': { bgcolor: '#002E4D' } }}
                 onClick={handleExistingUser}
               >
-                Sign In
+                Login
               </Button>
             </Box>
           </Box>
         </Container>
       </Box>
 
-      {/* Hero Section - About Our Application */}
-      <Box className="landing-hero" sx={{
+      {/* Hero Section */}
+      <Box sx={{
+        background: '#004170',
         color: 'white',
-        pt: { xs: 10, md: 18 },
+        pt: { xs: 12, md: 20 },
         pb: { xs: 8, md: 16 },
         px: { xs: 2, md: 4 },
-        position: 'relative',
-        overflow: 'hidden',
+        minHeight: '100vh',
+        display: 'flex',
+        alignItems: 'center',
       }}>
         <Container maxWidth="xl">
           <Box sx={{ 
-            display: 'flex', 
-            flexDirection: { xs: 'column', md: 'row' },
-            gap: { xs: 6, md: 8 },
-            alignItems: 'center',
-            py: { xs: 2, md: 4 }
+            display: 'grid', 
+            gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, 
+            gap: 6, 
+            alignItems: 'center' 
           }}>
-            <Box sx={{ flex: { xs: 'none', md: 1 } }}>
+            <Box>
               <Typography
                 variant={isMobile ? 'h3' : 'h2'}
                 fontWeight="bold"
                 gutterBottom
                 sx={{ 
                   mb: 3,
-                  fontSize: { xs: '2rem', sm: '2.5rem', md: '3rem' },
+                  fontSize: { xs: '2.5rem', sm: '3rem', md: '3.5rem' },
                   lineHeight: 1.2
                 }}
               >
-                Transform Your School
-                <br />
-                Management Experience
+                Transform Your School Management with VidyaHive
               </Typography>
               <Typography
                 variant={isMobile ? 'body1' : 'h6'}
@@ -252,31 +293,29 @@ const LandingPage: React.FC = () => {
                   fontSize: { xs: '1rem', md: '1.125rem' }
                 }}
               >
-                Streamline operations, enhance communication, and boost academic excellence with our comprehensive school management platform designed for modern educational institutions.
+                Comprehensive school management platform designed to streamline operations, enhance communication, and drive academic excellence.
               </Typography>
               <Stack direction={{ xs: 'column', sm: 'row' }} spacing={3} sx={{ flexWrap: 'wrap' }}>
                 <Button
-                  variant="contained"
+                  variant="outlined"
                   size="large"
                   sx={{ 
-                    background: 'linear-gradient(135deg, #1E40AF 0%, #3B82F6 100%)',
-                    color: 'white',
+                    bgcolor: 'white',
+                    color: '#004170',
+                    borderColor: '#004170',
                     px: { xs: 4, md: 6 },
                     py: { xs: 2, md: 2.5 },
                     '&:hover': { 
-                      background: 'linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%)',
-                      transform: 'translateY(-2px)',
-                      boxShadow: '0 12px 30px rgba(30, 64, 175, 0.4)'
+                      bgcolor: '#F9FAFB',
+                      borderColor: '#004170',
                     },
                     fontWeight: 700,
                     fontSize: { xs: '1rem', md: '1.125rem' },
                     borderRadius: 3,
-                    boxShadow: '0 8px 25px rgba(30, 64, 175, 0.3)',
                     textTransform: 'none',
                     transition: 'all 0.3s ease-in-out'
                   }}
                   onClick={handleNewSchool}
-                  endIcon={<ArrowForward />}
                 >
                   Start Free Trial
                 </Button>
@@ -299,542 +338,970 @@ const LandingPage: React.FC = () => {
                     borderRadius: 3,
                     textTransform: 'none'
                   }}
-                  onClick={handleExistingUser}
+                  startIcon={<PlayArrow />}
                 >
-                  Sign In
+                  Watch Demo
                 </Button>
               </Stack>
             </Box>
-            <Box sx={{ flex: { xs: 'none', md: 1 } }}>
+            <Box sx={{ 
+              display: 'flex', 
+              justifyContent: 'center',
+              position: 'relative'
+            }}>
               <Card sx={{
-                bgcolor: 'rgba(255,255,255,0.15)',
-                backdropFilter: 'blur(20px)',
-                border: '1px solid rgba(255,255,255,0.3)',
-                borderRadius: 6,
-                p: 4,
-                maxWidth: 350,
+                bgcolor: '#1F2937',
+                p: 3,
+                borderRadius: 4,
+                maxWidth: 400,
                 width: '100%',
-                textAlign: 'center',
+                position: 'relative',
               }}>
-                <Typography variant="h6" fontWeight="bold" gutterBottom sx={{ color: 'white' }}>
-                  Modern School Management
-                </Typography>
-                <Typography variant="body2" sx={{ color: 'white', opacity: 0.9, mb: 3 }}>
-                  Streamlined operations for educational excellence
-                </Typography>
-                <Box sx={{ display: 'flex', justifyContent: 'center', gap: 3 }}>
-                  <Box sx={{ textAlign: 'center' }}>
-                    <People sx={{ fontSize: 40, color: 'white', mb: 1 }} />
-                    <Typography variant="caption" sx={{ color: 'white', opacity: 0.8 }}>
-                      Students
-                    </Typography>
-                  </Box>
-                  <Box sx={{ textAlign: 'center' }}>
-                    <School sx={{ fontSize: 40, color: 'white', mb: 1 }} />
-                    <Typography variant="caption" sx={{ color: 'white', opacity: 0.8 }}>
-                      Teachers
-                    </Typography>
-                  </Box>
-                  <Box sx={{ textAlign: 'center' }}>
-                    <Assessment sx={{ fontSize: 40, color: 'white', mb: 1 }} />
-                    <Typography variant="caption" sx={{ color: 'white', opacity: 0.8 }}>
-                      Analytics
-                    </Typography>
-                  </Box>
-                </Box>
-              </Card>
-            </Box>
-          </Box>
-        </Container>
-      </Box>
-
-      {/* Analytics Section */}
-      <Box className="landing-stats" sx={{ 
-        py: { xs: 8, md: 12 }, 
-        px: { xs: 2, md: 4 },
-        color: 'white'
-      }}>
-        <Container maxWidth="xl">
-          <Box sx={{ textAlign: 'center', mb: { xs: 6, md: 8 } }}>
-            <Typography variant={isMobile ? 'h4' : 'h3'} fontWeight="bold" gutterBottom>
-              Powerful Analytics & Insights
-            </Typography>
-            <Typography variant={isMobile ? 'body1' : 'h6'} sx={{ opacity: 0.9, maxWidth: 600, mx: 'auto' }}>
-              Make data-driven decisions with comprehensive analytics and real-time insights
-            </Typography>
-          </Box>
-          <Box sx={{ 
-            display: 'grid', 
-            gridTemplateColumns: { xs: 'repeat(2, 1fr)', md: 'repeat(4, 1fr)' },
-            gap: { xs: 4, md: 6 }
-          }}>
-            {stats.map((stat, index) => (
-              <Box key={index} sx={{ textAlign: 'center', p: { xs: 2, md: 3 } }}>
-                <Typography variant={isMobile ? 'h4' : 'h3'} fontWeight="bold" color="white" gutterBottom>
-                  {stat.value}
-                </Typography>
-                <Typography variant={isMobile ? 'body2' : 'body1'} sx={{ color: 'rgba(255,255,255,0.8)' }}>
-                  {stat.label}
-                </Typography>
-              </Box>
-            ))}
-          </Box>
-        </Container>
-      </Box>
-
-      {/* Features Section */}
-      <Box className="landing-features" sx={{ 
-        py: { xs: 12, md: 16 }, 
-        px: { xs: 2, md: 4 }
-      }}>
-        <Container maxWidth="xl">
-          <Box sx={{ textAlign: 'center', mb: { xs: 8, md: 12 } }}>
-            <Typography variant={isMobile ? 'h4' : 'h3'} fontWeight="bold" gutterBottom sx={{ color: '#1F2937' }}>
-              Comprehensive Features We Provide
-            </Typography>
-            <Typography variant={isMobile ? 'body1' : 'h6'} color="text.secondary" sx={{ 
-              maxWidth: 600, 
-              mx: 'auto',
-              fontSize: { xs: '1rem', md: '1.125rem' }
-            }}>
-              Everything you need to manage your school efficiently and effectively
-            </Typography>
-          </Box>
-          <Box sx={{ 
-            display: 'grid', 
-            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
-            gap: 4
-          }}>
-            {features.map((feature, index) => (
-              <Box key={index}>
-                <Card sx={{ 
-                  p: { xs: 4, md: 6 }, 
-                  height: '100%', 
-                  minHeight: { xs: 280, md: 320 },
-                  textAlign: 'center',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  transition: 'transform 0.2s, box-shadow 0.2s',
-                  '&:hover': {
-                    transform: 'translateY(-4px)',
-                    boxShadow: '0 20px 40px rgba(0,0,0,0.1)'
-                  }
-                }}>
-                  <Box sx={{
-                    width: 80,
-                    height: 80,
-                    borderRadius: '50%',
-                    bgcolor: `${feature.color}15`,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    mx: 'auto',
-                    mb: { xs: 3, md: 4 },
-                  }}>
-                    {feature.icon}
-                  </Box>
-                  <Typography variant="h6" fontWeight="bold" gutterBottom sx={{ mb: { xs: 2, md: 3 } }}>
-                    {feature.title}
-                  </Typography>
-                  <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6 }}>
-                    {feature.description}
-                  </Typography>
-                </Card>
-              </Box>
-            ))}
-          </Box>
-        </Container>
-      </Box>
-
-      {/* Why Choose Our Platform Section */}
-      <Box className="why-choose-section" sx={{ 
-        py: { xs: 12, md: 16 }, 
-        px: { xs: 2, md: 4 }
-      }}>
-        <Container maxWidth="xl">
-          <Box sx={{ 
-            display: 'grid', 
-            gridTemplateColumns: { xs: '1fr', md: 'repeat(2, 1fr)' },
-            gap: { xs: 8, md: 12 },
-            alignItems: 'center'
-          }}>
-            <Box sx={{ flex: { xs: 'none', md: 1 } }}>
-              <Typography variant={isMobile ? 'h4' : 'h3'} fontWeight="bold" gutterBottom sx={{ color: '#1F2937' }}>
-                Why Schools Choose{' '}
-                <Box component="span" sx={{ color: '#3B82F6' }}>VidyaHive</Box>
-              </Typography>
-              <List sx={{ mt: 3 }}>
-                {benefits.map((benefit, index) => (
-                  <ListItem key={index} sx={{ px: 0, py: 1 }}>
-                    <ListItemIcon sx={{ minWidth: 40 }}>
-                      <CheckCircle sx={{ color: '#10B981', fontSize: 24 }} />
-                    </ListItemIcon>
-                    <ListItemText 
-                      primary={benefit}
-                      primaryTypographyProps={{
-                        variant: 'body1',
-                        color: '#374151',
-                        fontWeight: 500
-                      }}
-                    />
-                  </ListItem>
-                ))}
-              </List>
-            </Box>
-            <Box sx={{ flex: { xs: 'none', md: 1 } }}>
-              <Card sx={{ p: { xs: 3, md: 4 } }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', mb: 3 }}>
-                  <Box sx={{
-                    width: 40,
-                    height: 40,
-                    borderRadius: '50%',
-                    bgcolor: '#3B82F6',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    mr: 2,
-                  }}>
-                    <Star sx={{ color: 'white', fontSize: 20 }} />
-                  </Box>
-                  <Typography variant="h6" fontWeight="bold">
-                    Success Story
-                  </Typography>
-                </Box>
-                <Typography variant="body1" sx={{ 
-                  fontStyle: 'italic',
-                  color: '#374151',
-                  mb: 3,
-                  lineHeight: 1.6
-                }}>
-                  "VidyaHive transformed how we track student progress. Our test scores improved by 25% in just one semester with better data insights and parent engagement."
-                </Typography>
-                <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                  <Avatar sx={{ bgcolor: '#1E40AF', mr: 2 }}>DS</Avatar>
-                  <Box>
-                    <Typography variant="body1" fontWeight="bold" color="#1F2937">
-                      Dr. Sarah Johnson
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      Principal, Lincoln High School
-                    </Typography>
-                  </Box>
-                </Box>
-              </Card>
-            </Box>
-          </Box>
-        </Container>
-      </Box>
-
-      {/* Ready to Transform Section */}
-      <Box className="landing-cta" sx={{
-        color: 'white',
-        py: { xs: 12, md: 16 },
-        px: { xs: 2, md: 4 },
-      }}>
-        <Container maxWidth="xl">
-          <Box sx={{ textAlign: 'center' }}>
-            <Typography variant={isMobile ? 'h4' : 'h3'} fontWeight="bold" gutterBottom>
-              Ready to Transform Your School?
-            </Typography>
-            <Typography variant={isMobile ? 'body1' : 'h6'} sx={{ 
-              mb: { xs: 6, md: 8 }, 
-              opacity: 0.9,
-              maxWidth: 600,
-              mx: 'auto'
-            }}>
-              Join thousands of schools already using our platform to improve efficiency and student outcomes
-            </Typography>
-            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={3} sx={{ justifyContent: 'center' }}>
-              <Button
-                variant="contained"
-                size="large"
-                sx={{ 
-                  background: 'linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%)',
-                  color: 'white',
-                  px: { xs: 4, md: 6 },
-                  py: { xs: 2, md: 2.5 },
-                  '&:hover': { 
-                    background: 'linear-gradient(135deg, #2563EB 0%, #3B82F6 100%)',
-                    transform: 'translateY(-2px)',
-                    boxShadow: '0 12px 30px rgba(59, 130, 246, 0.4)'
-                  },
-                  fontWeight: 700,
-                  fontSize: { xs: '1rem', md: '1.125rem' },
-                  borderRadius: 3,
-                  boxShadow: '0 8px 25px rgba(59, 130, 246, 0.3)',
-                  textTransform: 'none',
-                  transition: 'all 0.3s ease-in-out'
-                }}
-                onClick={handleNewSchool}
-                endIcon={<ArrowForward />}
-              >
-                Get Started Now
-              </Button>
-              <Button
-                variant="outlined"
-                size="large"
-                sx={{ 
-                  color: 'white', 
-                  borderColor: 'white',
-                  borderWidth: 2,
-                  px: { xs: 4, md: 6 },
-                  py: { xs: 2, md: 2.5 },
-                  '&:hover': { 
-                    borderColor: 'white', 
-                    bgcolor: 'rgba(255,255,255,0.1)',
-                    borderWidth: 2
-                  },
-                  fontWeight: 600,
-                  fontSize: { xs: '1rem', md: '1.125rem' },
-                  borderRadius: 3,
-                  textTransform: 'none'
-                }}
-                onClick={handleExistingUser}
-              >
-                Sign In
-              </Button>
-            </Stack>
-          </Box>
-        </Container>
-      </Box>
-
-      {/* Footer */}
-      <Box className="footer-section" sx={{ 
-        color: 'white', 
-        py: { xs: 8, md: 12 },
-        px: { xs: 2, md: 4 }
-      }}>
-        <Container maxWidth="xl">
-          <Box sx={{ 
-            display: 'grid',
-            gridTemplateColumns: { xs: '1fr', md: 'repeat(4, 1fr)' },
-            gap: { xs: 6, md: 8 },
-            mb: { xs: 6, md: 8 }
-          }}>
-            {/* Company Info */}
-            <Box>
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
-                <Box sx={{
-                  width: 40,
-                  height: 40,
-                  bgcolor: '#1E40AF',
+                <Box sx={{ 
+                  height: 250, 
+                  bgcolor: '#374151', 
                   borderRadius: 2,
                   display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
+                  flexDirection: 'column',
+                  p: 2,
+                  color: 'white'
                 }}>
-                  <School sx={{ fontSize: 24, color: 'white' }} />
-                </Box>
-                <Typography variant="h6" fontWeight="bold">
-                  VidyaHive
-                </Typography>
-              </Box>
-              <Typography variant="body2" sx={{ opacity: 0.7, mb: 2 }}>
-                Transforming education through innovative school management solutions.
-              </Typography>
-            </Box>
-
-            {/* Quick Links */}
-            <Box>
-              <Typography variant="h6" fontWeight="bold" sx={{ mb: 2 }}>
-                Quick Links
-              </Typography>
-              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-                <Button 
-                  sx={{ 
-                    color: 'white', 
-                    opacity: 0.7, 
-                    justifyContent: 'flex-start',
-                    textTransform: 'none',
-                    '&:hover': { opacity: 1 }
-                  }}
-                >
-                  Features
-                </Button>
-                <Button 
-                  sx={{ 
-                    color: 'white', 
-                    opacity: 0.7, 
-                    justifyContent: 'flex-start',
-                    textTransform: 'none',
-                    '&:hover': { opacity: 1 }
-                  }}
-                >
-                  Pricing
-                </Button>
-                <Button 
-                  sx={{ 
-                    color: 'white', 
-                    opacity: 0.7, 
-                    justifyContent: 'flex-start',
-                    textTransform: 'none',
-                    '&:hover': { opacity: 1 }
-                  }}
-                >
-                  About Us
-                </Button>
-              </Box>
-            </Box>
-
-            {/* Support */}
-            <Box>
-              <Typography variant="h6" fontWeight="bold" sx={{ mb: 2 }}>
-                Support
-              </Typography>
-              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-                <Button 
-                  sx={{ 
-                    color: 'white', 
-                    opacity: 0.7, 
-                    justifyContent: 'flex-start',
-                    textTransform: 'none',
-                    '&:hover': { opacity: 1 }
-                  }}
-                >
-                  Help Center
-                </Button>
-                <Button 
-                  sx={{ 
-                    color: 'white', 
-                    opacity: 0.7, 
-                    justifyContent: 'flex-start',
-                    textTransform: 'none',
-                    '&:hover': { opacity: 1 }
-                  }}
-                >
-                  Contact Us
-                </Button>
-                <Button 
-                  sx={{ 
-                    color: 'white', 
-                    opacity: 0.7, 
-                    justifyContent: 'flex-start',
-                    textTransform: 'none',
-                    '&:hover': { opacity: 1 }
-                  }}
-                >
-                  Documentation
-                </Button>
-              </Box>
-            </Box>
-
-            {/* Legal */}
-            <Box>
-              <Typography variant="h6" fontWeight="bold" sx={{ mb: 2 }}>
-                Legal
-              </Typography>
-              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-                <Button 
-                  sx={{ 
-                    color: 'white', 
-                    opacity: 0.7, 
-                    justifyContent: 'flex-start',
-                    textTransform: 'none',
-                    '&:hover': { opacity: 1 }
-                  }}
-                >
-                  Privacy Policy
-                </Button>
-                <Button 
-                  sx={{ 
-                    color: 'white', 
-                    opacity: 0.7, 
-                    justifyContent: 'flex-start',
-                    textTransform: 'none',
-                    '&:hover': { opacity: 1 }
-                  }}
-                >
-                  Terms of Service
-                </Button>
-              </Box>
-            </Box>
-          </Box>
-
-          <Divider sx={{ borderColor: 'rgba(255,255,255,0.1)', mb: { xs: 4, md: 6 } }} />
-          
-          <Box sx={{ 
-            display: 'flex', 
-            justifyContent: 'center', 
-            alignItems: 'center'
-          }}>
-            <Typography variant="body2" sx={{ opacity: 0.7 }}>
-              © 2024 VidyaHive. All rights reserved.
-            </Typography>
-          </Box>
-        </Container>
-      </Box>
-
-      {/* Role Selection Modal */}
-      <Dialog 
-        open={roleModalOpen} 
-        onClose={() => setRoleModalOpen(false)} 
-        maxWidth="sm" 
-        fullWidth
-        PaperProps={{
-          sx: {
-            borderRadius: 3,
-            maxWidth: { xs: '95vw', sm: 600 }
-          }
-        }}
-      >
-        <DialogTitle>
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Typography variant="h5" fontWeight="bold" sx={{ color: '#1E40AF' }}>
-              Welcome to VidyaHive
-            </Typography>
-            <IconButton onClick={() => setRoleModalOpen(false)}>
-              <Close />
-            </IconButton>
-          </Box>
-        </DialogTitle>
-        <DialogContent>
-          <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
-            Please select your role to continue to your dashboard.
-          </Typography>
-          <Box sx={{ 
-            display: 'grid', 
-            gridTemplateColumns: { xs: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
-            gap: 2
-          }}>
-            {roles.map((role, index) => (
-              <Box key={index}>
-                <Card
-                  sx={{
-                    p: 3,
-                    height: 120,
-                    textAlign: 'center',
-                    cursor: 'pointer',
-                    transition: 'all 0.3s ease-in-out',
-                    border: '2px solid transparent',
-                    bgcolor: 'background.paper',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    '&:hover': {
-                      borderColor: role.color,
-                      transform: 'translateY(-4px)',
-                      boxShadow: `0 12px 30px ${role.color}20`,
-                      bgcolor: `${role.color}05`
-                    }
-                  }}
-                  onClick={() => handleRoleSelect(role.name)}
-                >
-                  <Box sx={{ mb: 2 }}>
-                    {role.icon}
+                  {/* Dashboard Sidebar */}
+                  <Box sx={{ display: 'flex', gap: 2, mb: 2 }}>
+                    <Box sx={{ 
+                      width: 60, 
+                      bgcolor: '#4B5563', 
+                      borderRadius: 1, 
+                      p: 1,
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 1
+                    }}>
+                      <Box sx={{ fontSize: 12, textAlign: 'center' }}>Trips</Box>
+                      <Box sx={{ fontSize: 12, textAlign: 'center' }}>Campus</Box>
+                      <Box sx={{ fontSize: 12, textAlign: 'center' }}>Faculty</Box>
+                      <Box sx={{ fontSize: 12, textAlign: 'center' }}>Students</Box>
+                      <Box sx={{ fontSize: 12, textAlign: 'center' }}>Analytics</Box>
+                    </Box>
+                    
+                    {/* Dashboard Content */}
+                    <Box sx={{ flex: 1, display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 1 }}>
+                      <Box sx={{ bgcolor: '#6B7280', borderRadius: 1, p: 1, fontSize: 10 }}>
+                        <Box sx={{ textAlign: 'center', fontWeight: 'bold' }}>17.57</Box>
+                        <Box sx={{ height: 20, bgcolor: '#10B981', borderRadius: 0.5 }}></Box>
+                      </Box>
+                      <Box sx={{ bgcolor: '#6B7280', borderRadius: 1, p: 1, fontSize: 10 }}>
+                        <Box sx={{ textAlign: 'center', fontWeight: 'bold' }}>One Calls</Box>
+                        <Box sx={{ height: 20, bgcolor: '#F59E0B', borderRadius: 0.5 }}></Box>
+                      </Box>
+                      <Box sx={{ bgcolor: '#6B7280', borderRadius: 1, p: 1, fontSize: 10 }}>
+                        <Box sx={{ textAlign: 'center', fontWeight: 'bold' }}>119%</Box>
+                        <Box sx={{ height: 20, bgcolor: '#3B82F6', borderRadius: 0.5 }}></Box>
+                      </Box>
+                      <Box sx={{ bgcolor: '#6B7280', borderRadius: 1, p: 1, fontSize: 10 }}>
+                        <Box sx={{ textAlign: 'center', fontWeight: 'bold' }}>School</Box>
+                        <Box sx={{ height: 20, bgcolor: '#EF4444', borderRadius: 0.5 }}></Box>
+                      </Box>
+                    </Box>
                   </Box>
-                  <Typography variant="body1" fontWeight="600">
-                    {role.name}
+                  
+                  <Typography variant="h6" sx={{ textAlign: 'center', mt: 2 }}>
+                    School Management
                   </Typography>
-                </Card>
-              </Box>
-            ))}
-          </Box>
-        </DialogContent>
-      </Dialog>
-    </Box>
-  );
+                </Box>
+              </Card>
+            </Box>
+                     </Box>
+         </Container>
+       </Box>
+
+       {/* About Platform Section */}
+       <Box sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: 4 } }}>
+         <Container maxWidth="xl">
+           <Box sx={{ textAlign: 'center', mb: { xs: 6, md: 8 } }}>
+             <Typography variant={isMobile ? 'h4' : 'h3'} fontWeight="bold" gutterBottom sx={{ color: '#004170' }}>
+               About VidyaHive Platform
+             </Typography>
+             <Typography variant={isMobile ? 'body1' : 'h6'} color="text.secondary" sx={{ 
+               maxWidth: 600, 
+               mx: 'auto',
+               fontSize: { xs: '1rem', md: '1.125rem' }
+             }}>
+               VidyaHive is a cutting-edge school management system that empowers educational institutions to operate more efficiently while fostering better learning outcomes.
+             </Typography>
+           </Box>
+           <Box sx={{ 
+             display: 'grid', 
+             gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
+             gap: 4
+           }}>
+             <Card sx={{ 
+               p: 4, 
+               height: '100%', 
+               textAlign: 'center',
+               borderRadius: 3,
+               background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
+               border: '1px solid rgba(0, 65, 112, 0.1)',
+               boxShadow: '0 4px 20px rgba(0, 65, 112, 0.1), 0 2px 8px rgba(0, 0, 0, 0.06)',
+               transition: 'all 0.3s ease-in-out',
+               '&:hover': {
+                 boxShadow: '0 8px 30px rgba(0, 65, 112, 0.15), 0 4px 12px rgba(0, 0, 0, 0.1)',
+                 transform: 'translateY(-4px)',
+                 background: 'linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%)'
+               }
+             }}>
+               <Box sx={{
+                 width: 80,
+                 height: 80,
+                 borderRadius: 2,
+                 background: 'linear-gradient(135deg, #004170 0%, #0056B3 100%)',
+                 display: 'flex',
+                 alignItems: 'center',
+                 justifyContent: 'center',
+                 mx: 'auto',
+                 mb: 3,
+                 boxShadow: '0 4px 12px rgba(0, 65, 112, 0.3)'
+               }}>
+                 <People sx={{ fontSize: 40, color: 'white' }} />
+               </Box>
+               <Typography variant="h6" fontWeight="bold" gutterBottom sx={{ color: '#004170' }}>
+                 Student Management
+               </Typography>
+               <Typography variant="body2" color="text.secondary">
+                 Comprehensive student profiles, enrollment tracking, and academic progress monitoring in one unified system.
+               </Typography>
+             </Card>
+             <Card sx={{ 
+               p: 4, 
+               height: '100%', 
+               textAlign: 'center',
+               borderRadius: 3,
+               background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
+               border: '1px solid rgba(0, 65, 112, 0.1)',
+               boxShadow: '0 4px 20px rgba(0, 65, 112, 0.1), 0 2px 8px rgba(0, 0, 0, 0.06)',
+               transition: 'all 0.3s ease-in-out',
+               '&:hover': {
+                 boxShadow: '0 8px 30px rgba(0, 65, 112, 0.15), 0 4px 12px rgba(0, 0, 0, 0.1)',
+                 transform: 'translateY(-4px)',
+                 background: 'linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%)'
+               }
+             }}>
+               <Box sx={{
+                 width: 80,
+                 height: 80,
+                 borderRadius: 2,
+                 background: 'linear-gradient(135deg, #004170 0%, #0056B3 100%)',
+                 display: 'flex',
+                 alignItems: 'center',
+                 justifyContent: 'center',
+                 mx: 'auto',
+                 mb: 3,
+                 boxShadow: '0 4px 12px rgba(0, 65, 112, 0.3)'
+               }}>
+                 <TrendingUp sx={{ fontSize: 40, color: 'white' }} />
+               </Box>
+               <Typography variant="h6" fontWeight="bold" gutterBottom sx={{ color: '#004170' }}>
+                 Performance Analytics
+               </Typography>
+               <Typography variant="body2" color="text.secondary">
+                 Real-time insights and detailed reports to track academic performance and institutional metrics.
+               </Typography>
+             </Card>
+             <Card sx={{ 
+               p: 4, 
+               height: '100%', 
+               textAlign: 'center',
+               borderRadius: 3,
+               background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
+               border: '1px solid rgba(0, 65, 112, 0.1)',
+               boxShadow: '0 4px 20px rgba(0, 65, 112, 0.1), 0 2px 8px rgba(0, 0, 0, 0.06)',
+               transition: 'all 0.3s ease-in-out',
+               '&:hover': {
+                 boxShadow: '0 8px 30px rgba(0, 65, 112, 0.15), 0 4px 12px rgba(0, 0, 0, 0.1)',
+                 transform: 'translateY(-4px)',
+                 background: 'linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%)'
+               }
+             }}>
+               <Box sx={{
+                 width: 80,
+                 height: 80,
+                 borderRadius: 2,
+                 background: 'linear-gradient(135deg, #004170 0%, #0056B3 100%)',
+                 display: 'flex',
+                 alignItems: 'center',
+                 justifyContent: 'center',
+                 mx: 'auto',
+                 mb: 3,
+                 boxShadow: '0 4px 12px rgba(0, 65, 112, 0.3)'
+               }}>
+                 <Message sx={{ fontSize: 40, color: 'white' }} />
+               </Box>
+               <Typography variant="h6" fontWeight="bold" gutterBottom sx={{ color: '#004170' }}>
+                 Communication Hub
+               </Typography>
+               <Typography variant="body2" color="text.secondary">
+                 Seamless communication between teachers, students, parents, and administration through integrated messaging.
+               </Typography>
+             </Card>
+           </Box>
+         </Container>
+       </Box>
+
+       {/* Analytics & Insights Section */}
+       <Box sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: 4 } }}>
+         <Container maxWidth="xl">
+           <Box sx={{ 
+             display: 'grid', 
+             gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, 
+             gap: 6, 
+             alignItems: 'center' 
+           }}>
+             <Box>
+               <Typography variant={isMobile ? 'h4' : 'h3'} fontWeight="bold" gutterBottom sx={{ color: '#004170' }}>
+                 Powerful Analytics & Insights
+               </Typography>
+               <Typography variant={isMobile ? 'body1' : 'h6'} color="text.secondary" sx={{ mb: 4 }}>
+                 Make data-driven decisions with comprehensive analytics that provide deep insights into every aspect of your school's performance.
+               </Typography>
+               <Stack spacing={2}>
+                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                   <CheckCircle sx={{ color: '#10B981', fontSize: 24 }} />
+                   <Typography variant="body1" fontWeight={500}>Academic Performance Tracking</Typography>
+                 </Box>
+                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                   <CheckCircle sx={{ color: '#10B981', fontSize: 24 }} />
+                   <Typography variant="body1" fontWeight={500}>Financial Insights</Typography>
+                 </Box>
+                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                   <CheckCircle sx={{ color: '#10B981', fontSize: 24 }} />
+                   <Typography variant="body1" fontWeight={500}>Attendance Analytics</Typography>
+                 </Box>
+               </Stack>
+             </Box>
+             <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+               <Card sx={{
+                 bgcolor: '#1F2937',
+                 p: 3,
+                 borderRadius: 4,
+                 maxWidth: 400,
+                 width: '100%',
+               }}>
+                 <Box sx={{ 
+                   height: 300, 
+                   bgcolor: '#374151', 
+                   borderRadius: 2,
+                   display: 'flex',
+                   flexDirection: 'column',
+                   p: 2,
+                   color: 'white'
+                 }}>
+                   {/* Dashboard Sidebar */}
+                   <Box sx={{ display: 'flex', gap: 2, mb: 2 }}>
+                     <Box sx={{ 
+                       width: 80, 
+                       bgcolor: '#4B5563', 
+                       borderRadius: 1, 
+                       p: 1,
+                       display: 'flex',
+                       flexDirection: 'column',
+                       gap: 1,
+                       fontSize: 10
+                     }}>
+                       <Box>Trips</Box>
+                       <Box>Campus</Box>
+                       <Box>Products</Box>
+                       <Box>Faculty</Box>
+                       <Box>Students</Box>
+                       <Box>Analytics</Box>
+                       <Box>Images</Box>
+                       <Box>Fees/Cost</Box>
+                       <Box>Settings</Box>
+                       <Box>Activities</Box>
+                     </Box>
+                     
+                     {/* Dashboard Content */}
+                     <Box sx={{ flex: 1, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 1 }}>
+                       <Box sx={{ bgcolor: '#6B7280', borderRadius: 1, p: 1, fontSize: 8 }}>
+                         <Box sx={{ textAlign: 'center', fontWeight: 'bold' }}>17.57</Box>
+                         <Box sx={{ height: 15, bgcolor: '#10B981', borderRadius: 0.5 }}></Box>
+                       </Box>
+                       <Box sx={{ bgcolor: '#6B7280', borderRadius: 1, p: 1, fontSize: 8 }}>
+                         <Box sx={{ textAlign: 'center', fontWeight: 'bold' }}>One Calls</Box>
+                         <Box sx={{ height: 15, bgcolor: '#F59E0B', borderRadius: 0.5 }}></Box>
+                       </Box>
+                       <Box sx={{ bgcolor: '#6B7280', borderRadius: 1, p: 1, fontSize: 8 }}>
+                         <Box sx={{ textAlign: 'center', fontWeight: 'bold' }}>119%</Box>
+                         <Box sx={{ height: 15, bgcolor: '#3B82F6', borderRadius: 0.5 }}></Box>
+                       </Box>
+                       <Box sx={{ bgcolor: '#6B7280', borderRadius: 1, p: 1, fontSize: 8 }}>
+                         <Box sx={{ textAlign: 'center', fontWeight: 'bold' }}>School</Box>
+                         <Box sx={{ height: 15, bgcolor: '#EF4444', borderRadius: 0.5 }}></Box>
+                       </Box>
+                       <Box sx={{ bgcolor: '#6B7280', borderRadius: 1, p: 1, fontSize: 8 }}>
+                         <Box sx={{ textAlign: 'center', fontWeight: 'bold' }}>Finity</Box>
+                         <Box sx={{ height: 15, bgcolor: '#10B981', borderRadius: 0.5 }}></Box>
+                       </Box>
+                       <Box sx={{ bgcolor: '#6B7280', borderRadius: 1, p: 1, fontSize: 8 }}>
+                         <Box sx={{ textAlign: 'center', fontWeight: 'bold' }}>Performing</Box>
+                         <Box sx={{ height: 15, bgcolor: '#F59E0B', borderRadius: 0.5 }}></Box>
+                       </Box>
+                       <Box sx={{ bgcolor: '#6B7280', borderRadius: 1, p: 1, fontSize: 8 }}>
+                         <Box sx={{ textAlign: 'center', fontWeight: 'bold' }}>Potentials</Box>
+                         <Box sx={{ height: 15, bgcolor: '#F59E0B', borderRadius: 0.5 }}></Box>
+                       </Box>
+                       <Box sx={{ bgcolor: '#6B7280', borderRadius: 1, p: 1, fontSize: 8 }}>
+                         <Box sx={{ textAlign: 'center', fontWeight: 'bold' }}>Cancel</Box>
+                         <Box sx={{ height: 15, bgcolor: '#3B82F6', borderRadius: 0.5 }}></Box>
+                       </Box>
+                     </Box>
+                   </Box>
+                 </Box>
+               </Card>
+             </Box>
+           </Box>
+         </Container>
+       </Box>
+
+       {/* Comprehensive Features Section */}
+       <Box sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: 4 } }}>
+         <Container maxWidth="xl">
+           <Box sx={{ textAlign: 'center', mb: { xs: 6, md: 8 } }}>
+             <Typography variant={isMobile ? 'h4' : 'h3'} fontWeight="bold" gutterBottom sx={{ color: '#004170' }}>
+               Comprehensive Features
+             </Typography>
+             <Typography variant={isMobile ? 'body1' : 'h6'} color="text.secondary" sx={{ 
+               maxWidth: 600, 
+               mx: 'auto',
+               fontSize: { xs: '1rem', md: '1.125rem' }
+             }}>
+               Everything you need to manage your school efficiently, all in one integrated platform.
+             </Typography>
+           </Box>
+           <Box sx={{ 
+             display: 'grid', 
+             gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(4, 1fr)' },
+             gap: 3
+           }}>
+             {features.map((feature, index) => (
+               <Card key={index} sx={{ 
+                 p: 3, 
+                 height: '100%', 
+                 textAlign: 'center',
+                 borderRadius: 3,
+                 background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
+                 border: '1px solid rgba(0, 65, 112, 0.1)',
+                 boxShadow: '0 4px 20px rgba(0, 65, 112, 0.1), 0 2px 8px rgba(0, 0, 0, 0.06)',
+                 transition: 'all 0.3s ease-in-out',
+                 '&:hover': {
+                   boxShadow: '0 8px 30px rgba(0, 65, 112, 0.15), 0 4px 12px rgba(0, 0, 0, 0.1)',
+                   transform: 'translateY(-4px)',
+                   background: 'linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%)'
+                 }
+               }}>
+                 <Box sx={{
+                   width: 60,
+                   height: 60,
+                   borderRadius: 2,
+                   background: 'linear-gradient(135deg, #004170 0%, #0056B3 100%)',
+                   display: 'flex',
+                   alignItems: 'center',
+                   justifyContent: 'center',
+                   mx: 'auto',
+                   mb: 2,
+                   boxShadow: '0 4px 12px rgba(0, 65, 112, 0.3)'
+                 }}>
+                   {feature.icon}
+                 </Box>
+                 <Typography variant="h6" fontWeight="bold" gutterBottom sx={{ color: '#004170' }}>
+                   {feature.title}
+                 </Typography>
+                 <Typography variant="body2" color="text.secondary">
+                   {feature.description}
+                 </Typography>
+               </Card>
+             ))}
+           </Box>
+         </Container>
+       </Box>
+
+       {/* Why Choose VidyaHive Section */}
+       <Box sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: 4 } }}>
+         <Container maxWidth="xl">
+           <Box sx={{ textAlign: 'center', mb: { xs: 6, md: 8 } }}>
+             <Typography variant={isMobile ? 'h4' : 'h3'} fontWeight="bold" gutterBottom sx={{ color: '#004170' }}>
+               Why Choose VidyaHive?
+             </Typography>
+             <Typography variant={isMobile ? 'body1' : 'h6'} color="text.secondary" sx={{ 
+               maxWidth: 600, 
+               mx: 'auto',
+               fontSize: { xs: '1rem', md: '1.125rem' }
+             }}>
+               Join thousands of schools worldwide who trust VidyaHive for their management needs.
+             </Typography>
+           </Box>
+           <Box sx={{ 
+             display: 'grid', 
+             gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
+             gap: 4
+           }}>
+             {benefits.map((benefit, index) => (
+               <Card key={index} sx={{ 
+                 p: 4, 
+                 height: '100%', 
+                 textAlign: 'center',
+                 borderRadius: 3,
+                 background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
+                 border: '1px solid rgba(0, 65, 112, 0.1)',
+                 boxShadow: '0 4px 20px rgba(0, 65, 112, 0.1), 0 2px 8px rgba(0, 0, 0, 0.06)',
+                 transition: 'all 0.3s ease-in-out',
+                 '&:hover': {
+                   boxShadow: '0 8px 30px rgba(0, 65, 112, 0.15), 0 4px 12px rgba(0, 0, 0, 0.1)',
+                   transform: 'translateY(-4px)',
+                   background: 'linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%)'
+                 }
+               }}>
+                 <Box sx={{
+                   width: 80,
+                   height: 80,
+                   borderRadius: '50%',
+                   background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+                   display: 'flex',
+                   alignItems: 'center',
+                   justifyContent: 'center',
+                   mx: 'auto',
+                   mb: 3,
+                   boxShadow: '0 4px 12px rgba(16, 185, 129, 0.3)'
+                 }}>
+                   {benefit.icon}
+                 </Box>
+                 <Typography variant="h6" fontWeight="bold" gutterBottom sx={{ color: '#004170' }}>
+                   {benefit.title}
+                 </Typography>
+                 <Typography variant="body2" color="text.secondary">
+                   {benefit.description}
+                 </Typography>
+               </Card>
+             ))}
+           </Box>
+         </Container>
+       </Box>
+
+       {/* Testimonials Section */}
+       <Box sx={{ py: { xs: 8, md: 12 }, px: { xs: 2, md: 4 } }}>
+         <Container maxWidth="xl">
+           <Box sx={{ textAlign: 'center', mb: { xs: 6, md: 8 } }}>
+             <Typography variant={isMobile ? 'h4' : 'h3'} fontWeight="bold" gutterBottom sx={{ color: '#004170' }}>
+               What Educators Say
+             </Typography>
+             <Typography variant={isMobile ? 'body1' : 'h6'} color="text.secondary" sx={{ 
+               maxWidth: 600, 
+               mx: 'auto',
+               fontSize: { xs: '1rem', md: '1.125rem' }
+             }}>
+               Hear from teachers and administrators who have transformed their schools with VidyaHive.
+             </Typography>
+           </Box>
+           <Box sx={{ 
+             display: 'grid', 
+             gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
+             gap: 4
+           }}>
+             {testimonials.map((testimonial, index) => (
+               <Card key={index} sx={{ 
+                 p: 4, 
+                 height: '100%',
+                 borderRadius: 3,
+                 background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
+                 border: '1px solid rgba(0, 65, 112, 0.1)',
+                 boxShadow: '0 4px 20px rgba(0, 65, 112, 0.1), 0 2px 8px rgba(0, 0, 0, 0.06)',
+                 transition: 'all 0.3s ease-in-out',
+                 '&:hover': {
+                   boxShadow: '0 8px 30px rgba(0, 65, 112, 0.15), 0 4px 12px rgba(0, 0, 0, 0.1)',
+                   transform: 'translateY(-4px)',
+                   background: 'linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%)'
+                 }
+               }}>
+                 <Typography variant="body1" sx={{ 
+                   fontStyle: 'italic',
+                   color: '#374151',
+                   mb: 3,
+                   lineHeight: 1.6
+                 }}>
+                   "{testimonial.quote}"
+                 </Typography>
+                 <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                   <Avatar sx={{ 
+                     bgcolor: '#004170', 
+                     mr: 2,
+                     background: 'linear-gradient(135deg, #004170 0%, #0056B3 100%)',
+                     boxShadow: '0 2px 8px rgba(0, 65, 112, 0.3)'
+                   }}>{testimonial.avatar}</Avatar>
+                   <Box>
+                     <Typography variant="body1" fontWeight="bold" color="#004170">
+                       {testimonial.name}
+                     </Typography>
+                     <Typography variant="body2" color="text.secondary">
+                       {testimonial.title}
+                     </Typography>
+                   </Box>
+                 </Box>
+               </Card>
+             ))}
+           </Box>
+         </Container>
+       </Box>
+
+       {/* CTA Section */}
+       <Box sx={{
+         background: '#004170',
+         color: 'white',
+         py: { xs: 8, md: 12 },
+         px: { xs: 2, md: 4 },
+       }}>
+         <Container maxWidth="xl">
+           <Box sx={{ textAlign: 'center' }}>
+             <Typography variant={isMobile ? 'h4' : 'h3'} fontWeight="bold" gutterBottom>
+               Ready to Transform Your School?
+             </Typography>
+             <Typography variant={isMobile ? 'body1' : 'h6'} sx={{ 
+               mb: { xs: 6, md: 8 }, 
+               opacity: 0.9,
+               maxWidth: 600,
+               mx: 'auto'
+             }}>
+               Join thousands of schools worldwide and experience the power of VidyaHive School Management Platform.
+             </Typography>
+             <Stack direction={{ xs: 'column', sm: 'row' }} spacing={3} sx={{ justifyContent: 'center' }}>
+               <Button
+                 variant="outlined"
+                 size="large"
+                 sx={{ 
+                   bgcolor: 'white',
+                   color: '#004170',
+                   borderColor: '#004170',
+                   px: { xs: 4, md: 6 },
+                   py: { xs: 2, md: 2.5 },
+                   '&:hover': { 
+                     bgcolor: '#F9FAFB',
+                     borderColor: '#004170',
+                   },
+                   fontWeight: 700,
+                   fontSize: { xs: '1rem', md: '1.125rem' },
+                   borderRadius: 3,
+                   textTransform: 'none',
+                   transition: 'all 0.3s ease-in-out'
+                 }}
+                 onClick={handleNewSchool}
+               >
+                 Book a Free Demo
+               </Button>
+               <Button
+                 variant="outlined"
+                 size="large"
+                 sx={{ 
+                   color: 'white', 
+                   borderColor: 'white',
+                   borderWidth: 2,
+                   px: { xs: 4, md: 6 },
+                   py: { xs: 2, md: 2.5 },
+                   '&:hover': { 
+                     borderColor: 'white', 
+                     bgcolor: 'rgba(255,255,255,0.1)',
+                     borderWidth: 2
+                   },
+                   fontWeight: 600,
+                   fontSize: { xs: '1rem', md: '1.125rem' },
+                   borderRadius: 3,
+                   textTransform: 'none'
+                 }}
+                 startIcon={<PlayArrow />}
+               >
+                 Start Free Trial
+               </Button>
+             </Stack>
+           </Box>
+         </Container>
+       </Box>
+
+       {/* Footer */}
+       <Box sx={{ 
+         bgcolor: '#0F172A',
+         color: 'white', 
+         py: { xs: 6, md: 8 },
+         px: { xs: 2, md: 4 }
+       }}>
+         <Container maxWidth="xl">
+           {/* Top Section - Four Columns */}
+           <Box sx={{ 
+             display: 'grid',
+             gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(4, 1fr)' },
+             gap: { xs: 4, md: 6 },
+             mb: 6
+           }}>
+             {/* Column 1: VidyaHive */}
+             <Box>
+               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 3 }}>
+                 <Box sx={{
+                   width: 40,
+                   height: 40,
+                   bgcolor: '#004170',
+                   borderRadius: 2,
+                   display: 'flex',
+                   alignItems: 'center',
+                   justifyContent: 'center',
+                 }}>
+                   <School sx={{ fontSize: 20, color: 'white' }} />
+                 </Box>
+                 <Typography variant="h6" fontWeight="bold">
+                   VidyaHive
+                 </Typography>
+               </Box>
+               <Typography variant="body2" sx={{ opacity: 0.7, mb: 4, lineHeight: 1.6 }}>
+                 Comprehensive school management solution designed to streamline educational administration and enhance learning outcomes.
+               </Typography>
+               <Box sx={{ display: 'flex', gap: 2 }}>
+                 <IconButton sx={{ color: 'white', opacity: 0.7, '&:hover': { opacity: 1 } }}>
+                   <Facebook />
+                 </IconButton>
+                 <IconButton sx={{ color: 'white', opacity: 0.7, '&:hover': { opacity: 1 } }}>
+                   <Twitter />
+                 </IconButton>
+                 <IconButton sx={{ color: 'white', opacity: 0.7, '&:hover': { opacity: 1 } }}>
+                   <LinkedIn />
+                 </IconButton>
+                 <IconButton sx={{ color: 'white', opacity: 0.7, '&:hover': { opacity: 1 } }}>
+                   <Instagram />
+                 </IconButton>
+               </Box>
+             </Box>
+
+             {/* Column 2: Features */}
+             <Box>
+               <Typography variant="h6" fontWeight="bold" sx={{ mb: 3 }}>
+                 Features
+               </Typography>
+               <Stack spacing={2}>
+                 <Button sx={{ 
+                   color: 'white', 
+                   opacity: 0.7, 
+                   justifyContent: 'flex-start',
+                   textTransform: 'none',
+                   p: 0,
+                   minWidth: 'auto',
+                   '&:hover': { opacity: 1, bgcolor: 'transparent' }
+                 }}>
+                   Student Management
+                 </Button>
+                 <Button sx={{ 
+                   color: 'white', 
+                   opacity: 0.7, 
+                   justifyContent: 'flex-start',
+                   textTransform: 'none',
+                   p: 0,
+                   minWidth: 'auto',
+                   '&:hover': { opacity: 1, bgcolor: 'transparent' }
+                 }}>
+                   Staff Management
+                 </Button>
+                 <Button sx={{ 
+                   color: 'white', 
+                   opacity: 0.7, 
+                   justifyContent: 'flex-start',
+                   textTransform: 'none',
+                   p: 0,
+                   minWidth: 'auto',
+                   '&:hover': { opacity: 1, bgcolor: 'transparent' }
+                 }}>
+                   Academic Planning
+                 </Button>
+                 <Button sx={{ 
+                   color: 'white', 
+                   opacity: 0.7, 
+                   justifyContent: 'flex-start',
+                   textTransform: 'none',
+                   p: 0,
+                   minWidth: 'auto',
+                   '&:hover': { opacity: 1, bgcolor: 'transparent' }
+                 }}>
+                   Attendance Tracking
+                 </Button>
+                 <Button sx={{ 
+                   color: 'white', 
+                   opacity: 0.7, 
+                   justifyContent: 'flex-start',
+                   textTransform: 'none',
+                   p: 0,
+                   minWidth: 'auto',
+                   '&:hover': { opacity: 1, bgcolor: 'transparent' }
+                 }}>
+                   Financial Management
+                 </Button>
+                 <Button sx={{ 
+                   color: 'white', 
+                   opacity: 0.7, 
+                   justifyContent: 'flex-start',
+                   textTransform: 'none',
+                   p: 0,
+                   minWidth: 'auto',
+                   '&:hover': { opacity: 1, bgcolor: 'transparent' }
+                 }}>
+                   Examination System
+                 </Button>
+               </Stack>
+             </Box>
+
+             {/* Column 3: Support */}
+             <Box>
+               <Typography variant="h6" fontWeight="bold" sx={{ mb: 3 }}>
+                 Support
+               </Typography>
+               <Stack spacing={2}>
+                 <Button sx={{ 
+                   color: 'white', 
+                   opacity: 0.7, 
+                   justifyContent: 'flex-start',
+                   textTransform: 'none',
+                   p: 0,
+                   minWidth: 'auto',
+                   '&:hover': { opacity: 1, bgcolor: 'transparent' }
+                 }}>
+                   Help Center
+                 </Button>
+                 <Button sx={{ 
+                   color: 'white', 
+                   opacity: 0.7, 
+                   justifyContent: 'flex-start',
+                   textTransform: 'none',
+                   p: 0,
+                   minWidth: 'auto',
+                   '&:hover': { opacity: 1, bgcolor: 'transparent' }
+                 }}>
+                   Documentation
+                 </Button>
+                 <Button sx={{ 
+                   color: 'white', 
+                   opacity: 0.7, 
+                   justifyContent: 'flex-start',
+                   textTransform: 'none',
+                   p: 0,
+                   minWidth: 'auto',
+                   '&:hover': { opacity: 1, bgcolor: 'transparent' }
+                 }}>
+                   Video Tutorials
+                 </Button>
+                 <Button sx={{ 
+                   color: 'white', 
+                   opacity: 0.7, 
+                   justifyContent: 'flex-start',
+                   textTransform: 'none',
+                   p: 0,
+                   minWidth: 'auto',
+                   '&:hover': { opacity: 1, bgcolor: 'transparent' }
+                 }}>
+                   Community Forum
+                 </Button>
+                 <Button sx={{ 
+                   color: 'white', 
+                   opacity: 0.7, 
+                   justifyContent: 'flex-start',
+                   textTransform: 'none',
+                   p: 0,
+                   minWidth: 'auto',
+                   '&:hover': { opacity: 1, bgcolor: 'transparent' }
+                 }}>
+                   Contact Support
+                 </Button>
+                 <Button sx={{ 
+                   color: 'white', 
+                   opacity: 0.7, 
+                   justifyContent: 'flex-start',
+                   textTransform: 'none',
+                   p: 0,
+                   minWidth: 'auto',
+                   '&:hover': { opacity: 1, bgcolor: 'transparent' }
+                 }}>
+                   System Status
+                 </Button>
+               </Stack>
+             </Box>
+
+             {/* Column 4: Contact Info */}
+             <Box>
+               <Typography variant="h6" fontWeight="bold" sx={{ mb: 3 }}>
+                 Contact Info
+               </Typography>
+               <Stack spacing={2}>
+                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                   <Box sx={{ color: 'white', opacity: 0.7 }}>
+                     <Box sx={{ width: 16, height: 16 }}>📍</Box>
+                   </Box>
+                   <Typography variant="body2" sx={{ opacity: 0.7, lineHeight: 1.4 }}>
+                     123 Education Blvd, Suite 100<br />
+                     Learning City, LC 12345
+                   </Typography>
+                 </Box>
+                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                   <Box sx={{ color: 'white', opacity: 0.7 }}>
+                     <Box sx={{ width: 16, height: 16 }}>📞</Box>
+                   </Box>
+                   <Typography variant="body2" sx={{ opacity: 0.7 }}>
+                     +1 (800) 123-SCHOOL
+                   </Typography>
+                 </Box>
+                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                   <Box sx={{ color: 'white', opacity: 0.7 }}>
+                     <Box sx={{ width: 16, height: 16 }}>✉️</Box>
+                   </Box>
+                   <Typography variant="body2" sx={{ opacity: 0.7 }}>
+                     support@vidyahive.com
+                   </Typography>
+                 </Box>
+                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                   <Box sx={{ color: 'white', opacity: 0.7 }}>
+                     <Box sx={{ width: 16, height: 16 }}>🕒</Box>
+                   </Box>
+                   <Typography variant="body2" sx={{ opacity: 0.7 }}>
+                     Mon-Fri: 8AM-6PM EST
+                   </Typography>
+                 </Box>
+               </Stack>
+             </Box>
+           </Box>
+           
+           {/* Bottom Section - Copyright and Policies */}
+           <Divider sx={{ borderColor: 'rgba(255,255,255,0.1)', mb: 4 }} />
+           
+           <Box sx={{ 
+             display: 'flex', 
+             justifyContent: 'space-between', 
+             alignItems: 'center',
+             flexWrap: 'wrap',
+             gap: 2
+           }}>
+             <Typography variant="body2" sx={{ opacity: 0.7 }}>
+               © 2024 VidyaHive. All rights reserved.
+             </Typography>
+             <Box sx={{ display: 'flex', gap: 3, flexWrap: 'wrap' }}>
+               <Button sx={{ 
+                 color: 'white', 
+                 opacity: 0.7, 
+                 textTransform: 'none',
+                 p: 0,
+                 minWidth: 'auto',
+                 fontSize: '0.875rem',
+                 '&:hover': { opacity: 1, bgcolor: 'transparent' }
+               }}>
+                 Privacy Policy
+               </Button>
+               <Button sx={{ 
+                 color: 'white', 
+                 opacity: 0.7, 
+                 textTransform: 'none',
+                 p: 0,
+                 minWidth: 'auto',
+                 fontSize: '0.875rem',
+                 '&:hover': { opacity: 1, bgcolor: 'transparent' }
+               }}>
+                 Terms of Service
+               </Button>
+               <Button sx={{ 
+                 color: 'white', 
+                 opacity: 0.7, 
+                 textTransform: 'none',
+                 p: 0,
+                 minWidth: 'auto',
+                 fontSize: '0.875rem',
+                 '&:hover': { opacity: 1, bgcolor: 'transparent' }
+               }}>
+                 Cookie Policy
+               </Button>
+               <Button sx={{ 
+                 color: 'white', 
+                 opacity: 0.7, 
+                 textTransform: 'none',
+                 p: 0,
+                 minWidth: 'auto',
+                 fontSize: '0.875rem',
+                 '&:hover': { opacity: 1, bgcolor: 'transparent' }
+               }}>
+                 GDPR Compliance
+               </Button>
+             </Box>
+           </Box>
+         </Container>
+       </Box>
+
+       {/* Role Selection Modal */}
+       <Dialog 
+         open={roleModalOpen} 
+         onClose={() => setRoleModalOpen(false)} 
+         maxWidth="sm" 
+         fullWidth
+         PaperProps={{
+           sx: {
+             borderRadius: 3,
+             maxWidth: { xs: '95vw', sm: 600 }
+           }
+         }}
+       >
+         <DialogTitle>
+           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+             <Typography variant="h5" fontWeight="bold" sx={{ color: '#004170' }}>
+               Welcome to VidyaHive
+             </Typography>
+             <IconButton onClick={() => setRoleModalOpen(false)}>
+               <Close />
+             </IconButton>
+           </Box>
+         </DialogTitle>
+         <DialogContent>
+           <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
+             Please select your role to continue to your dashboard.
+           </Typography>
+           <Box sx={{ 
+             display: 'grid', 
+             gridTemplateColumns: { xs: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
+             gap: 2
+           }}>
+             {roles.map((role, index) => (
+               <Card
+                 key={index}
+                 sx={{
+                   p: 3,
+                   height: 120,
+                   textAlign: 'center',
+                   cursor: 'pointer',
+                   transition: 'all 0.3s ease-in-out',
+                   border: '2px solid transparent',
+                   borderRadius: 3,
+                   background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
+                   boxShadow: '0 4px 20px rgba(0, 65, 112, 0.1), 0 2px 8px rgba(0, 0, 0, 0.06)',
+                   display: 'flex',
+                   flexDirection: 'column',
+                   justifyContent: 'center',
+                   alignItems: 'center',
+                   '&:hover': {
+                     borderColor: role.color,
+                     transform: 'translateY(-4px)',
+                     boxShadow: `0 12px 30px ${role.color}20, 0 8px 30px rgba(0, 65, 112, 0.15)`,
+                     background: 'linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%)'
+                   }
+                 }}
+                 onClick={() => handleRoleSelect(role.name)}
+               >
+                 <Box sx={{ mb: 2 }}>
+                   {role.icon}
+                 </Box>
+                 <Typography variant="body1" fontWeight="600">
+                   {role.name}
+                 </Typography>
+               </Card>
+             ))}
+           </Box>
+         </DialogContent>
+       </Dialog>
+     </Box>
+   );
 };
 
 export default LandingPage; 

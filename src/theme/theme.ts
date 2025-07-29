@@ -1,13 +1,13 @@
 import { createTheme } from '@mui/material/styles';
 
-// Professional blue and grey palette
+// VidyaHive blue and grey palette
 const paletteBlue = {
-  deepBlue: '#1E40AF', // primary main - deep blue
-  blueLight: '#3B82F6', // primary light - medium blue
-  blueAccent: '#60A5FA', // accent - light blue
-  blueDark: '#1E3A8A', // darker blue for hover states
+  deepBlue: '#004170', // primary main - deep blue
+  blueLight: '#0056B3', // primary light - medium blue
+  blueAccent: '#0077CC', // accent - light blue
+  blueDark: '#002E4D', // darker blue for hover states
   backgroundLight: '#FFFFFF', // pure white background
-  backgroundDark: '#1F2937', // dark grey background
+  backgroundDark: '#0F172A', // dark background for footer
   sidebarLight: '#F8FAFC', // light grey sidebar
   sidebarDark: '#374151', // dark grey sidebar
   surfaceLight: 'rgba(255,255,255,0.95)', // glass effect

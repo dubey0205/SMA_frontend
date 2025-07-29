@@ -19,6 +19,7 @@ import {
   DialogContent,
   DialogTitle,
   DialogActions,
+  Link,
 } from '@mui/material';
 import {
   School,
@@ -39,6 +40,10 @@ import * as yup from 'yup';
 import { useNavigate } from 'react-router-dom';
 
 // Validation schemas for each step
+const schoolCodeSchema = yup.object({
+  schoolCode: yup.string().required('School code is required').min(6, 'School code must be at least 6 characters'),
+}).required();
+
 const schoolSchema = yup.object({
   schoolName: yup.string().required('School name is required'),
   address: yup.string().required('Address is required'),
@@ -59,6 +64,10 @@ const adminSchema = yup.object({
 const otpSchema = yup.object({
   otp: yup.string().length(6, 'OTP must be 6 digits').required('OTP is required'),
 }).required();
+
+interface SchoolCodeData {
+  schoolCode: string;
+}
 
 interface SchoolData {
   schoolName: string;
@@ -86,13 +95,19 @@ const OnboardingForm: React.FC = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [otpDialogOpen, setOtpDialogOpen] = useState(false);
+  const [demoRequestDialogOpen, setDemoRequestDialogOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [demoRequestSuccess, setDemoRequestSuccess] = useState(false);
   const navigate = useNavigate();
 
-  const steps = ['School Information', 'Admin Details', 'Verification'];
+  const steps = ['School Code', 'School Information', 'Admin Details', 'Verification'];
 
   // Form hooks for each step
+  const schoolCodeForm = useForm<SchoolCodeData>({
+    resolver: yupResolver(schoolCodeSchema),
+  });
+
   const schoolForm = useForm<SchoolData>({
     resolver: yupResolver(schoolSchema),
   });
@@ -109,11 +124,22 @@ const OnboardingForm: React.FC = () => {
     setError('');
     
     if (activeStep === 0) {
-      const isValid = await schoolForm.trigger();
+      const isValid = await schoolCodeForm.trigger();
       if (isValid) {
-        setActiveStep(1);
+        // Simulate school code validation
+        const schoolCode = schoolCodeForm.getValues('schoolCode');
+        if (schoolCode === 'DEMO123' || schoolCode === 'TEST456') {
+          setActiveStep(1);
+        } else {
+          setError('Invalid school code. Please use DEMO123 or TEST456 for demo.');
+        }
       }
     } else if (activeStep === 1) {
+      const isValid = await schoolForm.trigger();
+      if (isValid) {
+        setActiveStep(2);
+      }
+    } else if (activeStep === 2) {
       const isValid = await adminForm.trigger();
       if (isValid) {
         setOtpDialogOpen(true);
@@ -162,56 +188,112 @@ const OnboardingForm: React.FC = () => {
     }
   };
 
+  const renderSchoolCodeForm = () => (
+    <Box component="form" onSubmit={schoolCodeForm.handleSubmit(handleNext)}>
+      <Box sx={{ textAlign: 'center', mb: 4 }}>
+        <Typography variant="h6" gutterBottom fontWeight="bold" color="primary">
+          Enter Your School Code
+        </Typography>
+        <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+          Please enter the school code provided to you to begin the registration process.
+        </Typography>
+      </Box>
+      
+      <Controller
+        name="schoolCode"
+        control={schoolCodeForm.control}
+        render={({ field, fieldState }) => (
+          <TextField
+            {...field}
+            fullWidth
+            label="School Code"
+            placeholder="Enter your school code"
+            error={!!fieldState.error}
+            helperText={fieldState.error?.message || "Demo codes: DEMO123 or TEST456"}
+            InputProps={{
+              startAdornment: (
+                <InputAdornment position="start">
+                  <School color="action" />
+                </InputAdornment>
+              ),
+            }}
+            sx={{ mb: 3 }}
+          />
+        )}
+      />
+      
+      <Box sx={{ textAlign: 'center' }}>
+        <Typography variant="caption" color="text.secondary">
+          Don't have a school code?{' '}
+          <Link 
+            component="button"
+            onClick={() => setDemoRequestDialogOpen(true)}
+            sx={{ textDecoration: 'none', color: 'primary.main', cursor: 'pointer' }}
+          >
+            Request a demo code here
+          </Link>
+        </Typography>
+      </Box>
+    </Box>
+  );
+
   const renderSchoolForm = () => (
     <Box component="form" onSubmit={schoolForm.handleSubmit(handleNext)}>
-      <Grid container spacing={3}>
-        <Grid item xs={12}>
-          <Controller
-            name="schoolName"
-            control={schoolForm.control}
-            render={({ field, fieldState }) => (
-              <TextField
-                {...field}
-                fullWidth
-                label="School Name"
-                error={!!fieldState.error}
-                helperText={fieldState.error?.message}
-                InputProps={{
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <School color="action" />
-                    </InputAdornment>
-                  ),
-                }}
-              />
-            )}
-          />
-        </Grid>
-        <Grid item xs={12}>
-          <Controller
-            name="address"
-            control={schoolForm.control}
-            render={({ field, fieldState }) => (
-              <TextField
-                {...field}
-                fullWidth
-                label="Address"
-                multiline
-                rows={3}
-                error={!!fieldState.error}
-                helperText={fieldState.error?.message}
-                InputProps={{
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <LocationOn color="action" />
-                    </InputAdornment>
-                  ),
-                }}
-              />
-            )}
-          />
-        </Grid>
-        <Grid item xs={12} md={6}>
+      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 4, width: '100%', minHeight: '400px' }}>
+        <Controller
+          name="schoolName"
+          control={schoolForm.control}
+          render={({ field, fieldState }) => (
+            <TextField
+              {...field}
+              fullWidth
+              label="School Name"
+              placeholder="Enter your school name (e.g., Greenwood High School)"
+              error={!!fieldState.error}
+              helperText={fieldState.error?.message || "Enter the official name of your educational institution"}
+              sx={{ minHeight: 80 }}
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <School color="action" />
+                  </InputAdornment>
+                ),
+              }}
+            />
+          )}
+        />
+        
+        <Controller
+          name="address"
+          control={schoolForm.control}
+          render={({ field, fieldState }) => (
+            <TextField
+              {...field}
+              fullWidth
+              label="Address"
+              placeholder="Enter complete school address"
+              multiline
+              rows={3}
+              error={!!fieldState.error}
+              helperText={fieldState.error?.message || "Include street address, city, state, and postal code"}
+              sx={{ minHeight: 120 }}
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <LocationOn color="action" />
+                  </InputAdornment>
+                ),
+              }}
+            />
+          )}
+        />
+        
+        <Box sx={{ 
+          display: 'flex', 
+          flexDirection: { xs: 'column', md: 'row' }, 
+          gap: 3,
+          width: '100%'
+        }}>
           <Controller
             name="phone"
             control={schoolForm.control}
@@ -220,8 +302,10 @@ const OnboardingForm: React.FC = () => {
                 {...field}
                 fullWidth
                 label="Phone Number"
+                placeholder="+1 (555) 123-4567"
                 error={!!fieldState.error}
-                helperText={fieldState.error?.message}
+                helperText={fieldState.error?.message || "Main contact number for the school"}
+                sx={{ minHeight: 80, flex: 1 }}
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
@@ -232,8 +316,7 @@ const OnboardingForm: React.FC = () => {
               />
             )}
           />
-        </Grid>
-        <Grid item xs={12} md={6}>
+          
           <Controller
             name="email"
             control={schoolForm.control}
@@ -243,8 +326,10 @@ const OnboardingForm: React.FC = () => {
                 fullWidth
                 label="Email Address"
                 type="email"
+                placeholder="admin@schoolname.edu"
                 error={!!fieldState.error}
-                helperText={fieldState.error?.message}
+                helperText={fieldState.error?.message || "Primary email address for school communications"}
+                sx={{ minHeight: 80, flex: 1 }}
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
@@ -255,37 +340,38 @@ const OnboardingForm: React.FC = () => {
               />
             )}
           />
-        </Grid>
-        <Grid item xs={12}>
-          <Controller
-            name="affiliationBoard"
-            control={schoolForm.control}
-            render={({ field, fieldState }) => (
-              <TextField
-                {...field}
-                fullWidth
-                label="Affiliation Board"
-                error={!!fieldState.error}
-                helperText={fieldState.error?.message}
-                InputProps={{
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <Business color="action" />
-                    </InputAdornment>
-                  ),
-                }}
-              />
-            )}
-          />
-        </Grid>
-      </Grid>
+        </Box>
+        
+        <Controller
+          name="affiliationBoard"
+          control={schoolForm.control}
+          render={({ field, fieldState }) => (
+            <TextField
+              {...field}
+              fullWidth
+              label="Affiliation Board"
+              placeholder="e.g., CBSE, ICSE, State Board, International Baccalaureate"
+              error={!!fieldState.error}
+              helperText={fieldState.error?.message || "Educational board your school is affiliated with"}
+              sx={{ minHeight: 80 }}
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <Business color="action" />
+                  </InputAdornment>
+                ),
+              }}
+            />
+          )}
+        />
+      </Box>
     </Box>
   );
 
   const renderAdminForm = () => (
     <Box component="form" onSubmit={adminForm.handleSubmit(handleNext)}>
-      <Grid container spacing={3}>
-        <Grid item xs={12} md={6}>
+      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 3 }}>
           <Controller
             name="firstName"
             control={adminForm.control}
@@ -294,8 +380,9 @@ const OnboardingForm: React.FC = () => {
                 {...field}
                 fullWidth
                 label="First Name"
+                placeholder="Enter your first name"
                 error={!!fieldState.error}
-                helperText={fieldState.error?.message}
+                helperText={fieldState.error?.message || "Enter the administrator's first name"}
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
@@ -306,8 +393,7 @@ const OnboardingForm: React.FC = () => {
               />
             )}
           />
-        </Grid>
-        <Grid item xs={12} md={6}>
+          
           <Controller
             name="lastName"
             control={adminForm.control}
@@ -316,8 +402,9 @@ const OnboardingForm: React.FC = () => {
                 {...field}
                 fullWidth
                 label="Last Name"
+                placeholder="Enter your last name"
                 error={!!fieldState.error}
-                helperText={fieldState.error?.message}
+                helperText={fieldState.error?.message || "Enter the administrator's last name"}
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
@@ -328,8 +415,9 @@ const OnboardingForm: React.FC = () => {
               />
             )}
           />
-        </Grid>
-        <Grid item xs={12} md={6}>
+        </Box>
+        
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 3 }}>
           <Controller
             name="email"
             control={adminForm.control}
@@ -339,8 +427,9 @@ const OnboardingForm: React.FC = () => {
                 fullWidth
                 label="Email Address"
                 type="email"
+                placeholder="admin@schoolname.edu"
                 error={!!fieldState.error}
-                helperText={fieldState.error?.message}
+                helperText={fieldState.error?.message || "This will be your login email address"}
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
@@ -351,8 +440,7 @@ const OnboardingForm: React.FC = () => {
               />
             )}
           />
-        </Grid>
-        <Grid item xs={12} md={6}>
+          
           <Controller
             name="phone"
             control={adminForm.control}
@@ -361,8 +449,9 @@ const OnboardingForm: React.FC = () => {
                 {...field}
                 fullWidth
                 label="Phone Number"
+                placeholder="+1 (555) 123-4567"
                 error={!!fieldState.error}
-                helperText={fieldState.error?.message}
+                helperText={fieldState.error?.message || "Contact number for account verification"}
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
@@ -373,8 +462,9 @@ const OnboardingForm: React.FC = () => {
               />
             )}
           />
-        </Grid>
-        <Grid item xs={12} md={6}>
+        </Box>
+        
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 3 }}>
           <Controller
             name="password"
             control={adminForm.control}
@@ -384,8 +474,9 @@ const OnboardingForm: React.FC = () => {
                 fullWidth
                 label="Password"
                 type={showPassword ? 'text' : 'password'}
+                placeholder="Create a strong password"
                 error={!!fieldState.error}
-                helperText={fieldState.error?.message}
+                helperText={fieldState.error?.message || "Minimum 8 characters with letters and numbers"}
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
@@ -406,8 +497,7 @@ const OnboardingForm: React.FC = () => {
               />
             )}
           />
-        </Grid>
-        <Grid item xs={12} md={6}>
+          
           <Controller
             name="confirmPassword"
             control={adminForm.control}
@@ -417,8 +507,9 @@ const OnboardingForm: React.FC = () => {
                 fullWidth
                 label="Confirm Password"
                 type={showConfirmPassword ? 'text' : 'password'}
+                placeholder="Re-enter your password"
                 error={!!fieldState.error}
-                helperText={fieldState.error?.message}
+                helperText={fieldState.error?.message || "Must match the password above"}
                 InputProps={{
                   startAdornment: (
                     <InputAdornment position="start">
@@ -439,8 +530,8 @@ const OnboardingForm: React.FC = () => {
               />
             )}
           />
-        </Grid>
-      </Grid>
+        </Box>
+      </Box>
     </Box>
   );
 
@@ -530,13 +621,14 @@ const OnboardingForm: React.FC = () => {
 
           {/* Form Content */}
           <Box sx={{ minHeight: 400 }}>
-            {activeStep === 0 && renderSchoolForm()}
-            {activeStep === 1 && renderAdminForm()}
-            {activeStep === 2 && renderVerificationStep()}
+            {activeStep === 0 && renderSchoolCodeForm()}
+            {activeStep === 1 && renderSchoolForm()}
+            {activeStep === 2 && renderAdminForm()}
+            {activeStep === 3 && renderVerificationStep()}
           </Box>
 
           {/* Navigation Buttons */}
-          {activeStep < 2 && (
+          {activeStep < 3 && (
             <Box sx={{ display: 'flex', justifyContent: 'space-between', mt: 4 }}>
               <Button
                 disabled={activeStep === 0}
@@ -610,6 +702,155 @@ const OnboardingForm: React.FC = () => {
           >
             {loading ? 'Verifying...' : 'Verify'}
           </Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* Demo Request Dialog */}
+      <Dialog
+        open={demoRequestDialogOpen}
+        onClose={() => !loading && setDemoRequestDialogOpen(false)}
+        maxWidth="sm"
+        fullWidth
+      >
+        <DialogTitle>
+          <Typography variant="h6" fontWeight="bold">
+            Request Demo Access
+          </Typography>
+        </DialogTitle>
+        <DialogContent>
+          {!demoRequestSuccess ? (
+            <>
+              <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+                Fill out the form below to request a demo code for your school. We'll get back to you within 24 hours.
+              </Typography>
+              
+              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                <TextField
+                  fullWidth
+                  label="School Name"
+                  placeholder="Enter your school name"
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <School color="action" />
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+                
+                <TextField
+                  fullWidth
+                  label="Contact Person"
+                  placeholder="Your name"
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <Person color="action" />
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+                
+                <TextField
+                  fullWidth
+                  label="Email Address"
+                  type="email"
+                  placeholder="your.email@school.com"
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <Email color="action" />
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+                
+                <TextField
+                  fullWidth
+                  label="Phone Number"
+                  placeholder="+1 (555) 123-4567"
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <Phone color="action" />
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+                
+                <TextField
+                  fullWidth
+                  label="Number of Students"
+                  placeholder="e.g., 500"
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <School color="action" />
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+                
+                <TextField
+                  fullWidth
+                  label="Additional Notes"
+                  multiline
+                  rows={3}
+                  placeholder="Tell us about your school and what you're looking for..."
+                />
+              </Box>
+            </>
+          ) : (
+            <Box sx={{ textAlign: 'center', py: 2 }}>
+              <CheckCircle sx={{ fontSize: 60, color: 'success.main', mb: 2 }} />
+              <Typography variant="h6" gutterBottom fontWeight="bold">
+                Request Submitted!
+              </Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                Thank you for your interest in VidyaHive. We've received your demo request and will contact you within 24 hours.
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                In the meantime, you can use our demo codes: <strong>DEMO123</strong> or <strong>TEST456</strong>
+              </Typography>
+            </Box>
+          )}
+        </DialogContent>
+        <DialogActions sx={{ p: 3 }}>
+          {!demoRequestSuccess ? (
+            <>
+              <Button
+                onClick={() => setDemoRequestDialogOpen(false)}
+                disabled={loading}
+                variant="outlined"
+              >
+                Cancel
+              </Button>
+              <Button
+                onClick={() => {
+                  setLoading(true);
+                  // Simulate API call
+                  setTimeout(() => {
+                    setDemoRequestSuccess(true);
+                    setLoading(false);
+                  }, 2000);
+                }}
+                variant="contained"
+                disabled={loading}
+              >
+                {loading ? 'Submitting...' : 'Submit Request'}
+              </Button>
+            </>
+          ) : (
+            <Button
+              onClick={() => {
+                setDemoRequestDialogOpen(false);
+                setDemoRequestSuccess(false);
+              }}
+              variant="contained"
+            >
+              Close
+            </Button>
+          )}
         </DialogActions>
       </Dialog>
     </Box>

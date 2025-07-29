@@ -131,21 +131,21 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   useEffect(() => {
     const initializeAuth = async () => {
       try {
-        const storedUser = localStorage.getItem('user');
+    const storedUser = localStorage.getItem('user');
         const storedToken = localStorage.getItem('authToken');
         
         if (storedUser && storedToken) {
           // In a real app, you'd validate the token with the server
           const userData = JSON.parse(storedUser);
           setUser(userData);
-        }
+    }
       } catch (error) {
         console.error('Error initializing auth:', error);
         // Clear invalid data
         localStorage.removeItem('user');
         localStorage.removeItem('authToken');
       } finally {
-        setLoading(false);
+    setLoading(false);
       }
     };
 
