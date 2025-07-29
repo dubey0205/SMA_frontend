@@ -2,10 +2,8 @@ import React from 'react';
 import {
   Box,
   Card,
-  CardContent,
   Typography,
   Button,
-  Alert,
   Container,
   Table,
   TableBody,
@@ -13,7 +11,6 @@ import {
   TableContainer,
   TableHead,
   TableRow,
-  Paper,
   Avatar,
   Chip,
   IconButton,
@@ -22,11 +19,8 @@ import {
 import {
   School,
   Add,
-  Engineering,
   People,
   MoreVert,
-  NavigateBefore,
-  NavigateNext,
 } from '@mui/icons-material';
 
 const ClassesManagement: React.FC = () => {
