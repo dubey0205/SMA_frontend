@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Box,
   Card,
@@ -18,6 +18,13 @@ import {
   TableContainer,
   TableHead,
   TableRow,
+  Alert,
+  Stack,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  Link,
 } from '@mui/material';
 import {
   Assignment,
@@ -38,8 +45,16 @@ import {
   Pie,
   Cell,
 } from 'recharts';
+import { useCertificates } from '../../contexts/CertificateContext';
+import { useAuth } from '../../contexts/AuthContext';
+import { CertificateStatus, Certificate } from '../../types';
 
 const StudentDashboard: React.FC = () => {
+  const { certificates } = useCertificates();
+  const { user } = useAuth();
+  const [viewDialogOpen, setViewDialogOpen] = useState(false);
+  const [selectedCertificate, setSelectedCertificate] = useState<Certificate | null>(null);
+
   // Mock data
   const currentGrades = [
     { subject: 'Mathematics', grade: 'A+', percentage: 95, color: '#10b981' },
@@ -121,6 +136,56 @@ const StudentDashboard: React.FC = () => {
     { status: 'Absent', count: 9, color: '#ef4444' },
     { status: 'Late', count: 9, color: '#3B82F6' },
   ];
+
+  const formatDate = (value?: string) => {
+    if (!value) return '—';
+    try {
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) {
+        return value;
+      }
+      return date.toLocaleDateString();
+    } catch {
+      return value;
+    }
+  };
+
+  const studentCertificates = useMemo(() => {
+    if (!user) return [];
+
+    return certificates.filter((certificate) => {
+      if (certificate.status !== CertificateStatus.APPROVED) {
+        return false;
+      }
+      const matchesId = certificate.studentId === user.id;
+      const matchesEmail =
+        certificate.studentEmail &&
+        user.email &&
+        certificate.studentEmail.toLowerCase() === user.email.toLowerCase();
+
+      return matchesId || matchesEmail;
+    });
+  }, [certificates, user]);
+
+  const handleViewCertificate = (certificate: Certificate) => {
+    if (!certificate.templateUrl) {
+      return;
+    }
+    setSelectedCertificate(certificate);
+    setViewDialogOpen(true);
+  };
+
+  const handleCloseViewDialog = () => {
+    setViewDialogOpen(false);
+    setSelectedCertificate(null);
+  };
+
+  const handleDownloadTemplate = (certificate: Certificate) => {
+    if (!certificate.templateUrl) {
+      return;
+    }
+    window.open(certificate.templateUrl, '_blank', 'noopener');
+  };
 
   return (
     <Box sx={{ p: 3 }}>
@@ -350,6 +415,140 @@ const StudentDashboard: React.FC = () => {
           </CardContent>
         </Card>
       </Box>
+
+      {/* Certificates */}
+      <Box sx={{ mb: 4 }}>
+        <Card>
+          <CardContent>
+            <Typography variant="h6" fontWeight="bold" gutterBottom>
+              Your Certificates
+            </Typography>
+            <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+              Certificates approved by administrators are available for download and verification.
+            </Typography>
+            {studentCertificates.length === 0 ? (
+              <Alert severity="info">No certificates have been published to your account yet.</Alert>
+            ) : (
+              <TableContainer>
+                <Table>
+                  <TableHead>
+                    <TableRow>
+                      <TableCell>Certificate</TableCell>
+                      <TableCell>Issued By</TableCell>
+                      <TableCell>Issued On</TableCell>
+                      <TableCell align="right">Actions</TableCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {studentCertificates.map((certificate) => {
+                      const hasTemplate = Boolean(certificate.templateUrl);
+
+                      return (
+                        <TableRow key={certificate.id} hover>
+                          <TableCell>
+                            <Typography variant="subtitle2" fontWeight={600}>
+                              {certificate.title}
+                            </Typography>
+                            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                              {certificate.description}
+                            </Typography>
+                            {certificate.templateName && (
+                              <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>
+                                Template: {certificate.templateName}
+                              </Typography>
+                            )}
+                          </TableCell>
+                          <TableCell>
+                            <Typography variant="subtitle2">{certificate.issuedByName}</Typography>
+                            <Typography variant="caption" color="text.secondary">
+                              Teacher ID: {certificate.issuedBy}
+                            </Typography>
+                          </TableCell>
+                          <TableCell>
+                            <Typography variant="body2">
+                              {formatDate(certificate.approvedOn || certificate.issuedOn)}
+                            </Typography>
+                          </TableCell>
+                          <TableCell align="right">
+                            <Stack direction="row" spacing={1} justifyContent="flex-end">
+                              <Button
+                                variant="outlined"
+                                size="small"
+                                disabled={!hasTemplate}
+                                onClick={() => handleViewCertificate(certificate)}
+                              >
+                                View
+                              </Button>
+                              <Button
+                                variant="contained"
+                                size="small"
+                                color="primary"
+                                disabled={!hasTemplate}
+                                onClick={() => handleDownloadTemplate(certificate)}
+                              >
+                                Download
+                              </Button>
+                            </Stack>
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })}
+                  </TableBody>
+                </Table>
+              </TableContainer>
+            )}
+          </CardContent>
+        </Card>
+      </Box>
+
+      <Dialog open={viewDialogOpen} onClose={handleCloseViewDialog} maxWidth="md" fullWidth>
+        <DialogTitle>{selectedCertificate?.title ?? 'Certificate Preview'}</DialogTitle>
+        <DialogContent dividers>
+          {selectedCertificate?.templateUrl ? (
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+              {selectedCertificate.templateName && (
+                <Typography variant="subtitle1" fontWeight={600}>
+                  {selectedCertificate.templateName}
+                </Typography>
+              )}
+              <Typography variant="body2" color="text.secondary">
+                The certificate template was provided by the school administrator. Use the download button to obtain an official copy.
+              </Typography>
+              <Box
+                component="iframe"
+                src={selectedCertificate.templateUrl}
+                title="Certificate preview"
+                sx={{
+                  width: '100%',
+                  minHeight: 360,
+                  border: '1px solid',
+                  borderColor: 'divider',
+                  borderRadius: 1,
+                }}
+              />
+              <Typography variant="body2">
+                If the preview does not load,{' '}
+                <Link href={selectedCertificate.templateUrl} target="_blank" rel="noopener">
+                  open the template in a new tab
+                </Link>
+                .
+              </Typography>
+            </Box>
+          ) : (
+            <Alert severity="info">
+              This certificate does not have a template attached yet. Please contact your school administrator.
+            </Alert>
+          )}
+        </DialogContent>
+        <DialogActions>
+          {selectedCertificate?.templateUrl && (
+            <Button onClick={() => handleDownloadTemplate(selectedCertificate)} variant="contained">
+              Download
+            </Button>
+          )}
+          <Button onClick={handleCloseViewDialog}>Close</Button>
+        </DialogActions>
+      </Dialog>
 
       {/* Today's Schedule and Upcoming Assignments */}
       <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3 }}>

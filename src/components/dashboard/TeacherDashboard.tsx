@@ -32,6 +32,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from 'recharts';
+import TeacherCertificates from '../teachers/TeacherCertificates';
 
 const TeacherDashboard: React.FC = () => {
   const [selectedClass, setSelectedClass] = useState('1');
@@ -413,6 +414,7 @@ const TeacherDashboard: React.FC = () => {
           </Card>
         </Box>
       </Box>
+      <TeacherCertificates />
     </Box>
   );
 };

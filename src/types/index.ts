@@ -277,3 +277,41 @@ export interface PaginatedResponse<T> {
   limit: number;
   totalPages: number;
 } 
+
+export enum CertificateStatus {
+  DRAFT = 'draft',
+  PENDING_APPROVAL = 'pending_approval',
+  APPROVED = 'approved',
+  REJECTED = 'rejected',
+}
+
+export interface Certificate {
+  id: string;
+  title: string;
+  description: string;
+  studentId: string;
+  studentName: string;
+  studentEmail?: string;
+  className: string;
+  issuedBy: string;
+  issuedByName: string;
+  issuedOn: string;
+  status: CertificateStatus;
+  approvedBy?: string;
+  approvedByName?: string;
+  approvedOn?: string;
+  rejectionReason?: string;
+  templateName?: string;
+  templateUrl?: string;
+  notes?: string;
+}
+
+export interface CertificateRequestInput {
+  title: string;
+  description: string;
+  studentId: string;
+  studentName: string;
+  studentEmail?: string;
+  className: string;
+  notes?: string;
+}

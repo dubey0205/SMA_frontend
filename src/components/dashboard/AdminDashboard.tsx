@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Box,
   Card,
@@ -8,6 +8,20 @@ import {
   Chip,
   IconButton,
   Button,
+  Alert,
+  Divider,
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  TextField,
 } from '@mui/material';
 import {
   People,
@@ -33,8 +47,25 @@ import {
   BarChart,
   Bar,
 } from 'recharts';
+import { useCertificates } from '../../contexts/CertificateContext';
+import { useAuth } from '../../contexts/AuthContext';
+import { CertificateStatus } from '../../types';
+import type { Certificate } from '../../types';
 
 const AdminDashboard: React.FC = () => {
+  const { certificates, approveCertificate, rejectCertificate } = useCertificates();
+  const { user } = useAuth();
+  const [actionFeedback, setActionFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+  const [rejectDialogOpen, setRejectDialogOpen] = useState(false);
+  const [selectedCertificate, setSelectedCertificate] = useState<Certificate | null>(null);
+  const [rejectionReason, setRejectionReason] = useState('');
+  const [reasonError, setReasonError] = useState('');
+  const [templateDialogOpen, setTemplateDialogOpen] = useState(false);
+  const [templateCertificate, setTemplateCertificate] = useState<Certificate | null>(null);
+  const [templateName, setTemplateName] = useState('');
+  const [templateUrl, setTemplateUrl] = useState('');
+  const [templateErrors, setTemplateErrors] = useState<{ templateName?: string; templateUrl?: string }>({});
+
   // Mock data for charts
   const attendanceData = [
     { month: 'Jan', present: 95, absent: 5 },
@@ -127,6 +158,146 @@ const AdminDashboard: React.FC = () => {
       color: '#6B7280',
     },
   ];
+
+  const formatDate = (value?: string) => {
+    if (!value) return '—';
+    try {
+      const parsed = new Date(value);
+      if (Number.isNaN(parsed.getTime())) {
+        return value;
+      }
+      return parsed.toLocaleString();
+    } catch {
+      return value;
+    }
+  };
+
+  const pendingCertificates = useMemo(
+    () => certificates.filter((certificate) => certificate.status === CertificateStatus.PENDING_APPROVAL),
+    [certificates]
+  );
+
+  const approvedCertificates = useMemo(
+    () => certificates.filter((certificate) => certificate.status === CertificateStatus.APPROVED),
+    [certificates]
+  );
+
+  const openTemplateDialog = (certificate: Certificate) => {
+    setTemplateCertificate(certificate);
+    setTemplateName(certificate.templateName ?? '');
+    setTemplateUrl(certificate.templateUrl ?? '');
+    setTemplateErrors({});
+    setTemplateDialogOpen(true);
+  };
+
+  const handleConfirmApprove = () => {
+    if (!templateCertificate || !user) {
+      setActionFeedback({ type: 'error', message: 'You must be logged in as an admin to approve certificates.' });
+      return;
+    }
+
+    const trimmedName = templateName.trim();
+    const trimmedUrl = templateUrl.trim();
+    const errors: { templateName?: string; templateUrl?: string } = {};
+
+    if (!trimmedName) {
+      errors.templateName = 'Provide a template name';
+    }
+
+    if (!trimmedUrl) {
+      errors.templateUrl = 'Provide a shareable template link';
+    } else {
+      try {
+        new URL(trimmedUrl);
+      } catch {
+        errors.templateUrl = 'Enter a valid URL';
+      }
+    }
+
+    if (Object.keys(errors).length > 0) {
+      setTemplateErrors(errors);
+      return;
+    }
+
+    approveCertificate(
+      templateCertificate.id,
+      {
+        id: user.id,
+        name: `${user.firstName} ${user.lastName}`,
+      },
+      {
+        templateName: trimmedName,
+        templateUrl: trimmedUrl,
+      }
+    );
+
+    setActionFeedback({
+      type: 'success',
+      message: `Approved certificate "${templateCertificate.title}" for ${templateCertificate.studentName}.`,
+    });
+
+    setTemplateDialogOpen(false);
+    setTemplateCertificate(null);
+    setTemplateName('');
+    setTemplateUrl('');
+    setTemplateErrors({});
+  };
+
+  const handleOpenRejectDialog = (certificate: Certificate) => {
+    setSelectedCertificate(certificate);
+    setRejectionReason('');
+    setReasonError('');
+    setRejectDialogOpen(true);
+  };
+
+  const handleCloseRejectDialog = () => {
+    setRejectDialogOpen(false);
+    setSelectedCertificate(null);
+    setRejectionReason('');
+    setReasonError('');
+  };
+
+  const handleCloseTemplateDialog = () => {
+    setTemplateDialogOpen(false);
+    setTemplateCertificate(null);
+    setTemplateName('');
+    setTemplateUrl('');
+    setTemplateErrors({});
+  };
+
+  const handleReject = () => {
+    if (!selectedCertificate) {
+      return;
+    }
+
+    if (!user) {
+      setActionFeedback({ type: 'error', message: 'You must be logged in as an admin to reject certificates.' });
+      return;
+    }
+
+    if (!rejectionReason.trim()) {
+      setReasonError('Please provide a reason for rejection.');
+      return;
+    }
+
+    rejectCertificate(selectedCertificate.id, rejectionReason, {
+      id: user.id,
+      name: `${user.firstName} ${user.lastName}`,
+    });
+
+    setActionFeedback({
+      type: 'success',
+      message: `Rejected certificate "${selectedCertificate.title}".`,
+    });
+
+    handleCloseRejectDialog();
+  };
+
+  useEffect(() => {
+    if (!actionFeedback) return;
+    const timer = window.setTimeout(() => setActionFeedback(null), 4000);
+    return () => window.clearTimeout(timer);
+  }, [actionFeedback]);
 
   return (
     <Box sx={{ p: 3 }}>
@@ -313,6 +484,138 @@ const AdminDashboard: React.FC = () => {
         </Card>
       </Box>
 
+      {/* Certificate Approvals */}
+      <Box sx={{ mb: 4 }}>
+        <Card>
+          <CardContent>
+            <Box
+              sx={{
+                display: 'flex',
+                flexDirection: { xs: 'column', md: 'row' },
+                alignItems: { xs: 'flex-start', md: 'center' },
+                justifyContent: 'space-between',
+                gap: 2,
+                mb: 3,
+              }}
+            >
+              <Box>
+                <Typography variant="h6" fontWeight="bold">
+                  Certificate Approvals
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  Review certificates allocated by teachers before they are delivered to students.
+                </Typography>
+              </Box>
+              <Stack direction="row" spacing={1}>
+                <Chip label={`${pendingCertificates.length} Pending`} color="warning" />
+                <Chip label={`${approvedCertificates.length} Approved`} color="success" variant="outlined" />
+              </Stack>
+            </Box>
+            <Divider sx={{ mb: 2 }} />
+            {actionFeedback && (
+              <Alert severity={actionFeedback.type} sx={{ mb: 2 }}>
+                {actionFeedback.message}
+              </Alert>
+            )}
+            {pendingCertificates.length === 0 ? (
+              <Alert severity="info">No certificates awaiting approval right now.</Alert>
+            ) : (
+              <TableContainer>
+                <Table>
+                  <TableHead>
+                    <TableRow>
+                      <TableCell>Student</TableCell>
+                      <TableCell>Certificate</TableCell>
+                        <TableCell>Submitted By</TableCell>
+                      <TableCell>Submitted On</TableCell>
+                      <TableCell>Template</TableCell>
+                      <TableCell align="right">Actions</TableCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {pendingCertificates.map((certificate) => (
+                      <TableRow key={certificate.id} hover>
+                        <TableCell>
+                          <Stack spacing={0.5}>
+                            <Typography variant="subtitle2" fontWeight={600}>
+                              {certificate.studentName}
+                            </Typography>
+                            <Typography variant="caption" color="text.secondary">
+                              ID: {certificate.studentId}
+                            </Typography>
+                            {certificate.studentEmail && (
+                              <Typography variant="caption" color="text.secondary">
+                                {certificate.studentEmail}
+                              </Typography>
+                            )}
+                            <Typography variant="caption" color="text.secondary">
+                              {certificate.className}
+                            </Typography>
+                          </Stack>
+                        </TableCell>
+                        <TableCell>
+                          <Typography variant="subtitle2" fontWeight={600}>
+                            {certificate.title}
+                          </Typography>
+                          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                            {certificate.description}
+                          </Typography>
+                        </TableCell>
+                        <TableCell>
+                          <Typography variant="subtitle2">{certificate.issuedByName}</Typography>
+                          <Typography variant="caption" color="text.secondary">
+                            Teacher ID: {certificate.issuedBy}
+                          </Typography>
+                        </TableCell>
+                        <TableCell>
+                          <Typography variant="body2">{formatDate(certificate.issuedOn)}</Typography>
+                        </TableCell>
+                        <TableCell>
+                          {certificate.templateName ? (
+                            <Stack spacing={0.5}>
+                              <Typography variant="subtitle2">{certificate.templateName}</Typography>
+                              {certificate.templateUrl && (
+                                <Typography variant="caption" color="text.secondary">
+                                  {certificate.templateUrl}
+                                </Typography>
+                              )}
+                            </Stack>
+                          ) : (
+                            <Typography variant="caption" color="text.secondary">
+                              Not uploaded
+                            </Typography>
+                          )}
+                        </TableCell>
+                        <TableCell align="right">
+                          <Stack direction="row" spacing={1} justifyContent="flex-end">
+                            <Button
+                              variant="contained"
+                              size="small"
+                              color="success"
+                              onClick={() => openTemplateDialog(certificate)}
+                            >
+                              Approve
+                            </Button>
+                            <Button
+                              variant="outlined"
+                              size="small"
+                              color="error"
+                              onClick={() => handleOpenRejectDialog(certificate)}
+                            >
+                              Reject
+                            </Button>
+                          </Stack>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </TableContainer>
+            )}
+          </CardContent>
+        </Card>
+      </Box>
+
       {/* Recent Activities */}
       <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3 }}>
         <Box sx={{ flex: '1 1 400px', minWidth: 0 }}>
@@ -440,6 +743,100 @@ const AdminDashboard: React.FC = () => {
           </Card>
         </Box>
       </Box>
+
+      <Dialog open={templateDialogOpen} onClose={handleCloseTemplateDialog} maxWidth="sm" fullWidth>
+        <DialogTitle>Approve Certificate & Upload Template</DialogTitle>
+        <DialogContent dividers>
+          {templateCertificate && (
+            <Box sx={{ mb: 3 }}>
+              <Typography variant="subtitle1" fontWeight={600}>
+                {templateCertificate.title}
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                Student: {templateCertificate.studentName}
+              </Typography>
+            </Box>
+          )}
+          <Stack spacing={2}>
+            <TextField
+              label="Template Name"
+              value={templateName}
+              onChange={(event) => {
+                setTemplateName(event.target.value);
+                if (templateErrors.templateName) {
+                  setTemplateErrors((prev) => ({ ...prev, templateName: undefined }));
+                }
+              }}
+              required
+              error={Boolean(templateErrors.templateName)}
+              helperText={templateErrors.templateName || 'Example: Excellence Certificate Template'}
+              fullWidth
+            />
+            <TextField
+              label="Template URL"
+              value={templateUrl}
+              onChange={(event) => {
+                setTemplateUrl(event.target.value);
+                if (templateErrors.templateUrl) {
+                  setTemplateErrors((prev) => ({ ...prev, templateUrl: undefined }));
+                }
+              }}
+              required
+              error={Boolean(templateErrors.templateUrl)}
+              helperText={templateErrors.templateUrl || 'Provide a shareable link to the uploaded certificate (PDF or image).'}
+              fullWidth
+            />
+            <Alert severity="info">
+              Upload the certificate file to your preferred storage (Google Drive, SharePoint, etc.) and paste the public link above.
+              Students will be able to preview and download the exact template you attach here.
+            </Alert>
+          </Stack>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleCloseTemplateDialog}>Cancel</Button>
+          <Button variant="contained" onClick={handleConfirmApprove}>
+            Approve & Attach
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      <Dialog open={rejectDialogOpen} onClose={handleCloseRejectDialog} maxWidth="sm" fullWidth>
+        <DialogTitle>Reject Certificate Request</DialogTitle>
+        <DialogContent>
+          {selectedCertificate && (
+            <Box sx={{ mb: 2 }}>
+              <Typography variant="subtitle1" fontWeight={600}>
+                {selectedCertificate.title}
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                Allocated to {selectedCertificate.studentName} by {selectedCertificate.issuedByName}
+              </Typography>
+            </Box>
+          )}
+          <TextField
+            label="Reason for rejection"
+            value={rejectionReason}
+            onChange={(event) => {
+              setRejectionReason(event.target.value);
+              if (event.target.value.trim()) {
+                setReasonError('');
+              }
+            }}
+            multiline
+            minRows={3}
+            fullWidth
+            autoFocus
+            error={Boolean(reasonError)}
+            helperText={reasonError || 'Provide guidance for the teacher.'}
+          />
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleCloseRejectDialog}>Cancel</Button>
+          <Button variant="contained" color="error" onClick={handleReject}>
+            Reject Certificate
+          </Button>
+        </DialogActions>
+      </Dialog>
     </Box>
   );
 };

@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Box } from '@mui/material';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { CertificateProvider } from './contexts/CertificateContext';
 import { UserRole } from './types';
 import Layout from './components/layout/Layout';
 import LandingPage from './components/landing/LandingPage';
@@ -339,9 +340,11 @@ const AppContent: React.FC = () => {
 const App: React.FC = () => {
   return (
     <Box sx={{ width: '100%', overflow: 'hidden' }}>
-    <AuthProvider>
-      <AppContent />
-    </AuthProvider>
+      <AuthProvider>
+        <CertificateProvider>
+          <AppContent />
+        </CertificateProvider>
+      </AuthProvider>
     </Box>
   );
 };
