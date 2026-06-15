@@ -202,7 +202,7 @@ const TeacherCertificates: React.FC = () => {
             )}
             <Box component="form" onSubmit={handleSubmit} noValidate>
               <Grid container spacing={2}>
-                <Grid item xs={12} md={6}>
+                <Grid size={{ xs: 12, md: 6 }}>
                   <TextField
                     label="Certificate Title"
                     value={formState.title}
@@ -213,7 +213,7 @@ const TeacherCertificates: React.FC = () => {
                     helperText={formErrors.title}
                   />
                 </Grid>
-                <Grid item xs={12} md={6}>
+                <Grid size={{ xs: 12, md: 6 }}>
                   <TextField
                     label="Class / Section"
                     value={formState.className}
@@ -224,7 +224,7 @@ const TeacherCertificates: React.FC = () => {
                     helperText={formErrors.className}
                   />
                 </Grid>
-                <Grid item xs={12} md={4}>
+                <Grid size={{ xs: 12, md: 4 }}>
                   <TextField
                     label="Student ID"
                     value={formState.studentId}
@@ -235,7 +235,7 @@ const TeacherCertificates: React.FC = () => {
                     helperText={formErrors.studentId}
                   />
                 </Grid>
-                <Grid item xs={12} md={4}>
+                <Grid size={{ xs: 12, md: 4 }}>
                   <TextField
                     label="Student Name"
                     value={formState.studentName}
@@ -246,7 +246,7 @@ const TeacherCertificates: React.FC = () => {
                     helperText={formErrors.studentName}
                   />
                 </Grid>
-                <Grid item xs={12} md={4}>
+                <Grid size={{ xs: 12, md: 4 }}>
                   <TextField
                     label="Student Email"
                     type="email"
@@ -256,7 +256,7 @@ const TeacherCertificates: React.FC = () => {
                     helperText="Optional: helps route the certificate to student portal automatically."
                   />
                 </Grid>
-                <Grid item xs={12}>
+                <Grid size={12}>
                   <TextField
                     label="Description"
                     value={formState.description}
@@ -269,7 +269,7 @@ const TeacherCertificates: React.FC = () => {
                     helperText={formErrors.description || 'Provide the reason for issuing this certificate.'}
                   />
                 </Grid>
-                <Grid item xs={12}>
+                <Grid size={12}>
                   <TextField
                     label="Notes for Admin"
                     value={formState.notes}
@@ -280,7 +280,7 @@ const TeacherCertificates: React.FC = () => {
                     helperText="Optional notes or instructions for the admin reviewing this certificate."
                   />
                 </Grid>
-                <Grid item xs={12}>
+                <Grid size={12}>
                   <Button
                     variant="contained"
                     color="primary"

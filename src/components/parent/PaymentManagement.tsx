@@ -21,7 +21,6 @@ import {
   DialogActions,
   TextField,
   MenuItem,
-  useTheme,
 } from '@mui/material';
 import {
   Payment,
@@ -32,7 +31,6 @@ import {
   CheckCircle,
   Schedule,
 } from '@mui/icons-material';
-import { useAuth } from '../../contexts/AuthContext';
 
 interface Fee {
   id: string;
@@ -69,8 +67,6 @@ interface ChildPayment {
 }
 
 const PaymentManagement: React.FC = () => {
-  const theme = useTheme();
-  const { user } = useAuth();
   const [childrenPayments, setChildrenPayments] = useState<ChildPayment[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

@@ -1,19 +1,7 @@
-import type { 
-  User, 
-  Student, 
-  Teacher, 
-  Parent, 
-  Class, 
-  Subject, 
-  Attendance, 
-  Exam, 
-  ExamResult, 
-  Fee, 
-  Payment, 
-  Assignment, 
-  AssignmentSubmission,
-  Notification,
-  Message,
+import type {
+  User,
+  Student,
+  Class,
   DashboardStats,
   ApiResponse,
   PaginationParams,
@@ -29,8 +17,8 @@ const API_TIMEOUT = 10000; // 10 seconds
 const timeout = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 // Enhanced fetch wrapper with timeout and error handling
-async function apiRequest<T>(
-  endpoint: string, 
+export async function apiRequest<T>(
+  endpoint: string,
   options: RequestInit = {}
 ): Promise<ApiResponse<T>> {
   try {
@@ -394,7 +382,7 @@ export const dashboardAPI = {
 
 // Analytics API
 export const analyticsAPI = {
-  getAttendanceData: async (startDate: string, endDate: string): Promise<ApiResponse<any[]>> => {
+  getAttendanceData: async (_startDate: string, _endDate: string): Promise<ApiResponse<any[]>> => {
     await timeout(800);
     
     const data = [

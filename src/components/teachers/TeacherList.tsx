@@ -35,10 +35,7 @@ import {
   Edit,
   Delete,
   Visibility,
-  School,
-  Person,
   Email,
-  Phone,
   Work,
   Star,
 } from '@mui/icons-material';
@@ -344,7 +341,7 @@ const TeacherList: React.FC = () => {
         <Pagination
           count={Math.ceil(filteredTeachers.length / rowsPerPage)}
           page={page}
-          onChange={(e, value) => setPage(value)}
+          onChange={(_e, value) => setPage(value)}
           color="primary"
         />
       </Box>

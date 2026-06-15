@@ -47,7 +47,7 @@ import {
 } from 'recharts';
 import { useCertificates } from '../../contexts/CertificateContext';
 import { useAuth } from '../../contexts/AuthContext';
-import { CertificateStatus, Certificate } from '../../types';
+import { CertificateStatus, type Certificate } from '../../types';
 
 const StudentDashboard: React.FC = () => {
   const { certificates } = useCertificates();

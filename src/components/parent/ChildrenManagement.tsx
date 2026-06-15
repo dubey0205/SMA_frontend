@@ -7,7 +7,6 @@ import {
   Avatar,
   Chip,
   Button,
-  Grid,
   List,
   ListItem,
   ListItemAvatar,
@@ -19,16 +18,12 @@ import {
 } from '@mui/material';
 import {
   Person,
-  School,
-  Grade,
   CalendarToday,
   Assignment,
   TrendingUp,
   Phone,
   Email,
 } from '@mui/icons-material';
-import { useAuth } from '../../contexts/AuthContext';
-import type { Student } from '../../types';
 
 interface ChildInfo {
   id: string;
@@ -48,7 +43,6 @@ interface ChildInfo {
 
 const ChildrenManagement: React.FC = () => {
   const theme = useTheme();
-  const { user } = useAuth();
   const [children, setChildren] = useState<ChildInfo[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

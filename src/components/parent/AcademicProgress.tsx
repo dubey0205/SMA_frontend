@@ -5,12 +5,10 @@ import {
   CardContent,
   Typography,
   Alert,
-  useTheme,
 } from '@mui/material';
 import { TrendingUp } from '@mui/icons-material';
 
 const AcademicProgress: React.FC = () => {
-  const theme = useTheme();
 
   return (
     <Box sx={{ p: 3 }}>

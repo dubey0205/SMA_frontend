@@ -15,7 +15,6 @@ import {
   TableContainer,
   TableHead,
   TableRow,
-  Paper,
   IconButton,
   Menu,
   MenuItem,
@@ -325,7 +324,7 @@ const StudentList: React.FC = () => {
         <Pagination
           count={Math.ceil(filteredStudents.length / rowsPerPage)}
           page={page}
-          onChange={(e, value) => setPage(value)}
+          onChange={(_e, value) => setPage(value)}
           color="primary"
         />
       </Box>
