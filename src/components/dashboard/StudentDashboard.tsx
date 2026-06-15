@@ -26,6 +26,7 @@ import {
   DialogTitle,
   Link,
 } from '@mui/material';
+import { alpha } from '@mui/material/styles';
 import {
   Assignment,
   Schedule,
@@ -188,7 +189,7 @@ const StudentDashboard: React.FC = () => {
   };
 
   return (
-    <Box sx={{ p: 3 }}>
+    <Box>
       <Box sx={{ mb: 4 }}>
         <Typography variant="h4" component="h1" gutterBottom fontWeight="bold">
           Student Dashboard
@@ -199,29 +200,31 @@ const StudentDashboard: React.FC = () => {
       </Box>
 
       {/* Quick Stats */}
-      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3, mb: 4 }}>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2.5, mb: 3 }}>
         {quickStats.map((stat, index) => (
-          <Box key={index} sx={{ flex: '1 1 250px', minWidth: 0 }}>
+          <Box key={index} sx={{ flex: '1 1 220px', minWidth: 0 }}>
             <Card>
               <CardContent>
-                <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                  <Avatar
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                  <Box
                     sx={{
-                      bgcolor: stat.color,
-                      width: 48,
-                      height: 48,
-                      mr: 2,
+                      width: 44,
+                      height: 44,
+                      borderRadius: 2.5,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      bgcolor: alpha(stat.color, 0.12),
+                      color: stat.color,
                     }}
                   >
                     {stat.icon}
-                  </Avatar>
-                  <Box>
-                    <Typography variant="h4" component="div" fontWeight="bold">
+                  </Box>
+                  <Box sx={{ minWidth: 0 }}>
+                    <Typography variant="h4" component="div">
                       {stat.value}
                     </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      {stat.title}
-                    </Typography>
+                    <Typography variant="body2">{stat.title}</Typography>
                   </Box>
                 </Box>
               </CardContent>

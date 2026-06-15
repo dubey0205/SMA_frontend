@@ -36,6 +36,7 @@ import {
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { UserRole } from '../../types';
+import { SIDEBAR_WIDTH, HEADER_HEIGHT } from '../../theme/theme';
 import VidyaHiveLogo from '../common/VidyaHiveLogo';
 
 interface SidebarProps {
@@ -44,11 +45,11 @@ interface SidebarProps {
   variant?: 'persistent' | 'temporary';
 }
 
-interface MenuItem {
+interface NavItem {
   title: string;
   path: string;
   icon: React.ReactNode;
-  children?: MenuItem[];
+  children?: NavItem[];
   permission?: string;
 }
 
@@ -62,29 +63,19 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle, variant = 'persistent
 
   const handleItemClick = (path: string) => {
     navigate(path);
-    if (isMobile) {
-      onToggle();
-    }
+    if (isMobile) onToggle();
   };
 
   const handleExpandClick = (title: string) => {
-    setExpandedItems(prev =>
-      prev.includes(title)
-        ? prev.filter(item => item !== title)
-        : [...prev, title]
+    setExpandedItems((prev) =>
+      prev.includes(title) ? prev.filter((item) => item !== title) : [...prev, title]
     );
   };
 
   const isExpanded = (title: string) => expandedItems.includes(title);
 
-  const getMenuItems = (): MenuItem[] => {
-    const baseItems: MenuItem[] = [
-      {
-        title: 'Dashboard',
-        path: '/dashboard',
-        icon: <Dashboard />,
-      },
-    ];
+  const getMenuItems = (): NavItem[] => {
+    const baseItems: NavItem[] = [{ title: 'Dashboard', path: '/dashboard', icon: <Dashboard /> }];
 
     if (user?.role === UserRole.ADMIN) {
       return [
@@ -110,171 +101,78 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle, variant = 'persistent
             { title: 'Schedule', path: '/school/schedule', icon: <CalendarToday /> },
           ],
         },
-        {
-          title: 'Analytics',
-          path: '/analytics',
-          icon: <Analytics />,
-        },
-        {
-          title: 'System Settings',
-          path: '/settings',
-          icon: <Settings />,
-        },
+        { title: 'Analytics', path: '/analytics', icon: <Analytics /> },
+        { title: 'System Settings', path: '/settings', icon: <Settings /> },
       ];
     }
 
     if (user?.role === UserRole.TEACHER) {
       return [
         ...baseItems,
-        {
-          title: 'Classes',
-          path: '/classes',
-          icon: <Class />,
-        },
-        {
-          title: 'Attendance',
-          path: '/attendance',
-          icon: <Assessment />,
-        },
-        {
-          title: 'Grades',
-          path: '/grades',
-          icon: <Assessment />,
-        },
-        {
-          title: 'Students',
-          path: '/students',
-          icon: <People />,
-        },
-        {
-          title: 'Assignments',
-          path: '/assignments',
-          icon: <Book />,
-        },
+        { title: 'Classes', path: '/classes', icon: <Class /> },
+        { title: 'Attendance', path: '/attendance', icon: <Assessment /> },
+        { title: 'Grades', path: '/grades', icon: <Assessment /> },
+        { title: 'Students', path: '/students', icon: <People /> },
+        { title: 'Assignments', path: '/assignments', icon: <Book /> },
       ];
     }
 
     if (user?.role === UserRole.PARENT) {
       return [
         ...baseItems,
-        {
-          title: 'Children',
-          path: '/children',
-          icon: <People />,
-        },
-        {
-          title: 'Academic Progress',
-          path: '/progress',
-          icon: <Assessment />,
-        },
-        {
-          title: 'Payments',
-          path: '/payments',
-          icon: <Payment />,
-        },
-        {
-          title: 'Attendance',
-          path: '/attendance',
-          icon: <CalendarToday />,
-        },
-        {
-          title: 'Communication',
-          path: '/communication',
-          icon: <Message />,
-        },
+        { title: 'Children', path: '/children', icon: <People /> },
+        { title: 'Academic Progress', path: '/progress', icon: <Assessment /> },
+        { title: 'Payments', path: '/payments', icon: <Payment /> },
+        { title: 'Attendance', path: '/attendance', icon: <CalendarToday /> },
+        { title: 'Communication', path: '/communication', icon: <Message /> },
       ];
     }
 
     if (user?.role === UserRole.STUDENT) {
       return [
         ...baseItems,
-        {
-          title: 'My Classes',
-          path: '/classes',
-          icon: <Class />,
-        },
-        {
-          title: 'My Grades',
-          path: '/grades',
-          icon: <Assessment />,
-        },
-        {
-          title: 'My Attendance',
-          path: '/attendance',
-          icon: <CalendarToday />,
-        },
-        {
-          title: 'Assignments',
-          path: '/assignments',
-          icon: <Book />,
-        },
-        {
-          title: 'Schedule',
-          path: '/schedule',
-          icon: <CalendarToday />,
-        },
+        { title: 'My Classes', path: '/classes', icon: <Class /> },
+        { title: 'My Grades', path: '/grades', icon: <Assessment /> },
+        { title: 'My Attendance', path: '/attendance', icon: <CalendarToday /> },
+        { title: 'Assignments', path: '/assignments', icon: <Book /> },
+        { title: 'Schedule', path: '/schedule', icon: <CalendarToday /> },
       ];
     }
 
     return baseItems;
   };
 
-  const renderMenuItem = (item: MenuItem, level: number = 0) => {
-    if (item.permission && !hasPermission(item.permission)) {
-      return null;
-    }
+  const renderMenuItem = (item: NavItem, level = 0) => {
+    if (item.permission && !hasPermission(item.permission)) return null;
 
-    const isActive = location.pathname === item.path;
-    const hasChildren = item.children && item.children.length > 0;
+    const hasChildren = !!item.children?.length;
+    const childActive = hasChildren && item.children!.some((c) => location.pathname === c.path);
+    const isActive = location.pathname === item.path || (!!childActive && !isExpanded(item.title));
 
     return (
       <Box key={item.title}>
-        <ListItem disablePadding>
+        <ListItem disablePadding sx={{ px: 1.5, py: 0.25 }}>
           <ListItemButton
-            onClick={() => {
-              if (hasChildren) {
-                handleExpandClick(item.title);
-              } else {
-                handleItemClick(item.path);
-              }
-            }}
-            sx={{
-              pl: 2 + level * 2,
-              backgroundColor: isActive ? '#fff' : 'transparent',
-              color: isActive ? theme.palette.primary.main : 'inherit',
-              '&:hover': {
-                backgroundColor: isActive ? '#fff' : 'action.hover',
-              },
-              fontWeight: isActive ? 700 : 400,
-            }}
+            selected={isActive}
+            onClick={() => (hasChildren ? handleExpandClick(item.title) : handleItemClick(item.path))}
+            sx={{ pl: 1.5 + level * 1.5, py: 0.85 }}
           >
-            <ListItemIcon
-              sx={{
-                color: isActive ? theme.palette.primary.main : 'inherit',
-                minWidth: 40,
-              }}
-            >
-              {item.icon}
-            </ListItemIcon>
+            <ListItemIcon sx={{ '& svg': { fontSize: 20 } }}>{item.icon}</ListItemIcon>
             <ListItemText
               primary={item.title}
               primaryTypographyProps={{
-                fontWeight: isActive ? 700 : 400,
-                color: isActive ? theme.palette.primary.main : 'inherit',
+                fontSize: '0.875rem',
+                fontWeight: isActive ? 600 : 500,
               }}
             />
-            {hasChildren && (
-              <IconButton size="small">
-                {isExpanded(item.title) ? <ExpandLess /> : <ExpandMore />}
-              </IconButton>
-            )}
+            {hasChildren && (isExpanded(item.title) ? <ExpandLess fontSize="small" /> : <ExpandMore fontSize="small" />)}
           </ListItemButton>
         </ListItem>
 
         {hasChildren && (
           <Collapse in={isExpanded(item.title)} timeout="auto" unmountOnExit>
             <List component="div" disablePadding>
-              {item.children?.map(child => renderMenuItem(child, level + 1))}
+              {item.children!.map((child) => renderMenuItem(child, level + 1))}
             </List>
           </Collapse>
         )}
@@ -283,6 +181,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle, variant = 'persistent
   };
 
   const menuItems = getMenuItems();
+  const roleLabel = user?.role ? user.role.charAt(0).toUpperCase() + user.role.slice(1) : '';
 
   return (
     <Drawer
@@ -291,70 +190,64 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle, variant = 'persistent
       open={open}
       onClose={onToggle}
       sx={{
-        width: 240,
+        width: SIDEBAR_WIDTH,
         flexShrink: 0,
-        '& .MuiDrawer-paper': {
-          width: 240,
-          boxSizing: 'border-box',
-          borderRight: '1px solid',
-          borderColor: 'divider',
-        },
+        '& .MuiDrawer-paper': { width: SIDEBAR_WIDTH, boxSizing: 'border-box' },
       }}
     >
-      <Box sx={{ display: 'flex', alignItems: 'center', p: 2 }}>
-        <Box sx={{ flexGrow: 1, display: 'flex', alignItems: 'center' }}>
-          <VidyaHiveLogo 
-            size="medium" 
-            variant="full" 
-            color="primary"
-            sx={{ mr: 1 }}
-          />
-        </Box>
-        <IconButton onClick={onToggle}>
-          <ChevronLeft />
-        </IconButton>
-      </Box>
-
-      <Divider />
-
-      <Box sx={{ p: 2 }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-          <Avatar
+      {/* Top: brand + close on mobile (the temporary drawer overlays the app bar);
+          on desktop the persistent drawer sits under the fixed app bar, so we just
+          reserve the header height as a spacer — the brand lives in the app bar. */}
+      {variant === 'temporary' ? (
+        <>
+          <Box
             sx={{
-              bgcolor: 'primary.main',
-              width: 40,
-              height: 40,
-              mr: 2,
+              height: HEADER_HEIGHT,
+              display: 'flex',
+              alignItems: 'center',
+              gap: 1.25,
+              px: 2.5,
+              flexShrink: 0,
             }}
           >
-            <Person />
-          </Avatar>
-          <Box>
-            <Typography variant="subtitle2" fontWeight="bold">
-              {user?.firstName ?? ''} {user?.lastName ?? ''}
-            </Typography>
-            <Typography variant="caption" color="text.secondary">
-              {(user?.role ? user.role.charAt(0).toUpperCase() + user.role.slice(1) : '')}
-            </Typography>
+            <VidyaHiveLogo variant="full" size="medium" color="primary" sx={{ flexGrow: 1 }} />
+            <IconButton onClick={onToggle} size="small">
+              <ChevronLeft />
+            </IconButton>
           </Box>
+          <Divider />
+        </>
+      ) : (
+        <Box sx={{ height: HEADER_HEIGHT, flexShrink: 0 }} />
+      )}
+
+      {/* User */}
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, p: 2 }}>
+        <Avatar sx={{ bgcolor: 'primary.main', width: 40, height: 40 }}>
+          {`${user?.firstName?.charAt(0) ?? ''}${user?.lastName?.charAt(0) ?? ''}`.toUpperCase() || <Person />}
+        </Avatar>
+        <Box sx={{ minWidth: 0 }}>
+          <Typography variant="subtitle2" noWrap>
+            {user?.firstName} {user?.lastName}
+          </Typography>
+          <Typography variant="caption" noWrap sx={{ display: 'block' }}>
+            {roleLabel}
+          </Typography>
         </Box>
       </Box>
-
       <Divider />
 
-      <List sx={{ flexGrow: 1 }}>
-        {menuItems.map(item => renderMenuItem(item))}
-      </List>
+      {/* Nav */}
+      <List sx={{ flexGrow: 1, py: 1.5, overflowY: 'auto' }}>{menuItems.map((item) => renderMenuItem(item))}</List>
 
       <Divider />
-
-      <List>
-        <ListItem disablePadding>
-          <ListItemButton onClick={logout}>
-            <ListItemIcon>
+      <List sx={{ py: 1 }}>
+        <ListItem disablePadding sx={{ px: 1.5 }}>
+          <ListItemButton onClick={logout} sx={{ py: 0.85, color: 'error.main' }}>
+            <ListItemIcon sx={{ color: 'error.main', '& svg': { fontSize: 20 } }}>
               <Logout />
             </ListItemIcon>
-            <ListItemText primary="Logout" />
+            <ListItemText primary="Logout" primaryTypographyProps={{ fontSize: '0.875rem', fontWeight: 500 }} />
           </ListItemButton>
         </ListItem>
       </List>
@@ -362,4 +255,4 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle, variant = 'persistent
   );
 };
 
-export default Sidebar; 
+export default Sidebar;

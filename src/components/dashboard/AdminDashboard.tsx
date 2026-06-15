@@ -6,7 +6,6 @@ import {
   Typography,
   Avatar,
   Chip,
-  IconButton,
   Button,
   Alert,
   Divider,
@@ -30,9 +29,9 @@ import {
   Payment,
   TrendingUp,
   TrendingDown,
-  MoreVert,
   Add,
 } from '@mui/icons-material';
+import { alpha } from '@mui/material/styles';
 import {
   LineChart,
   Line,
@@ -300,59 +299,63 @@ const AdminDashboard: React.FC = () => {
   }, [actionFeedback]);
 
   return (
-    <Box sx={{ p: 3 }}>
+    <Box>
       <Box sx={{ mb: 4 }}>
-        <Typography variant="h4" component="h1" gutterBottom fontWeight="bold">
+        <Typography variant="h4" component="h1" gutterBottom>
           Admin Dashboard
         </Typography>
-        <Typography variant="body1" color="text.secondary">
+        <Typography variant="body1">
           Welcome back! Here's what's happening in your school today.
         </Typography>
       </Box>
 
       {/* Stats Cards */}
-      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3, mb: 4 }}>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2.5, mb: 3 }}>
         {statsCards.map((card, index) => (
-          <Box key={index} sx={{ flex: '1 1 250px', minWidth: 0 }}>
+          <Box key={index} sx={{ flex: '1 1 220px', minWidth: 0 }}>
             <Card sx={{ height: '100%' }}>
               <CardContent>
-                <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-                  <Avatar
+                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2 }}>
+                  <Box
                     sx={{
-                      bgcolor: card.color,
-                      width: 48,
-                      height: 48,
-                      mr: 2,
+                      width: 44,
+                      height: 44,
+                      borderRadius: 2.5,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      bgcolor: alpha(card.color, 0.12),
+                      color: card.color,
                     }}
                   >
                     {card.icon}
-                  </Avatar>
-                  <Box sx={{ flexGrow: 1 }}>
-                    <Typography variant="h4" component="div" fontWeight="bold">
-                      {card.value}
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      {card.title}
+                  </Box>
+                  <Box
+                    sx={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 0.5,
+                      px: 1,
+                      py: 0.25,
+                      borderRadius: 1.5,
+                      bgcolor: card.changeType === 'increase' ? alpha('#16A34A', 0.1) : alpha('#DC2626', 0.1),
+                      color: card.changeType === 'increase' ? 'success.main' : 'error.main',
+                    }}
+                  >
+                    {card.changeType === 'increase' ? (
+                      <TrendingUp sx={{ fontSize: 15 }} />
+                    ) : (
+                      <TrendingDown sx={{ fontSize: 15 }} />
+                    )}
+                    <Typography variant="caption" sx={{ fontWeight: 700, color: 'inherit' }}>
+                      {card.change}
                     </Typography>
                   </Box>
-                  <IconButton size="small">
-                    <MoreVert />
-                  </IconButton>
                 </Box>
-                <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                  {card.changeType === 'increase' ? (
-                    <TrendingUp sx={{ color: 'success.main', mr: 1, fontSize: 16 }} />
-                  ) : (
-                    <TrendingDown sx={{ color: 'error.main', mr: 1, fontSize: 16 }} />
-                  )}
-                  <Typography
-                    variant="caption"
-                    color={card.changeType === 'increase' ? 'success.main' : 'error.main'}
-                    sx={{ fontWeight: 600 }}
-                  >
-                    {card.change} from last month
-                  </Typography>
-                </Box>
+                <Typography variant="h4" component="div" sx={{ mb: 0.25 }}>
+                  {card.value}
+                </Typography>
+                <Typography variant="body2">{card.title}</Typography>
               </CardContent>
             </Card>
           </Box>
@@ -675,69 +678,25 @@ const AdminDashboard: React.FC = () => {
         <Box sx={{ flex: '1 1 400px', minWidth: 0 }}>
           <Card>
             <CardContent>
-              <Typography variant="h6" fontWeight="bold" gutterBottom>
+              <Typography variant="h6" gutterBottom>
                 Quick Actions
               </Typography>
-              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2 }}>
-                <Box sx={{ flex: '1 1 150px', minWidth: 0 }}>
+              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5 }}>
+                {[
+                  { label: 'Add Student', icon: <Add /> },
+                  { label: 'Create Class', icon: <School /> },
+                  { label: 'Schedule Exam', icon: <Assessment /> },
+                  { label: 'Fee Structure', icon: <Payment /> },
+                ].map((action) => (
                   <Button
+                    key={action.label}
                     variant="outlined"
-                    fullWidth
-                    startIcon={<Add />}
-                    sx={{
-                      py: 2,
-                      backgroundColor: '#fff !important',
-                      color: '#1B263B !important',
-                      borderColor: '#1B263B !important',
-                      fontWeight: 700,
-                      fontSize: '1.1rem',
-                      borderRadius: 16,
-                      boxShadow: '0 2px 8px rgba(27,38,59,0.08)',
-                      transition: 'background 0.2s, color 0.2s, box-shadow 0.2s',
-                      '& .MuiButton-startIcon': {
-                        color: '#1B263B !important',
-                      },
-                      '&:hover': {
-                        backgroundColor: '#e3f0ff !important',
-                        color: '#1B263B !important',
-                        borderColor: '#3A86FF !important',
-                        boxShadow: '0 4px 16px rgba(58,134,255,0.10)',
-                      },
-                    }}
+                    startIcon={action.icon}
+                    sx={{ flex: '1 1 160px', justifyContent: 'flex-start', py: 1.5 }}
                   >
-                    Add Student
+                    {action.label}
                   </Button>
-                </Box>
-                <Box sx={{ flex: '1 1 150px', minWidth: 0 }}>
-                  <Button
-                    variant="outlined"
-                    fullWidth
-                    startIcon={<School />}
-                    sx={{ py: 2 }}
-                  >
-                    Create Class
-                  </Button>
-                </Box>
-                <Box sx={{ flex: '1 1 150px', minWidth: 0 }}>
-                  <Button
-                    variant="outlined"
-                    fullWidth
-                    startIcon={<Assessment />}
-                    sx={{ py: 2 }}
-                  >
-                    Schedule Exam
-                  </Button>
-                </Box>
-                <Box sx={{ flex: '1 1 150px', minWidth: 0 }}>
-                  <Button
-                    variant="outlined"
-                    fullWidth
-                    startIcon={<Payment />}
-                    sx={{ py: 2 }}
-                  >
-                    Fee Structure
-                  </Button>
-                </Box>
+                ))}
               </Box>
             </CardContent>
           </Card>

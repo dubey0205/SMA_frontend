@@ -4,115 +4,85 @@ import { ThemeProvider } from '@mui/material/styles';
 import { Toaster } from 'react-hot-toast';
 import Sidebar from './Sidebar';
 import Header from './Header';
-import { theme, darkTheme } from '../../theme/theme';
+import { theme, SIDEBAR_WIDTH, HEADER_HEIGHT } from '../../theme/theme';
 
 interface LayoutProps {
   children: React.ReactNode;
 }
 
-const Layout: React.FC<LayoutProps> = ({ children }) => {
-  const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    const stored = localStorage.getItem('isDarkMode');
-    return stored ? JSON.parse(stored) : false;
-  });
-  const themeInstance = isDarkMode ? darkTheme : theme;
-  const themeHook = useTheme();
-  const isMobile = useMediaQuery(themeHook.breakpoints.down('md'));
-  const isSmallMobile = useMediaQuery(themeHook.breakpoints.down('sm'));
+const LayoutContent: React.FC<LayoutProps> = ({ children }) => {
+  const muiTheme = useTheme();
+  const isMobile = useMediaQuery(muiTheme.breakpoints.down('md'));
+  const isSmallMobile = useMediaQuery(muiTheme.breakpoints.down('sm'));
+  const [sidebarOpen, setSidebarOpen] = useState(!isMobile);
 
-  // Auto-close sidebar on mobile
+  // Keep the sidebar collapsed on mobile and expanded on larger screens.
   useEffect(() => {
-    if (isMobile) {
-      setSidebarOpen(false);
-    } else {
-      setSidebarOpen(true);
-    }
+    setSidebarOpen(!isMobile);
   }, [isMobile]);
 
-  const handleSidebarToggle = () => {
-    setSidebarOpen(!sidebarOpen);
-  };
-
-  const handleThemeToggle = () => {
-    setIsDarkMode((prev: boolean) => {
-      localStorage.setItem('isDarkMode', JSON.stringify(!prev));
-      return !prev;
-    });
-  };
+  const handleSidebarToggle = () => setSidebarOpen((prev) => !prev);
 
   return (
-    <ThemeProvider theme={themeInstance}>
+    <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: 'background.default' }}>
       <CssBaseline />
-      <Box sx={{ display: 'flex', minHeight: '100vh' }}>
-        <Sidebar 
-          open={sidebarOpen} 
-          onToggle={handleSidebarToggle}
-          variant={isMobile ? 'temporary' : 'persistent'}
-        />
+      <Sidebar
+        open={sidebarOpen}
+        onToggle={handleSidebarToggle}
+        variant={isMobile ? 'temporary' : 'persistent'}
+      />
+      <Box
+        component="main"
+        sx={{
+          flexGrow: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          minHeight: '100vh',
+          width: '100%',
+          minWidth: 0,
+          ml: { xs: 0, md: sidebarOpen ? `${SIDEBAR_WIDTH}px` : 0 },
+          transition: muiTheme.transitions.create('margin', {
+            easing: muiTheme.transitions.easing.sharp,
+            duration: muiTheme.transitions.duration.leavingScreen,
+          }),
+        }}
+      >
+        <Header onSidebarToggle={handleSidebarToggle} />
         <Box
-          component="main"
           sx={{
             flexGrow: 1,
-            display: 'flex',
-            flexDirection: 'column',
-            minHeight: '100vh',
-            width: '100%',
+            mt: `${HEADER_HEIGHT}px`,
+            p: { xs: 2, sm: 3 },
+            maxWidth: '100%',
+            overflowX: 'hidden',
           }}
         >
-          <Header
-            onSidebarToggle={handleSidebarToggle}
-            onThemeToggle={handleThemeToggle}
-            isDarkMode={isDarkMode}
-          />
-          <Box
-            sx={{
-              flexGrow: 1,
-              mt: { xs: 7, sm: 8, md: 8 },
-              ml: { 
-                xs: 0, 
-                md: sidebarOpen ? '240px' : 0 
-              },
-              p: { 
-                xs: 1, 
-                sm: 2, 
-                md: 2 
-              },
-              width: { 
-                xs: '100%', 
-                md: sidebarOpen ? 'calc(100% - 240px)' : '100%' 
-              },
-              maxWidth: '100%',
-              overflow: 'hidden',
-              transition: themeInstance.transitions.create(['margin', 'width'], {
-                easing: themeInstance.transitions.easing.sharp,
-                duration: themeInstance.transitions.duration.leavingScreen,
-              }),
-              '@media (max-width:600px)': {
-                p: 1,
-              },
-            }}
-          >
-            {children}
-          </Box>
+          {children}
         </Box>
       </Box>
       <Toaster
-        position={isSmallMobile ? "top-center" : "top-right"}
+        position={isSmallMobile ? 'top-center' : 'top-right'}
         toastOptions={{
           duration: 4000,
           style: {
-            background: themeInstance.palette.background.paper,
-            color: themeInstance.palette.text.primary,
-            border: `1px solid ${themeInstance.palette.divider}`,
-            borderRadius: '12px',
-            fontSize: isSmallMobile ? '0.875rem' : '1rem',
+            background: theme.palette.background.paper,
+            color: theme.palette.text.primary,
+            border: `1px solid ${theme.palette.divider}`,
+            borderRadius: '10px',
+            fontSize: isSmallMobile ? '0.875rem' : '0.9375rem',
+            boxShadow: '0 8px 28px rgba(16,24,40,0.12)',
             maxWidth: isSmallMobile ? '90vw' : '400px',
           },
         }}
       />
-    </ThemeProvider>
+    </Box>
   );
 };
 
-export default Layout; 
+const Layout: React.FC<LayoutProps> = ({ children }) => (
+  <ThemeProvider theme={theme}>
+    <LayoutContent>{children}</LayoutContent>
+  </ThemeProvider>
+);
+
+export default Layout;

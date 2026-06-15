@@ -10,46 +10,37 @@ import {
   MenuItem,
   Box,
   Divider,
-  useTheme,
+  ListItemIcon,
+  Tooltip,
 } from '@mui/material';
 import {
   Menu as MenuIcon,
-  Notifications,
+  NotificationsNone,
   AccountCircle,
   Settings,
-  Help,
+  HelpOutline,
   Logout,
-  DarkMode,
-  LightMode,
 } from '@mui/icons-material';
 import { useAuth } from '../../contexts/AuthContext';
+import { HEADER_HEIGHT } from '../../theme/theme';
 import VidyaHiveLogo from '../common/VidyaHiveLogo';
 
 interface HeaderProps {
   onSidebarToggle: () => void;
-  onThemeToggle: () => void;
-  isDarkMode: boolean;
 }
 
-const Header: React.FC<HeaderProps> = ({ onSidebarToggle, onThemeToggle, isDarkMode }) => {
+const Header: React.FC<HeaderProps> = ({ onSidebarToggle }) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [notificationAnchorEl, setNotificationAnchorEl] = useState<null | HTMLElement>(null);
-  const theme = useTheme();
   const { user, logout } = useAuth();
 
-  const handleProfileMenuOpen = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorEl(event.currentTarget);
-  };
-
-  const handleNotificationMenuOpen = (event: React.MouseEvent<HTMLElement>) => {
+  const handleProfileMenuOpen = (event: React.MouseEvent<HTMLElement>) => setAnchorEl(event.currentTarget);
+  const handleNotificationMenuOpen = (event: React.MouseEvent<HTMLElement>) =>
     setNotificationAnchorEl(event.currentTarget);
-  };
-
   const handleMenuClose = () => {
     setAnchorEl(null);
     setNotificationAnchorEl(null);
   };
-
   const handleLogout = () => {
     logout();
     handleMenuClose();
@@ -57,106 +48,49 @@ const Header: React.FC<HeaderProps> = ({ onSidebarToggle, onThemeToggle, isDarkM
 
   // Mock notifications
   const notifications = [
-    {
-      id: '1',
-      title: 'New Assignment Posted',
-      message: 'Mathematics assignment due tomorrow',
-      type: 'info',
-      isRead: false,
-      timestamp: '2 hours ago',
-    },
-    {
-      id: '2',
-      title: 'Fee Payment Reminder',
-      message: 'Monthly fee payment is due',
-      type: 'warning',
-      isRead: false,
-      timestamp: '1 day ago',
-    },
-    {
-      id: '3',
-      title: 'Attendance Update',
-      message: 'Your attendance has been marked',
-      type: 'success',
-      isRead: true,
-      timestamp: '2 days ago',
-    },
+    { id: '1', title: 'New Assignment Posted', message: 'Mathematics assignment due tomorrow', isRead: false, timestamp: '2 hours ago' },
+    { id: '2', title: 'Fee Payment Reminder', message: 'Monthly fee payment is due', isRead: false, timestamp: '1 day ago' },
+    { id: '3', title: 'Attendance Update', message: 'Your attendance has been marked', isRead: true, timestamp: '2 days ago' },
   ];
+  const unreadCount = notifications.filter((n) => !n.isRead).length;
 
-  const unreadCount = notifications.filter(n => !n.isRead).length;
+  const roleLabel = user?.role ? user.role.charAt(0).toUpperCase() + user.role.slice(1) : '';
+  const initials = `${user?.firstName?.charAt(0) ?? ''}${user?.lastName?.charAt(0) ?? ''}`.toUpperCase();
 
   return (
-    <AppBar
-      position="fixed"
-      sx={{
-        zIndex: theme.zIndex.drawer + 1,
-        backgroundColor: 'background.paper',
-        color: 'text.primary',
-        boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)',
-      }}
-    >
-      <Toolbar>
-        <IconButton
-          color="inherit"
-          aria-label="open drawer"
-          edge="start"
-          onClick={onSidebarToggle}
-          sx={{ mr: 2 }}
-        >
+    <AppBar position="fixed" sx={{ zIndex: (t) => t.zIndex.drawer + 1 }}>
+      <Toolbar sx={{ minHeight: `${HEADER_HEIGHT}px !important`, px: { xs: 1.5, sm: 3 }, gap: 1 }}>
+        <IconButton aria-label="toggle navigation" edge="start" onClick={onSidebarToggle}>
           <MenuIcon />
         </IconButton>
 
-        <Box sx={{ flexGrow: 1, display: 'flex', alignItems: 'center' }}>
-          <VidyaHiveLogo 
-            size="medium" 
-            variant="full" 
-            color="primary"
-            sx={{ mr: 2 }}
-          />
+        <Box sx={{ flexGrow: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 1.5 }}>
+          <VidyaHiveLogo variant="full" size="small" color="primary" />
           <Typography
-            variant="h6"
+            variant="caption"
             noWrap
-            component="div"
-            sx={{ fontWeight: 600, color: 'text.secondary' }}
+            sx={{ display: { xs: 'none', md: 'block' }, color: 'text.secondary', borderLeft: '1px solid', borderColor: 'divider', pl: 1.5 }}
           >
             School Management System
           </Typography>
         </Box>
 
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-          {/* Theme Toggle */}
-          <IconButton color="inherit" onClick={onThemeToggle}>
-            {isDarkMode ? <LightMode /> : <DarkMode />}
-          </IconButton>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+          <Tooltip title="Notifications">
+            <IconButton onClick={handleNotificationMenuOpen}>
+              <Badge badgeContent={unreadCount} color="error">
+                <NotificationsNone />
+              </Badge>
+            </IconButton>
+          </Tooltip>
 
-          {/* Notifications */}
-          <IconButton
-            color="inherit"
-            onClick={handleNotificationMenuOpen}
-            sx={{ ml: 1 }}
-          >
-            <Badge badgeContent={unreadCount} color="error">
-              <Notifications />
-            </Badge>
-          </IconButton>
-
-          {/* User Menu */}
-          <IconButton
-            color="inherit"
-            onClick={handleProfileMenuOpen}
-            sx={{ ml: 1 }}
-          >
-            <Avatar
-              sx={{
-                width: 32,
-                height: 32,
-                bgcolor: 'primary.main',
-                fontSize: '0.875rem',
-              }}
-            >
-              {user?.firstName?.charAt(0)}{user?.lastName?.charAt(0)}
-            </Avatar>
-          </IconButton>
+          <Tooltip title="Account">
+            <IconButton onClick={handleProfileMenuOpen} sx={{ ml: 0.5, p: 0.5 }}>
+              <Avatar sx={{ width: 34, height: 34, bgcolor: 'primary.main', fontSize: '0.8125rem' }}>
+                {initials}
+              </Avatar>
+            </IconButton>
+          </Tooltip>
         </Box>
 
         {/* Notifications Menu */}
@@ -164,48 +98,39 @@ const Header: React.FC<HeaderProps> = ({ onSidebarToggle, onThemeToggle, isDarkM
           anchorEl={notificationAnchorEl}
           open={Boolean(notificationAnchorEl)}
           onClose={handleMenuClose}
-          PaperProps={{
-            sx: {
-              width: 320,
-              maxHeight: 400,
-            },
-          }}
+          anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+          transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+          slotProps={{ paper: { sx: { width: 340, maxHeight: 420 } } }}
         >
-          <Box sx={{ p: 2, borderBottom: '1px solid', borderColor: 'divider' }}>
-            <Typography variant="h6" fontWeight="bold">
-              Notifications
-            </Typography>
+          <Box sx={{ px: 2, py: 1.5 }}>
+            <Typography variant="subtitle1" fontWeight={700}>Notifications</Typography>
           </Box>
+          <Divider />
           {notifications.length === 0 ? (
-            <MenuItem>
-              <Typography variant="body2" color="text.secondary">
-                No notifications
-              </Typography>
+            <MenuItem disabled>
+              <Typography variant="body2">No notifications</Typography>
             </MenuItem>
           ) : (
             notifications.map((notification) => (
               <MenuItem
                 key={notification.id}
+                onClick={handleMenuClose}
                 sx={{
                   py: 1.5,
                   px: 2,
-                  borderBottom: '1px solid',
-                  borderColor: 'divider',
-                  backgroundColor: notification.isRead ? 'transparent' : 'action.hover',
+                  alignItems: 'flex-start',
+                  whiteSpace: 'normal',
+                  borderLeft: '3px solid',
+                  borderColor: notification.isRead ? 'transparent' : 'primary.main',
+                  bgcolor: notification.isRead ? 'transparent' : 'action.hover',
                 }}
               >
                 <Box sx={{ width: '100%' }}>
-                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                    <Typography variant="subtitle2" fontWeight="bold">
-                      {notification.title}
-                    </Typography>
-                    <Typography variant="caption" color="text.secondary">
-                      {notification.timestamp}
-                    </Typography>
+                  <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 1 }}>
+                    <Typography variant="subtitle2">{notification.title}</Typography>
+                    <Typography variant="caption" sx={{ flexShrink: 0 }}>{notification.timestamp}</Typography>
                   </Box>
-                  <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
-                    {notification.message}
-                  </Typography>
+                  <Typography variant="body2" sx={{ mt: 0.25 }}>{notification.message}</Typography>
                 </Box>
               </MenuItem>
             ))
@@ -217,38 +142,33 @@ const Header: React.FC<HeaderProps> = ({ onSidebarToggle, onThemeToggle, isDarkM
           anchorEl={anchorEl}
           open={Boolean(anchorEl)}
           onClose={handleMenuClose}
-          PaperProps={{
-            sx: {
-              width: 200,
-            },
-          }}
+          anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+          transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+          slotProps={{ paper: { sx: { width: 240 } } }}
         >
-          <Box sx={{ p: 2, borderBottom: '1px solid', borderColor: 'divider' }}>
-            <Typography variant="subtitle1" fontWeight="bold">
-              {user?.firstName || ''} {user?.lastName || ''}
-            </Typography>
-            <Typography variant="body2" color="text.secondary">
-              {user?.email || ''}
-            </Typography>
-            <Typography variant="caption" color="primary.main" sx={{ fontWeight: 600 }}>
-              {user?.role ? user.role.charAt(0).toUpperCase() + user.role.slice(1) : ''}
-            </Typography>
+          <Box sx={{ px: 2, py: 1.5 }}>
+            <Typography variant="subtitle2">{user?.firstName} {user?.lastName}</Typography>
+            <Typography variant="caption" sx={{ display: 'block' }} noWrap>{user?.email}</Typography>
+            {roleLabel && (
+              <Typography variant="caption" sx={{ color: 'primary.main', fontWeight: 600 }}>{roleLabel}</Typography>
+            )}
           </Box>
+          <Divider />
           <MenuItem onClick={handleMenuClose}>
-            <AccountCircle sx={{ mr: 2 }} />
+            <ListItemIcon><AccountCircle fontSize="small" /></ListItemIcon>
             Profile
           </MenuItem>
           <MenuItem onClick={handleMenuClose}>
-            <Settings sx={{ mr: 2 }} />
+            <ListItemIcon><Settings fontSize="small" /></ListItemIcon>
             Settings
           </MenuItem>
           <MenuItem onClick={handleMenuClose}>
-            <Help sx={{ mr: 2 }} />
+            <ListItemIcon><HelpOutline fontSize="small" /></ListItemIcon>
             Help
           </MenuItem>
           <Divider />
-          <MenuItem onClick={handleLogout}>
-            <Logout sx={{ mr: 2 }} />
+          <MenuItem onClick={handleLogout} sx={{ color: 'error.main' }}>
+            <ListItemIcon><Logout fontSize="small" sx={{ color: 'error.main' }} /></ListItemIcon>
             Logout
           </MenuItem>
         </Menu>
@@ -257,4 +177,4 @@ const Header: React.FC<HeaderProps> = ({ onSidebarToggle, onThemeToggle, isDarkM
   );
 };
 
-export default Header; 
+export default Header;
