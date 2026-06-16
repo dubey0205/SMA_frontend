@@ -16,12 +16,6 @@ html, body {
   overflow-x: hidden;
 }
 
-/* Ensure proper layout containment */
-.MuiBox-root {
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
 /* Fix table overflow */
 .MuiTableContainer-root {
   max-width: 100%;
@@ -47,28 +41,6 @@ body {
 @keyframes spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
-}
-
-/* Smooth Transitions */
-* {
-  transition: all 0.3s ease-in-out;
-}
-
-/* Enhanced smooth transitions for specific elements */
-.MuiCard-root,
-.MuiButton-root,
-.MuiPaper-root,
-.MuiListItemButton-root,
-.MuiAvatar-root,
-.MuiChip-root,
-.MuiTextField-root,
-.MuiSelect-root,
-.MuiMenuItem-root,
-.MuiTableRow-root,
-.MuiTableCell-root,
-.MuiIconButton-root,
-.MuiFab-root {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Smooth transitions for charts and data visualization */
@@ -175,69 +147,9 @@ body {
   background: #94a3b8;
 }
 
-/* Card Hover Effects */
-.MuiCard-root {
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
-              box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-              background-color 0.3s ease-in-out;
-}
-
-.MuiCard-root:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px -10px rgba(30, 64, 175, 0.15), 
-              0 10px 20px -5px rgba(0, 0, 0, 0.1) !important;
-}
-
-/* Button Hover Effects */
-.MuiButton-root {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-}
-
-.MuiButton-root:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(30, 64, 175, 0.25) !important;
-}
-
-/* Avatar Animations */
-.MuiAvatar-root {
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.MuiAvatar-root:hover {
-  transform: scale(1.1);
-}
-
 /* Chart Animations */
 .recharts-wrapper {
   transition: opacity 0.3s ease-in-out;
-}
-
-/* Table Row Hover */
-.MuiTableRow-root:hover {
-  background-color: rgba(30, 64, 175, 0.08) !important;
-  transform: scale(1.01);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Form Field Focus */
-.MuiTextField-root .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
-  border-color: #1e40af !important;
-  border-width: 2px !important;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.MuiTextField-root .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
-  border-color: #3b82f6 !important;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Chip Animations */
-.MuiChip-root {
-  transition: all 0.2s ease-in-out;
-}
-
-.MuiChip-root:hover {
-  transform: scale(1.05);
 }
 
 /* Progress Bar Animations */
