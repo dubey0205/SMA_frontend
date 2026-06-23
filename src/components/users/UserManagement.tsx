@@ -388,7 +388,7 @@ const UserTable: React.FC<UserTableProps> = ({ users, onEdit, onDelete }) => {
               <TableCell>
                 <Chip
                   label={user.role}
-                  color={getRoleColor(user.role) as any}
+                  color={getRoleColor(user.role) as 'primary' | 'secondary' | 'success' | 'warning' | 'info' | 'error' | 'default'}
                   size="small"
                   icon={getRoleIcon(user.role)}
                 />

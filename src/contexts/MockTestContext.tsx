@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect, useMemo } from 'react';
 import type { ReactNode } from 'react';
 
 export interface MockQuestion {
@@ -143,8 +143,13 @@ export const MockTestProvider: React.FC<{ children: ReactNode }> = ({ children }
 
   const resultsForTest = useCallback((testId: string) => results.filter((r) => r.testId === testId), [results]);
 
+  const value = useMemo(
+    () => ({ tests, results, addTest, updateTest, removeTest, setPublished, submitAttempt, resultsForTest }),
+    [tests, results, addTest, updateTest, removeTest, setPublished, submitAttempt, resultsForTest],
+  );
+
   return (
-    <MockTestContext.Provider value={{ tests, results, addTest, updateTest, removeTest, setPublished, submitAttempt, resultsForTest }}>
+    <MockTestContext.Provider value={value}>
       {children}
     </MockTestContext.Provider>
   );

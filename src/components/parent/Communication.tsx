@@ -87,7 +87,7 @@ const Communication: React.FC = () => {
       to: 'Mike Parent',
       subject: 'Emma\'s Progress Update',
       content: 'Hi Mr. Parent, I wanted to update you on Emma\'s excellent progress in Mathematics this month. She has shown remarkable improvement and is actively participating in class discussions. Please let me know if you have any questions.',
-      timestamp: '2024-01-15T10:30:00Z',
+      timestamp: '2026-01-15T10:30:00Z',
       isRead: false,
       type: 'inbox',
       senderAvatar: 'SJ',
@@ -99,7 +99,7 @@ const Communication: React.FC = () => {
       to: 'Sarah Johnson',
       subject: 'Re: Emma\'s Progress Update',
       content: 'Thank you for the update, Ms. Johnson. Emma has been very enthusiastic about math lately. We\'re glad to see her doing well.',
-      timestamp: '2024-01-15T14:20:00Z',
+      timestamp: '2026-01-15T14:20:00Z',
       isRead: true,
       type: 'sent',
       senderAvatar: 'MP',
@@ -111,7 +111,7 @@ const Communication: React.FC = () => {
       to: 'Mike Parent',
       subject: 'Parent-Teacher Meeting Reminder',
       content: 'This is a reminder that the parent-teacher meeting is scheduled for next Friday at 3:00 PM. Please confirm your attendance.',
-      timestamp: '2024-01-14T09:15:00Z',
+      timestamp: '2026-01-14T09:15:00Z',
       isRead: true,
       type: 'inbox',
       senderAvatar: 'SA',
@@ -125,7 +125,7 @@ const Communication: React.FC = () => {
       title: 'Annual Sports Day - January 25th',
       content: 'We are excited to announce our annual sports day on January 25th. All parents are invited to attend and cheer for their children. The event will start at 9:00 AM and include various athletic competitions.',
       author: 'School Administration',
-      timestamp: '2024-01-15T08:00:00Z',
+      timestamp: '2026-01-15T08:00:00Z',
       priority: 'high',
       category: 'event',
     },
@@ -134,7 +134,7 @@ const Communication: React.FC = () => {
       title: 'Library Week Celebration',
       content: 'Next week we will be celebrating Library Week with various activities including book fairs, reading sessions, and author visits. Students are encouraged to participate actively.',
       author: 'Library Department',
-      timestamp: '2024-01-14T10:30:00Z',
+      timestamp: '2026-01-14T10:30:00Z',
       priority: 'medium',
       category: 'academic',
     },
@@ -143,7 +143,7 @@ const Communication: React.FC = () => {
       title: 'Holiday Schedule Update',
       content: 'Please note that the school will be closed on February 1st for Republic Day. Classes will resume on February 2nd.',
       author: 'School Administration',
-      timestamp: '2024-01-13T16:45:00Z',
+      timestamp: '2026-01-13T16:45:00Z',
       priority: 'low',
       category: 'general',
     },
@@ -154,7 +154,7 @@ const Communication: React.FC = () => {
       id: '1',
       title: 'New Message from Teacher',
       message: 'You have received a new message from Sarah Johnson regarding Emma\'s progress.',
-      timestamp: '2024-01-15T10:30:00Z',
+      timestamp: '2026-01-15T10:30:00Z',
       isRead: false,
       type: 'message',
     },
@@ -162,7 +162,7 @@ const Communication: React.FC = () => {
       id: '2',
       title: 'Sports Day Reminder',
       message: 'Annual Sports Day is tomorrow. Don\'t forget to attend!',
-      timestamp: '2024-01-14T15:20:00Z',
+      timestamp: '2026-01-14T15:20:00Z',
       isRead: false,
       type: 'event',
     },
@@ -170,7 +170,7 @@ const Communication: React.FC = () => {
       id: '3',
       title: 'Parent-Teacher Meeting',
       message: 'Your parent-teacher meeting is scheduled for next Friday.',
-      timestamp: '2024-01-13T09:00:00Z',
+      timestamp: '2026-01-13T09:00:00Z',
       isRead: true,
       type: 'reminder',
     },
@@ -526,7 +526,18 @@ const Communication: React.FC = () => {
           )}
         </DialogContent>
         <DialogActions>
-          <Button startIcon={<Reply />}>Reply</Button>
+          <Button
+            startIcon={<Reply />}
+            onClick={() => {
+              setOpenMessageDialog(false);
+              if (selectedMessage) {
+                setComposeForm({ to: selectedMessage.from, subject: `Re: ${selectedMessage.subject}`, content: '' });
+                setOpenComposeDialog(true);
+              }
+            }}
+          >
+            Reply
+          </Button>
           <Button onClick={() => setOpenMessageDialog(false)}>Close</Button>
         </DialogActions>
       </Dialog>

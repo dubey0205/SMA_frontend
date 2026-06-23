@@ -116,10 +116,10 @@ const CHILDREN: ChildProgress[] = [
       { subject: 'Biology', teacher: 'Nina Patel', grade: 'A', percentage: 90, trend: 'up' },
     ],
     recentExams: [
-      { id: 'e1', exam: 'Algebra Unit Test', subject: 'Mathematics', date: '2024-05-12', grade: 'A+', percentage: 96 },
-      { id: 'e2', exam: 'Mechanics Mid-term', subject: 'Physics', date: '2024-05-08', grade: 'A', percentage: 89 },
-      { id: 'e3', exam: 'Essay Assessment', subject: 'English', date: '2024-05-03', grade: 'A-', percentage: 85 },
-      { id: 'e4', exam: 'Organic Chemistry Quiz', subject: 'Chemistry', date: '2024-04-28', grade: 'B+', percentage: 81 },
+      { id: 'e1', exam: 'Algebra Unit Test', subject: 'Mathematics', date: '2026-05-12', grade: 'A+', percentage: 96 },
+      { id: 'e2', exam: 'Mechanics Mid-term', subject: 'Physics', date: '2026-05-08', grade: 'A', percentage: 89 },
+      { id: 'e3', exam: 'Essay Assessment', subject: 'English', date: '2026-05-03', grade: 'A-', percentage: 85 },
+      { id: 'e4', exam: 'Organic Chemistry Quiz', subject: 'Chemistry', date: '2026-04-28', grade: 'B+', percentage: 81 },
     ],
   },
   {
@@ -152,10 +152,10 @@ const CHILDREN: ChildProgress[] = [
       { subject: 'Art', teacher: 'Sophie Turner', grade: 'A', percentage: 90, trend: 'down' },
     ],
     recentExams: [
-      { id: 'e1', exam: 'Fractions Test', subject: 'Mathematics', date: '2024-05-11', grade: 'B', percentage: 77 },
-      { id: 'e2', exam: 'Living Things Quiz', subject: 'Science', date: '2024-05-06', grade: 'B+', percentage: 84 },
-      { id: 'e3', exam: 'Reading Comprehension', subject: 'English', date: '2024-05-02', grade: 'A-', percentage: 87 },
-      { id: 'e4', exam: 'Map Skills Test', subject: 'Geography', date: '2024-04-27', grade: 'B', percentage: 78 },
+      { id: 'e1', exam: 'Fractions Test', subject: 'Mathematics', date: '2026-05-11', grade: 'B', percentage: 77 },
+      { id: 'e2', exam: 'Living Things Quiz', subject: 'Science', date: '2026-05-06', grade: 'B+', percentage: 84 },
+      { id: 'e3', exam: 'Reading Comprehension', subject: 'English', date: '2026-05-02', grade: 'A-', percentage: 87 },
+      { id: 'e4', exam: 'Map Skills Test', subject: 'Geography', date: '2026-04-27', grade: 'B', percentage: 78 },
     ],
   },
 ];

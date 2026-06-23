@@ -244,7 +244,7 @@ export interface Activity {
   description: string;
   timestamp: string;
   userId: string;
-  metadata?: Record<string, any>;
+  metadata?: Record<string, unknown>;
 }
 
 export interface ChartData {

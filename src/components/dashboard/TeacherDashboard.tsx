@@ -186,7 +186,7 @@ const TeacherDashboard: React.FC = () => {
                 <Typography variant="h6" fontWeight="bold">
                   My Classes
                 </Typography>
-                <Button variant="outlined" size="small">
+                <Button variant="outlined" size="small" onClick={() => navigate('/classes')}>
                   View All Classes
                 </Button>
               </Box>

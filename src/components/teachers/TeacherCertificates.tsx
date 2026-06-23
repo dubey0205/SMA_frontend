@@ -29,7 +29,7 @@ import { useAuth } from '../../contexts/AuthContext';
 
 type StatusTabValue = CertificateStatus | 'all';
 
-interface FormState extends CertificateRequestInput {}
+type FormState = CertificateRequestInput;
 
 const initialFormState: FormState = {
   title: '',

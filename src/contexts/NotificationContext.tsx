@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect, useMemo } from 'react';
 import type { ReactNode } from 'react';
 
 export type NotificationType = 'Event' | 'Exam' | 'PTM' | 'Holiday' | 'Activity' | 'Announcement';
@@ -104,8 +104,10 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({ childr
     setNotifications((prev) => prev.filter((n) => n.id !== id));
   }, []);
 
+  const value = useMemo(() => ({ notifications, publish, remove }), [notifications, publish, remove]);
+
   return (
-    <NotificationContext.Provider value={{ notifications, publish, remove }}>
+    <NotificationContext.Provider value={value}>
       {children}
     </NotificationContext.Provider>
   );

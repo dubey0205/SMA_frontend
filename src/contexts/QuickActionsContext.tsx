@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect, useMemo } from 'react';
 import type { ReactNode } from 'react';
 import {
   DEFAULT_QUICK_ACTIONS,
@@ -74,8 +74,13 @@ export const QuickActionsProvider: React.FC<{ children: ReactNode }> = ({ childr
 
   const resetActions = useCallback(() => setActions(DEFAULT_QUICK_ACTIONS), []);
 
+  const value = useMemo(
+    () => ({ actions, addAction, updateAction, removeAction, moveAction, resetActions }),
+    [actions, addAction, updateAction, removeAction, moveAction, resetActions],
+  );
+
   return (
-    <QuickActionsContext.Provider value={{ actions, addAction, updateAction, removeAction, moveAction, resetActions }}>
+    <QuickActionsContext.Provider value={value}>
       {children}
     </QuickActionsContext.Provider>
   );

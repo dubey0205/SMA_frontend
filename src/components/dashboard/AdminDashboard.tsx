@@ -442,7 +442,7 @@ const AdminDashboard: React.FC = () => {
                 <Typography variant="h6" fontWeight="bold">
                   Attendance Trends
                 </Typography>
-                <Button variant="outlined" size="small">
+                <Button variant="outlined" size="small" onClick={() => navigate('/analytics')}>
                   View Details
                 </Button>
               </Box>
@@ -539,7 +539,7 @@ const AdminDashboard: React.FC = () => {
               <Typography variant="h6" fontWeight="bold">
                 Fee Collection Overview
               </Typography>
-              <Button variant="outlined" size="small" startIcon={<Add />}>
+              <Button variant="outlined" size="small" startIcon={<Add />} onClick={() => navigate('/fees')}>
                 Add Payment
               </Button>
             </Box>

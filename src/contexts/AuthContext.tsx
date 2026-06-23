@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
 import type { User } from '../types/index';
 import { UserRole } from '../types/index';
 import { roleHasPermission } from '../config/permissions';
@@ -281,17 +281,20 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
   }, [user]);
 
-  const value: AuthContextType = {
-    user,
-    isAuthenticated: !!user,
-    login,
-    logout,
-    register,
-    loading,
-    hasPermission,
-    refreshUser,
-    updateUserProfile,
-  };
+  const value = useMemo<AuthContextType>(
+    () => ({
+      user,
+      isAuthenticated: !!user,
+      login,
+      logout,
+      register,
+      loading,
+      hasPermission,
+      refreshUser,
+      updateUserProfile,
+    }),
+    [user, login, logout, register, loading, hasPermission, refreshUser, updateUserProfile],
+  );
 
   return (
     <AuthContext.Provider value={value}>

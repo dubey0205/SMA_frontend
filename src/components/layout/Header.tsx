@@ -22,6 +22,7 @@ import {
 } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
+import { UserRole } from '../../types';
 import { HEADER_HEIGHT } from '../../theme/theme';
 import VidyaHiveLogo from '../common/VidyaHiveLogo';
 
@@ -83,7 +84,7 @@ const Header: React.FC<HeaderProps> = ({ onSidebarToggle }) => {
 
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
           <Tooltip title="Notifications">
-            <IconButton onClick={handleNotificationMenuOpen}>
+            <IconButton onClick={handleNotificationMenuOpen} aria-label={`Notifications, ${unreadCount} unread`}>
               <Badge badgeContent={unreadCount} color="error">
                 <NotificationsNone />
               </Badge>
@@ -91,7 +92,7 @@ const Header: React.FC<HeaderProps> = ({ onSidebarToggle }) => {
           </Tooltip>
 
           <Tooltip title="Account">
-            <IconButton onClick={handleProfileMenuOpen} sx={{ ml: 0.5, p: 0.5 }}>
+            <IconButton onClick={handleProfileMenuOpen} aria-label="Account menu" sx={{ ml: 0.5, p: 0.5 }}>
               <Avatar sx={{ width: 34, height: 34, bgcolor: 'primary.main', fontSize: '0.8125rem' }}>
                 {initials}
               </Avatar>
@@ -164,10 +165,12 @@ const Header: React.FC<HeaderProps> = ({ onSidebarToggle }) => {
             <ListItemIcon><AccountCircle fontSize="small" /></ListItemIcon>
             Profile
           </MenuItem>
-          <MenuItem onClick={() => goTo('/settings')}>
-            <ListItemIcon><Settings fontSize="small" /></ListItemIcon>
-            Settings
-          </MenuItem>
+          {user?.role === UserRole.ADMIN && (
+            <MenuItem onClick={() => goTo('/settings')}>
+              <ListItemIcon><Settings fontSize="small" /></ListItemIcon>
+              Settings
+            </MenuItem>
+          )}
           <Divider />
           <MenuItem onClick={handleLogout} sx={{ color: 'error.main' }}>
             <ListItemIcon><Logout fontSize="small" sx={{ color: 'error.main' }} /></ListItemIcon>
