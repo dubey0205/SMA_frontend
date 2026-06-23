@@ -4,6 +4,7 @@ import { ThemeProvider } from '@mui/material/styles';
 import { Toaster } from 'react-hot-toast';
 import Sidebar from './Sidebar';
 import Header from './Header';
+import ScrollToTopButton from '../common/ScrollToTopButton';
 import { theme, SIDEBAR_WIDTH, HEADER_HEIGHT } from '../../theme/theme';
 
 interface LayoutProps {
@@ -52,7 +53,8 @@ const LayoutContent: React.FC<LayoutProps> = ({ children }) => {
           sx={{
             flexGrow: 1,
             mt: `${HEADER_HEIGHT}px`,
-            p: { xs: 2, sm: 3 },
+            // Pages own their own padding; Layout only reserves the header offset
+            // so the sidebar and content sit flush (no double gutter).
             maxWidth: '100%',
             overflowX: 'hidden',
           }}
@@ -60,6 +62,7 @@ const LayoutContent: React.FC<LayoutProps> = ({ children }) => {
           {children}
         </Box>
       </Box>
+      <ScrollToTopButton />
       <Toaster
         position={isSmallMobile ? 'top-center' : 'top-right'}
         toastOptions={{

@@ -1,16 +1,16 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Box,
   Card,
   CardContent,
   Typography,
-  Alert,
   List,
   ListItem,
   ListItemIcon,
   ListItemText,
   Divider,
   Switch,
+  Button,
 } from '@mui/material';
 import {
   Notifications,
@@ -19,24 +19,79 @@ import {
   Payment,
   Assessment,
   People,
+  Save,
   Settings as SettingsIcon,
 } from '@mui/icons-material';
+import { toast } from 'react-hot-toast';
+
+const STORAGE_KEY = 'vidyahive_settings';
+
+interface SettingsState {
+  emailNotifications: boolean;
+  twoFactorAuth: boolean;
+  autoBackup: boolean;
+  gradeVisibility: boolean;
+  paymentNotifications: boolean;
+  attendanceTracking: boolean;
+}
+
+const defaultSettings: SettingsState = {
+  emailNotifications: true,
+  twoFactorAuth: false,
+  autoBackup: true,
+  gradeVisibility: true,
+  paymentNotifications: true,
+  attendanceTracking: true,
+};
+
+const loadSettings = (): SettingsState => {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored) {
+      return { ...defaultSettings, ...JSON.parse(stored) };
+    }
+  } catch (error) {
+    console.error('Error loading settings:', error);
+  }
+  return defaultSettings;
+};
 
 const Settings: React.FC = () => {
+  const [settings, setSettings] = useState<SettingsState>(loadSettings);
+
+  const handleToggle = (key: keyof SettingsState) => {
+    setSettings(prev => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const handleSave = () => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+      toast.success('Settings saved');
+    } catch (error) {
+      console.error('Error saving settings:', error);
+      toast.error('Failed to save settings');
+    }
+  };
+
   return (
     <Box sx={{ p: 3 }}>
-      <Box sx={{ mb: 4 }}>
-        <Typography variant="h4" component="h1" gutterBottom fontWeight="bold">
-          System Settings
-        </Typography>
-        <Typography variant="body1" color="text.secondary">
-          Configure system preferences and settings.
-        </Typography>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 2, mb: 4 }}>
+        <Box>
+          <Typography variant="h4" component="h1" gutterBottom fontWeight="bold">
+            System Settings
+          </Typography>
+          <Typography variant="body1" color="text.secondary">
+            Configure system preferences and settings.
+          </Typography>
+        </Box>
+        <Button
+          variant="contained"
+          startIcon={<Save />}
+          onClick={handleSave}
+        >
+          Save Changes
+        </Button>
       </Box>
-
-      <Alert severity="info" sx={{ mb: 3 }}>
-        Settings panel is under development. This will include system configuration options.
-      </Alert>
 
       <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3 }}>
         <Box sx={{ flex: '1 1 400px', minWidth: 0 }}>
@@ -51,33 +106,42 @@ const Settings: React.FC = () => {
                   <ListItemIcon>
                     <Notifications />
                   </ListItemIcon>
-                  <ListItemText 
-                    primary="Email Notifications" 
+                  <ListItemText
+                    primary="Email Notifications"
                     secondary="Receive email notifications for important events"
                   />
-                  <Switch defaultChecked />
+                  <Switch
+                    checked={settings.emailNotifications}
+                    onChange={() => handleToggle('emailNotifications')}
+                  />
                 </ListItem>
                 <Divider />
                 <ListItem>
                   <ListItemIcon>
                     <Security />
                   </ListItemIcon>
-                  <ListItemText 
-                    primary="Two-Factor Authentication" 
+                  <ListItemText
+                    primary="Two-Factor Authentication"
                     secondary="Enable additional security for user accounts"
                   />
-                  <Switch />
+                  <Switch
+                    checked={settings.twoFactorAuth}
+                    onChange={() => handleToggle('twoFactorAuth')}
+                  />
                 </ListItem>
                 <Divider />
                 <ListItem>
                   <ListItemIcon>
                     <School />
                   </ListItemIcon>
-                  <ListItemText 
-                    primary="Auto Backup" 
+                  <ListItemText
+                    primary="Auto Backup"
                     secondary="Automatically backup system data daily"
                   />
-                  <Switch defaultChecked />
+                  <Switch
+                    checked={settings.autoBackup}
+                    onChange={() => handleToggle('autoBackup')}
+                  />
                 </ListItem>
               </List>
             </CardContent>
@@ -88,7 +152,7 @@ const Settings: React.FC = () => {
           <Card>
             <CardContent>
               <Typography variant="h6" gutterBottom fontWeight="bold" sx={{ display: 'flex', alignItems: 'center' }}>
-                <People />
+                <People sx={{ mr: 1 }} />
                 User Management
               </Typography>
               <List>
@@ -96,71 +160,50 @@ const Settings: React.FC = () => {
                   <ListItemIcon>
                     <Assessment />
                   </ListItemIcon>
-                  <ListItemText 
-                    primary="Grade Visibility" 
+                  <ListItemText
+                    primary="Grade Visibility"
                     secondary="Allow students to view their grades"
                   />
-                  <Switch defaultChecked />
+                  <Switch
+                    checked={settings.gradeVisibility}
+                    onChange={() => handleToggle('gradeVisibility')}
+                  />
                 </ListItem>
                 <Divider />
                 <ListItem>
                   <ListItemIcon>
                     <Payment />
                   </ListItemIcon>
-                  <ListItemText 
-                    primary="Payment Notifications" 
+                  <ListItemText
+                    primary="Payment Notifications"
                     secondary="Send payment reminders to parents"
                   />
-                  <Switch defaultChecked />
+                  <Switch
+                    checked={settings.paymentNotifications}
+                    onChange={() => handleToggle('paymentNotifications')}
+                  />
                 </ListItem>
                 <Divider />
                 <ListItem>
                   <ListItemIcon>
                     <School />
                   </ListItemIcon>
-                  <ListItemText 
-                    primary="Attendance Tracking" 
+                  <ListItemText
+                    primary="Attendance Tracking"
                     secondary="Enable automatic attendance tracking"
                   />
-                  <Switch defaultChecked />
+                  <Switch
+                    checked={settings.attendanceTracking}
+                    onChange={() => handleToggle('attendanceTracking')}
+                  />
                 </ListItem>
               </List>
             </CardContent>
           </Card>
         </Box>
       </Box>
-
-      <Box sx={{ mt: 4 }}>
-        <Card>
-          <CardContent>
-            <Typography variant="h6" gutterBottom fontWeight="bold">
-              Coming Soon
-            </Typography>
-            <Typography variant="body2" color="text.secondary">
-              Additional settings features including:
-            </Typography>
-            <Box component="ul" sx={{ mt: 1, pl: 2 }}>
-              <Typography component="li" variant="body2" color="text.secondary">
-                School information and branding
-              </Typography>
-              <Typography component="li" variant="body2" color="text.secondary">
-                Academic calendar configuration
-              </Typography>
-              <Typography component="li" variant="body2" color="text.secondary">
-                Fee structure management
-              </Typography>
-              <Typography component="li" variant="body2" color="text.secondary">
-                User role permissions
-              </Typography>
-              <Typography component="li" variant="body2" color="text.secondary">
-                System maintenance tools
-              </Typography>
-            </Box>
-          </CardContent>
-        </Card>
-      </Box>
     </Box>
   );
 };
 
-export default Settings; 
+export default Settings;

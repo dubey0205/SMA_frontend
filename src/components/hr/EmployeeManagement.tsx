@@ -1,0 +1,893 @@
+import React, { useState } from 'react';
+import {
+  Box,
+  Card,
+  CardContent,
+  Typography,
+  Tabs,
+  Tab,
+  Button,
+  IconButton,
+  Chip,
+  Avatar,
+  Rating,
+  Stack,
+  Divider,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Paper,
+  TextField,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  FormControl,
+  InputLabel,
+  Select,
+  MenuItem,
+} from '@mui/material';
+import {
+  Add,
+  Edit,
+  Delete,
+  Visibility,
+  PlayArrow,
+  ReceiptLong,
+  Upload,
+  Person,
+  School,
+  Email,
+  Phone,
+  Badge,
+} from '@mui/icons-material';
+import type { SelectChangeEvent } from '@mui/material';
+import { toast } from 'react-hot-toast';
+
+const PRIMARY = '#0B5FB0';
+const GREEN = '#16A34A';
+
+type EmployeeType = 'Teacher' | 'Staff';
+type EmployeeStatus = 'Active' | 'Inactive';
+type LeaveStatus = 'Approved' | 'Pending' | 'Rejected';
+
+interface Employee {
+  id: string;
+  name: string;
+  employeeId: string;
+  designation: string;
+  department: string;
+  type: EmployeeType;
+  email: string;
+  phone: string;
+  status: EmployeeStatus;
+}
+
+interface AttendanceRow {
+  id: string;
+  employee: string;
+  present: number;
+  absent: number;
+  leaves: number;
+}
+
+interface PayrollRow {
+  id: string;
+  employee: string;
+  basic: number;
+  allowances: number;
+  deductions: number;
+}
+
+interface LeaveRow {
+  id: string;
+  employee: string;
+  type: string;
+  from: string;
+  to: string;
+  days: number;
+  status: LeaveStatus;
+}
+
+interface PerformanceRow {
+  id: string;
+  employee: string;
+  period: string;
+  rating: number;
+  reviewer: string;
+  notes: string;
+}
+
+interface DocumentRow {
+  id: string;
+  employee: string;
+  document: string;
+  type: string;
+  uploadedOn: string;
+}
+
+interface TabPanelProps {
+  children?: React.ReactNode;
+  index: number;
+  value: number;
+}
+
+function TabPanel(props: TabPanelProps) {
+  const { children, value, index, ...other } = props;
+  return (
+    <div
+      role="tabpanel"
+      hidden={value !== index}
+      id={`hr-tabpanel-${index}`}
+      aria-labelledby={`hr-tab-${index}`}
+      {...other}
+    >
+      {value === index && <Box sx={{ pt: 3 }}>{children}</Box>}
+    </div>
+  );
+}
+
+const EmptyState: React.FC<{ message: string }> = ({ message }) => (
+  <Box sx={{ textAlign: 'center', py: 6, color: 'text.secondary' }}>
+    <Typography variant="body2">{message}</Typography>
+  </Box>
+);
+
+const initialEmployees: Employee[] = [
+  { id: '1', name: 'Sarah Johnson', employeeId: 'EMP-001', designation: 'Senior Teacher', department: 'Academics', type: 'Teacher', email: 'sarah.johnson@school.com', phone: '+1 202 555 0101', status: 'Active' },
+  { id: '2', name: 'Michael Chen', employeeId: 'EMP-002', designation: 'Mathematics Teacher', department: 'Academics', type: 'Teacher', email: 'michael.chen@school.com', phone: '+1 202 555 0102', status: 'Active' },
+  { id: '3', name: 'Emily Rodriguez', employeeId: 'EMP-003', designation: 'Science Teacher', department: 'Academics', type: 'Teacher', email: 'emily.rodriguez@school.com', phone: '+1 202 555 0103', status: 'Active' },
+  { id: '4', name: 'David Kim', employeeId: 'EMP-004', designation: 'Lab Assistant', department: 'Support Staff', type: 'Staff', email: 'david.kim@school.com', phone: '+1 202 555 0104', status: 'Active' },
+  { id: '5', name: 'Priya Sharma', employeeId: 'EMP-005', designation: 'Administrative Officer', department: 'Administration', type: 'Staff', email: 'priya.sharma@school.com', phone: '+1 202 555 0105', status: 'Active' },
+  { id: '6', name: 'James Wilson', employeeId: 'EMP-006', designation: 'Physical Ed. Teacher', department: 'Academics', type: 'Teacher', email: 'james.wilson@school.com', phone: '+1 202 555 0106', status: 'Inactive' },
+  { id: '7', name: 'Linda Park', employeeId: 'EMP-007', designation: 'Librarian', department: 'Support Staff', type: 'Staff', email: 'linda.park@school.com', phone: '+1 202 555 0107', status: 'Active' },
+  { id: '8', name: 'Robert Garcia', employeeId: 'EMP-008', designation: 'Maintenance Supervisor', department: 'Maintenance', type: 'Staff', email: 'robert.garcia@school.com', phone: '+1 202 555 0108', status: 'Active' },
+];
+
+const attendanceData: AttendanceRow[] = [
+  { id: '1', employee: 'Sarah Johnson', present: 21, absent: 1, leaves: 0 },
+  { id: '2', employee: 'Michael Chen', present: 20, absent: 0, leaves: 2 },
+  { id: '3', employee: 'Emily Rodriguez', present: 19, absent: 2, leaves: 1 },
+  { id: '4', employee: 'David Kim', present: 22, absent: 0, leaves: 0 },
+  { id: '5', employee: 'Priya Sharma', present: 18, absent: 1, leaves: 3 },
+  { id: '6', employee: 'Linda Park', present: 21, absent: 0, leaves: 1 },
+];
+
+const payrollData: PayrollRow[] = [
+  { id: '1', employee: 'Sarah Johnson', basic: 4200, allowances: 800, deductions: 420 },
+  { id: '2', employee: 'Michael Chen', basic: 3800, allowances: 600, deductions: 380 },
+  { id: '3', employee: 'Emily Rodriguez', basic: 3800, allowances: 600, deductions: 380 },
+  { id: '4', employee: 'David Kim', basic: 2400, allowances: 300, deductions: 180 },
+  { id: '5', employee: 'Priya Sharma', basic: 3000, allowances: 400, deductions: 250 },
+  { id: '6', employee: 'Linda Park', basic: 2600, allowances: 320, deductions: 200 },
+];
+
+const initialLeaves: LeaveRow[] = [
+  { id: '1', employee: 'Sarah Johnson', type: 'Casual Leave', from: '2026-06-20', to: '2026-06-22', days: 3, status: 'Approved' },
+  { id: '2', employee: 'Michael Chen', type: 'Sick Leave', from: '2026-06-21', to: '2026-06-21', days: 1, status: 'Pending' },
+  { id: '3', employee: 'Priya Sharma', type: 'Earned Leave', from: '2026-06-18', to: '2026-06-25', days: 7, status: 'Pending' },
+  { id: '4', employee: 'David Kim', type: 'Casual Leave', from: '2026-06-15', to: '2026-06-16', days: 2, status: 'Rejected' },
+  { id: '5', employee: 'Emily Rodriguez', type: 'Sick Leave', from: '2026-06-19', to: '2026-06-19', days: 1, status: 'Pending' },
+];
+
+const performanceData: PerformanceRow[] = [
+  { id: '1', employee: 'Sarah Johnson', period: 'Q1 2026', rating: 4.5, reviewer: 'Patricia Principal', notes: 'Excellent classroom engagement and mentoring.' },
+  { id: '2', employee: 'Michael Chen', period: 'Q1 2026', rating: 4.0, reviewer: 'Patricia Principal', notes: 'Strong subject expertise; improve documentation.' },
+  { id: '3', employee: 'David Kim', period: 'Q1 2026', rating: 3.5, reviewer: 'Priya Sharma', notes: 'Reliable support; encourage more initiative.' },
+  { id: '4', employee: 'Linda Park', period: 'Q1 2026', rating: 4.2, reviewer: 'Patricia Principal', notes: 'Well-organized library operations.' },
+];
+
+const initialDocuments: DocumentRow[] = [
+  { id: '1', employee: 'Sarah Johnson', document: 'Offer Letter', type: 'Contract', uploadedOn: '2024-01-15' },
+  { id: '2', employee: 'Michael Chen', document: 'Teaching Certificate', type: 'Certification', uploadedOn: '2024-02-01' },
+  { id: '3', employee: 'Priya Sharma', document: 'ID Proof', type: 'Identity', uploadedOn: '2024-03-10' },
+  { id: '4', employee: 'David Kim', document: 'Resume', type: 'Personal', uploadedOn: '2024-04-22' },
+];
+
+const months = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+
+const leaveStatusColor = (status: LeaveStatus) => {
+  switch (status) {
+    case 'Approved':
+      return 'success';
+    case 'Pending':
+      return 'warning';
+    case 'Rejected':
+      return 'error';
+    default:
+      return 'default';
+  }
+};
+
+interface EmployeeFormData {
+  name: string;
+  employeeId: string;
+  designation: string;
+  department: string;
+  type: EmployeeType;
+  email: string;
+  phone: string;
+  status: EmployeeStatus;
+}
+
+const emptyForm: EmployeeFormData = {
+  name: '',
+  employeeId: '',
+  designation: '',
+  department: '',
+  type: 'Teacher',
+  email: '',
+  phone: '',
+  status: 'Active',
+};
+
+const EmployeeManagement: React.FC = () => {
+  const [tabValue, setTabValue] = useState(0);
+
+  // Employees state
+  const [employees, setEmployees] = useState<Employee[]>(initialEmployees);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [formData, setFormData] = useState<EmployeeFormData>(emptyForm);
+  const [formErrors, setFormErrors] = useState<Partial<Record<keyof EmployeeFormData, string>>>({});
+  const [viewEmployee, setViewEmployee] = useState<Employee | null>(null);
+
+  // Attendance state
+  const [attendanceMonth, setAttendanceMonth] = useState('June');
+
+  // Leave state
+  const [leaves, setLeaves] = useState<LeaveRow[]>(initialLeaves);
+
+  // Documents state
+  const [documents, setDocuments] = useState<DocumentRow[]>(initialDocuments);
+
+  const handleTabChange = (_event: React.SyntheticEvent, newValue: number) => {
+    setTabValue(newValue);
+  };
+
+  // ---- Employee CRUD ----
+  const openAddDialog = () => {
+    setEditingId(null);
+    setFormData(emptyForm);
+    setFormErrors({});
+    setDialogOpen(true);
+  };
+
+  const openEditDialog = (employee: Employee) => {
+    setEditingId(employee.id);
+    setFormData({
+      name: employee.name,
+      employeeId: employee.employeeId,
+      designation: employee.designation,
+      department: employee.department,
+      type: employee.type,
+      email: employee.email,
+      phone: employee.phone,
+      status: employee.status,
+    });
+    setFormErrors({});
+    setDialogOpen(true);
+  };
+
+  const validateForm = (): boolean => {
+    const errors: Partial<Record<keyof EmployeeFormData, string>> = {};
+    if (!formData.name.trim()) errors.name = 'Name is required';
+    if (!formData.employeeId.trim()) errors.employeeId = 'Employee ID is required';
+    if (!formData.designation.trim()) errors.designation = 'Designation is required';
+    if (!formData.department.trim()) errors.department = 'Department is required';
+    if (!formData.email.trim()) errors.email = 'Email is required';
+    if (!formData.phone.trim()) errors.phone = 'Contact is required';
+    setFormErrors(errors);
+    return Object.keys(errors).length === 0;
+  };
+
+  const handleSaveEmployee = () => {
+    if (!validateForm()) {
+      toast.error('Please fill in all required fields');
+      return;
+    }
+    if (editingId) {
+      setEmployees((prev) =>
+        prev.map((e) => (e.id === editingId ? { ...e, ...formData } : e))
+      );
+      toast.success('Employee updated successfully');
+    } else {
+      const newEmployee: Employee = { id: Date.now().toString(), ...formData };
+      setEmployees((prev) => [...prev, newEmployee]);
+      toast.success('Employee added successfully');
+    }
+    setDialogOpen(false);
+  };
+
+  const handleDeleteEmployee = (id: string) => {
+    setEmployees((prev) => prev.filter((e) => e.id !== id));
+    toast.success('Employee deleted successfully');
+  };
+
+  // ---- Leave actions ----
+  const handleLeaveAction = (id: string, status: LeaveStatus) => {
+    setLeaves((prev) => prev.map((l) => (l.id === id ? { ...l, status } : l)));
+    toast.success(`Leave request ${status.toLowerCase()}`);
+  };
+
+  // ---- Payroll actions ----
+  const handleRunPayroll = () => {
+    toast.success('Payroll run initiated for all employees');
+  };
+
+  const handleGeneratePayslip = (employee: string) => {
+    toast.success(`Payslip generated for ${employee}`);
+  };
+
+  // ---- Documents ----
+  const handleUploadDocument = () => {
+    const newDoc: DocumentRow = {
+      id: Date.now().toString(),
+      employee: 'New Employee',
+      document: 'Uploaded Document',
+      type: 'General',
+      uploadedOn: new Date().toISOString().split('T')[0],
+    };
+    setDocuments((prev) => [...prev, newDoc]);
+    toast.success('Document uploaded successfully');
+  };
+
+  const handleTypeChange = (e: SelectChangeEvent) => {
+    setFormData((prev) => ({ ...prev, type: e.target.value as EmployeeType }));
+  };
+
+  const handleStatusChange = (e: SelectChangeEvent) => {
+    setFormData((prev) => ({ ...prev, status: e.target.value as EmployeeStatus }));
+  };
+
+  return (
+    <Box sx={{ p: { xs: 2, sm: 3 }, width: '100%', maxWidth: '100%', overflow: 'hidden' }}>
+      <Box sx={{ mb: 4 }}>
+        <Typography variant="h4" component="h1" gutterBottom fontWeight="bold">
+          Human Resources
+        </Typography>
+        <Typography variant="body1" color="text.secondary">
+          Manage teachers and staff, attendance, payroll, leave, performance, and documents.
+        </Typography>
+      </Box>
+
+      <Card>
+        <CardContent sx={{ p: { xs: 2, md: 3 } }}>
+          <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+            <Tabs
+              value={tabValue}
+              onChange={handleTabChange}
+              variant="scrollable"
+              scrollButtons="auto"
+              aria-label="hr management tabs"
+            >
+              <Tab label="Employees" />
+              <Tab label="Attendance" />
+              <Tab label="Payroll" />
+              <Tab label="Leave Management" />
+              <Tab label="Performance" />
+              <Tab label="Documents" />
+            </Tabs>
+          </Box>
+
+          {/* ---- Employees ---- */}
+          <TabPanel value={tabValue} index={0}>
+            <Box sx={{ display: 'flex', justifyContent: 'flex-end', mb: 2 }}>
+              <Button variant="contained" startIcon={<Add />} onClick={openAddDialog}>
+                Add Employee
+              </Button>
+            </Box>
+            {employees.length === 0 ? (
+              <EmptyState message="No employees found. Add your first employee to get started." />
+            ) : (
+              <TableContainer component={Paper} variant="outlined" sx={{ overflowX: 'auto' }}>
+                <Table sx={{ minWidth: 900 }}>
+                  <TableHead>
+                    <TableRow>
+                      <TableCell>Name</TableCell>
+                      <TableCell>Employee ID</TableCell>
+                      <TableCell>Designation</TableCell>
+                      <TableCell>Department</TableCell>
+                      <TableCell>Type</TableCell>
+                      <TableCell>Contact</TableCell>
+                      <TableCell>Status</TableCell>
+                      <TableCell align="right">Actions</TableCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {employees.map((employee) => (
+                      <TableRow key={employee.id} hover>
+                        <TableCell>
+                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+                            <Avatar sx={{ bgcolor: PRIMARY, width: 36, height: 36 }}>
+                              {employee.type === 'Teacher' ? <School fontSize="small" /> : <Person fontSize="small" />}
+                            </Avatar>
+                            <Typography variant="subtitle2" fontWeight={600}>
+                              {employee.name}
+                            </Typography>
+                          </Box>
+                        </TableCell>
+                        <TableCell>{employee.employeeId}</TableCell>
+                        <TableCell>{employee.designation}</TableCell>
+                        <TableCell>{employee.department}</TableCell>
+                        <TableCell>
+                          <Chip
+                            label={employee.type}
+                            size="small"
+                            color={employee.type === 'Teacher' ? 'primary' : 'default'}
+                          />
+                        </TableCell>
+                        <TableCell>{employee.phone}</TableCell>
+                        <TableCell>
+                          <Chip
+                            label={employee.status}
+                            size="small"
+                            color={employee.status === 'Active' ? 'success' : 'default'}
+                          />
+                        </TableCell>
+                        <TableCell align="right">
+                          <IconButton size="small" onClick={() => setViewEmployee(employee)} title="View Profile">
+                            <Visibility />
+                          </IconButton>
+                          <IconButton size="small" onClick={() => openEditDialog(employee)} title="Edit">
+                            <Edit />
+                          </IconButton>
+                          <IconButton size="small" color="error" onClick={() => handleDeleteEmployee(employee.id)} title="Delete">
+                            <Delete />
+                          </IconButton>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </TableContainer>
+            )}
+          </TabPanel>
+
+          {/* ---- Attendance ---- */}
+          <TabPanel value={tabValue} index={1}>
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 2, mb: 2 }}>
+              <Typography variant="h6" fontWeight="bold">
+                Monthly Attendance Summary
+              </Typography>
+              <FormControl size="small" sx={{ minWidth: 160 }}>
+                <InputLabel>Month</InputLabel>
+                <Select
+                  label="Month"
+                  value={attendanceMonth}
+                  onChange={(e) => setAttendanceMonth(e.target.value)}
+                >
+                  {months.map((m) => (
+                    <MenuItem key={m} value={m}>{m}</MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            </Box>
+            {attendanceData.length === 0 ? (
+              <EmptyState message="No attendance records for this month." />
+            ) : (
+              <TableContainer component={Paper} variant="outlined" sx={{ overflowX: 'auto' }}>
+                <Table sx={{ minWidth: 700 }}>
+                  <TableHead>
+                    <TableRow>
+                      <TableCell>Employee</TableCell>
+                      <TableCell align="right">Present</TableCell>
+                      <TableCell align="right">Absent</TableCell>
+                      <TableCell align="right">Leaves</TableCell>
+                      <TableCell align="right">Attendance %</TableCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {attendanceData.map((row) => {
+                      const total = row.present + row.absent + row.leaves;
+                      const pct = total > 0 ? Math.round((row.present / total) * 100) : 0;
+                      return (
+                        <TableRow key={row.id} hover>
+                          <TableCell>{row.employee}</TableCell>
+                          <TableCell align="right">{row.present}</TableCell>
+                          <TableCell align="right">{row.absent}</TableCell>
+                          <TableCell align="right">{row.leaves}</TableCell>
+                          <TableCell align="right">
+                            <Chip
+                              label={`${pct}%`}
+                              size="small"
+                              color={pct >= 90 ? 'success' : pct >= 75 ? 'warning' : 'error'}
+                            />
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })}
+                  </TableBody>
+                </Table>
+              </TableContainer>
+            )}
+          </TabPanel>
+
+          {/* ---- Payroll ---- */}
+          <TabPanel value={tabValue} index={2}>
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 2, mb: 2 }}>
+              <Typography variant="h6" fontWeight="bold">
+                Salary Statement
+              </Typography>
+              <Button variant="contained" startIcon={<PlayArrow />} onClick={handleRunPayroll}>
+                Run Payroll
+              </Button>
+            </Box>
+            {payrollData.length === 0 ? (
+              <EmptyState message="No payroll records available." />
+            ) : (
+              <TableContainer component={Paper} variant="outlined" sx={{ overflowX: 'auto' }}>
+                <Table sx={{ minWidth: 800 }}>
+                  <TableHead>
+                    <TableRow>
+                      <TableCell>Employee</TableCell>
+                      <TableCell align="right">Basic</TableCell>
+                      <TableCell align="right">Allowances</TableCell>
+                      <TableCell align="right">Deductions</TableCell>
+                      <TableCell align="right">Net Pay</TableCell>
+                      <TableCell align="right">Actions</TableCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {payrollData.map((row) => {
+                      const net = row.basic + row.allowances - row.deductions;
+                      return (
+                        <TableRow key={row.id} hover>
+                          <TableCell>{row.employee}</TableCell>
+                          <TableCell align="right">${row.basic.toLocaleString()}</TableCell>
+                          <TableCell align="right">${row.allowances.toLocaleString()}</TableCell>
+                          <TableCell align="right">${row.deductions.toLocaleString()}</TableCell>
+                          <TableCell align="right">
+                            <Typography variant="body2" fontWeight={700} sx={{ color: GREEN }}>
+                              ${net.toLocaleString()}
+                            </Typography>
+                          </TableCell>
+                          <TableCell align="right">
+                            <Button
+                              size="small"
+                              variant="outlined"
+                              startIcon={<ReceiptLong />}
+                              onClick={() => handleGeneratePayslip(row.employee)}
+                            >
+                              Payslip
+                            </Button>
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })}
+                  </TableBody>
+                </Table>
+              </TableContainer>
+            )}
+          </TabPanel>
+
+          {/* ---- Leave Management ---- */}
+          <TabPanel value={tabValue} index={3}>
+            <Typography variant="h6" fontWeight="bold" sx={{ mb: 2 }}>
+              Leave Requests
+            </Typography>
+            {leaves.length === 0 ? (
+              <EmptyState message="No leave requests to review." />
+            ) : (
+              <TableContainer component={Paper} variant="outlined" sx={{ overflowX: 'auto' }}>
+                <Table sx={{ minWidth: 900 }}>
+                  <TableHead>
+                    <TableRow>
+                      <TableCell>Employee</TableCell>
+                      <TableCell>Type</TableCell>
+                      <TableCell>From</TableCell>
+                      <TableCell>To</TableCell>
+                      <TableCell align="right">Days</TableCell>
+                      <TableCell>Status</TableCell>
+                      <TableCell align="right">Actions</TableCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {leaves.map((row) => (
+                      <TableRow key={row.id} hover>
+                        <TableCell>{row.employee}</TableCell>
+                        <TableCell>{row.type}</TableCell>
+                        <TableCell>{new Date(row.from).toLocaleDateString()}</TableCell>
+                        <TableCell>{new Date(row.to).toLocaleDateString()}</TableCell>
+                        <TableCell align="right">{row.days}</TableCell>
+                        <TableCell>
+                          <Chip label={row.status} size="small" color={leaveStatusColor(row.status)} />
+                        </TableCell>
+                        <TableCell align="right">
+                          {row.status === 'Pending' ? (
+                            <Stack direction="row" spacing={1} justifyContent="flex-end">
+                              <Button
+                                size="small"
+                                variant="contained"
+                                color="success"
+                                onClick={() => handleLeaveAction(row.id, 'Approved')}
+                              >
+                                Approve
+                              </Button>
+                              <Button
+                                size="small"
+                                variant="outlined"
+                                color="error"
+                                onClick={() => handleLeaveAction(row.id, 'Rejected')}
+                              >
+                                Reject
+                              </Button>
+                            </Stack>
+                          ) : (
+                            <Typography variant="caption" color="text.secondary">
+                              No actions
+                            </Typography>
+                          )}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </TableContainer>
+            )}
+          </TabPanel>
+
+          {/* ---- Performance ---- */}
+          <TabPanel value={tabValue} index={4}>
+            <Typography variant="h6" fontWeight="bold" sx={{ mb: 2 }}>
+              Performance Records
+            </Typography>
+            {performanceData.length === 0 ? (
+              <EmptyState message="No performance records available." />
+            ) : (
+              <TableContainer component={Paper} variant="outlined" sx={{ overflowX: 'auto' }}>
+                <Table sx={{ minWidth: 800 }}>
+                  <TableHead>
+                    <TableRow>
+                      <TableCell>Employee</TableCell>
+                      <TableCell>Period</TableCell>
+                      <TableCell>Rating</TableCell>
+                      <TableCell>Reviewer</TableCell>
+                      <TableCell>Notes</TableCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {performanceData.map((row) => (
+                      <TableRow key={row.id} hover>
+                        <TableCell>{row.employee}</TableCell>
+                        <TableCell>{row.period}</TableCell>
+                        <TableCell>
+                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                            <Rating value={row.rating} precision={0.5} size="small" readOnly />
+                            <Typography variant="caption" color="text.secondary">
+                              {row.rating.toFixed(1)}/5
+                            </Typography>
+                          </Box>
+                        </TableCell>
+                        <TableCell>{row.reviewer}</TableCell>
+                        <TableCell>{row.notes}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </TableContainer>
+            )}
+          </TabPanel>
+
+          {/* ---- Documents ---- */}
+          <TabPanel value={tabValue} index={5}>
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 2, mb: 2 }}>
+              <Typography variant="h6" fontWeight="bold">
+                Employee Documents
+              </Typography>
+              <Button variant="contained" startIcon={<Upload />} onClick={handleUploadDocument}>
+                Upload Document
+              </Button>
+            </Box>
+            {documents.length === 0 ? (
+              <EmptyState message="No documents uploaded yet." />
+            ) : (
+              <TableContainer component={Paper} variant="outlined" sx={{ overflowX: 'auto' }}>
+                <Table sx={{ minWidth: 700 }}>
+                  <TableHead>
+                    <TableRow>
+                      <TableCell>Employee</TableCell>
+                      <TableCell>Document</TableCell>
+                      <TableCell>Type</TableCell>
+                      <TableCell>Uploaded On</TableCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {documents.map((row) => (
+                      <TableRow key={row.id} hover>
+                        <TableCell>{row.employee}</TableCell>
+                        <TableCell>{row.document}</TableCell>
+                        <TableCell>
+                          <Chip label={row.type} size="small" variant="outlined" />
+                        </TableCell>
+                        <TableCell>{new Date(row.uploadedOn).toLocaleDateString()}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </TableContainer>
+            )}
+          </TabPanel>
+        </CardContent>
+      </Card>
+
+      {/* Add/Edit Employee Dialog */}
+      <Dialog open={dialogOpen} onClose={() => setDialogOpen(false)} maxWidth="sm" fullWidth>
+        <DialogTitle>{editingId ? 'Edit Employee' : 'Add New Employee'}</DialogTitle>
+        <DialogContent dividers>
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, pt: 1 }}>
+            <Box sx={{ flex: '1 1 200px', minWidth: 0 }}>
+              <TextField
+                fullWidth
+                label="Name"
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                required
+                error={Boolean(formErrors.name)}
+                helperText={formErrors.name}
+              />
+            </Box>
+            <Box sx={{ flex: '1 1 200px', minWidth: 0 }}>
+              <TextField
+                fullWidth
+                label="Employee ID"
+                value={formData.employeeId}
+                onChange={(e) => setFormData({ ...formData, employeeId: e.target.value })}
+                required
+                error={Boolean(formErrors.employeeId)}
+                helperText={formErrors.employeeId}
+              />
+            </Box>
+            <Box sx={{ flex: '1 1 200px', minWidth: 0 }}>
+              <TextField
+                fullWidth
+                label="Designation"
+                value={formData.designation}
+                onChange={(e) => setFormData({ ...formData, designation: e.target.value })}
+                required
+                error={Boolean(formErrors.designation)}
+                helperText={formErrors.designation}
+              />
+            </Box>
+            <Box sx={{ flex: '1 1 200px', minWidth: 0 }}>
+              <TextField
+                fullWidth
+                label="Department"
+                value={formData.department}
+                onChange={(e) => setFormData({ ...formData, department: e.target.value })}
+                required
+                error={Boolean(formErrors.department)}
+                helperText={formErrors.department}
+              />
+            </Box>
+            <Box sx={{ flex: '1 1 200px', minWidth: 0 }}>
+              <FormControl fullWidth>
+                <InputLabel>Type</InputLabel>
+                <Select value={formData.type} label="Type" onChange={handleTypeChange}>
+                  <MenuItem value="Teacher">Teacher</MenuItem>
+                  <MenuItem value="Staff">Staff</MenuItem>
+                </Select>
+              </FormControl>
+            </Box>
+            <Box sx={{ flex: '1 1 200px', minWidth: 0 }}>
+              <FormControl fullWidth>
+                <InputLabel>Status</InputLabel>
+                <Select value={formData.status} label="Status" onChange={handleStatusChange}>
+                  <MenuItem value="Active">Active</MenuItem>
+                  <MenuItem value="Inactive">Inactive</MenuItem>
+                </Select>
+              </FormControl>
+            </Box>
+            <Box sx={{ flex: '1 1 200px', minWidth: 0 }}>
+              <TextField
+                fullWidth
+                label="Email"
+                type="email"
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                required
+                error={Boolean(formErrors.email)}
+                helperText={formErrors.email}
+              />
+            </Box>
+            <Box sx={{ flex: '1 1 200px', minWidth: 0 }}>
+              <TextField
+                fullWidth
+                label="Contact"
+                value={formData.phone}
+                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                required
+                error={Boolean(formErrors.phone)}
+                helperText={formErrors.phone}
+              />
+            </Box>
+          </Box>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setDialogOpen(false)}>Cancel</Button>
+          <Button variant="contained" onClick={handleSaveEmployee}>
+            {editingId ? 'Update' : 'Add'} Employee
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* View Profile Dialog */}
+      <Dialog open={Boolean(viewEmployee)} onClose={() => setViewEmployee(null)} maxWidth="sm" fullWidth>
+        <DialogTitle>Employee Profile</DialogTitle>
+        <DialogContent dividers>
+          {viewEmployee && (
+            <Box>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 2 }}>
+                <Avatar sx={{ bgcolor: PRIMARY, width: 56, height: 56 }}>
+                  {viewEmployee.type === 'Teacher' ? <School /> : <Person />}
+                </Avatar>
+                <Box>
+                  <Typography variant="h6" fontWeight={700}>
+                    {viewEmployee.name}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    {viewEmployee.designation}
+                  </Typography>
+                </Box>
+              </Box>
+              <Divider sx={{ mb: 2 }} />
+              <Stack spacing={1.5}>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                  <Badge fontSize="small" color="action" />
+                  <Typography variant="body2">
+                    <strong>Employee ID:</strong> {viewEmployee.employeeId}
+                  </Typography>
+                </Box>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                  <Person fontSize="small" color="action" />
+                  <Typography variant="body2">
+                    <strong>Department:</strong> {viewEmployee.department}
+                  </Typography>
+                </Box>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                  <School fontSize="small" color="action" />
+                  <Typography variant="body2">
+                    <strong>Type:</strong> {viewEmployee.type}
+                  </Typography>
+                </Box>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                  <Email fontSize="small" color="action" />
+                  <Typography variant="body2">
+                    <strong>Email:</strong> {viewEmployee.email}
+                  </Typography>
+                </Box>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                  <Phone fontSize="small" color="action" />
+                  <Typography variant="body2">
+                    <strong>Contact:</strong> {viewEmployee.phone}
+                  </Typography>
+                </Box>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                  <Typography variant="body2">
+                    <strong>Status:</strong>
+                  </Typography>
+                  <Chip
+                    label={viewEmployee.status}
+                    size="small"
+                    color={viewEmployee.status === 'Active' ? 'success' : 'default'}
+                  />
+                </Box>
+              </Stack>
+            </Box>
+          )}
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setViewEmployee(null)}>Close</Button>
+        </DialogActions>
+      </Dialog>
+    </Box>
+  );
+};
+
+export default EmployeeManagement;

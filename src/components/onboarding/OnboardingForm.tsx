@@ -33,12 +33,15 @@ import {
   RadioButtonUnchecked,
   ArrowForward,
   ArrowBack,
+  Close,
 } from '@mui/icons-material';
 import { useForm, Controller } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import { useNavigate } from 'react-router-dom';
 import VidyaHiveLogo from '../common/VidyaHiveLogo';
+import PasswordRequirements from '../common/PasswordRequirements';
+import { isPasswordValid } from '../../utils/validation';
 import { theme } from '../../theme/theme';
 
 const NAVY = '#0A2E52';
@@ -64,7 +67,10 @@ const adminSchema = yup.object({
   lastName: yup.string().required('Last name is required'),
   email: yup.string().email('Invalid email').required('Email is required'),
   phone: yup.string().required('Phone number is required'),
-  password: yup.string().min(8, 'Password must be at least 8 characters').required('Password is required'),
+  password: yup
+    .string()
+    .required('Password is required')
+    .test('password-policy', 'Password does not meet all the requirements below', (v) => isPasswordValid(v ?? '')),
   confirmPassword: yup.string().oneOf([yup.ref('password')], 'Passwords must match').required('Confirm password is required'),
 }).required();
 
@@ -93,6 +99,7 @@ const OnboardingFormInner: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [demoRequestSuccess, setDemoRequestSuccess] = useState(false);
+  const [verified, setVerified] = useState(false);
   const navigate = useNavigate();
 
   const schoolCodeForm = useForm<SchoolCodeData>({ resolver: yupResolver(schoolCodeSchema) });
@@ -131,6 +138,7 @@ const OnboardingFormInner: React.FC = () => {
       if (data.otp === '123456') {
         setOtpDialogOpen(false);
         otpForm.reset();
+        setVerified(true); // mark verification complete
         setActiveStep(3); // show the completion screen
       } else {
         setError('Invalid OTP. Please try again.');
@@ -226,7 +234,7 @@ const OnboardingFormInner: React.FC = () => {
       </Box>
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2.5 }}>
         <Controller name="password" control={adminForm.control} render={({ field, fieldState }) => (
-          <TextField {...field} fullWidth label="Password" type={showPassword ? 'text' : 'password'} placeholder="Create a strong password" error={!!fieldState.error} helperText={fieldState.error?.message || 'Min. 8 characters'} InputProps={{
+          <TextField {...field} fullWidth label="Password" type={showPassword ? 'text' : 'password'} placeholder="Create a strong password" error={!!fieldState.error} helperText={fieldState.error?.message} InputProps={{
             ...adornment(<Lock color="action" />),
             endAdornment: (
               <InputAdornment position="end">
@@ -250,6 +258,7 @@ const OnboardingFormInner: React.FC = () => {
           }} />
         )} />
       </Box>
+      <PasswordRequirements value={adminForm.watch('password') || ''} />
     </Box>
   );
 
@@ -269,10 +278,33 @@ const OnboardingFormInner: React.FC = () => {
   return (
     <Box sx={{ minHeight: '100vh', bgcolor: 'grey.50', display: 'flex', alignItems: 'center', justifyContent: 'center', py: { xs: 0, md: 5 }, px: { xs: 0, md: 2 } }}>
       <Container maxWidth="lg" disableGutters sx={{ px: { xs: 0, md: 2 } }}>
-        <Card sx={{ overflow: 'hidden', display: 'grid', gridTemplateColumns: { xs: '1fr', md: '360px 1fr' }, minHeight: { xs: '100vh', md: 620 }, borderRadius: { xs: 0, md: 4 } }}>
+        <Card sx={{ position: 'relative', overflow: 'hidden', display: 'grid', gridTemplateColumns: { xs: '1fr', md: '360px 1fr' }, minHeight: { xs: '100vh', md: 620 }, borderRadius: { xs: 0, md: 4 } }}>
+          {/* Close — back to homepage */}
+          <IconButton
+            onClick={() => navigate('/')}
+            aria-label="Close and return to homepage"
+            sx={{
+              position: 'absolute',
+              top: 12,
+              right: 12,
+              zIndex: 2,
+              color: { xs: 'text.secondary', md: '#fff' },
+              bgcolor: { xs: 'action.hover', md: 'rgba(255,255,255,0.12)' },
+              '&:hover': { bgcolor: { xs: 'action.selected', md: 'rgba(255,255,255,0.24)' } },
+            }}
+          >
+            <Close />
+          </IconButton>
           {/* Brand / progress panel */}
           <Box sx={{ display: { xs: 'none', md: 'flex' }, flexDirection: 'column', p: 4, color: '#fff', background: HERO_GRADIENT, position: 'relative' }}>
-            <VidyaHiveLogo variant="full" size="medium" color="white" />
+            <Box
+              onClick={() => navigate('/')}
+              sx={{ cursor: 'pointer', display: 'inline-flex', alignSelf: 'flex-start' }}
+              role="link"
+              aria-label="Go to homepage"
+            >
+              <VidyaHiveLogo variant="full" size="medium" color="white" />
+            </Box>
             <Box sx={{ mt: 5 }}>
               <Typography variant="h5" sx={{ color: '#fff', mb: 1 }}>Set up your school in minutes</Typography>
               <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.75)' }}>
@@ -282,8 +314,9 @@ const OnboardingFormInner: React.FC = () => {
 
             <Box sx={{ mt: 5, display: 'flex', flexDirection: 'column', gap: 2.5 }}>
               {steps.map((s, i) => {
-                const done = i < activeStep;
-                const active = i === activeStep;
+                // The final "Verification" step is completed once OTP succeeds.
+                const done = i < activeStep || (verified && i === steps.length - 1);
+                const active = i === activeStep && !done;
                 return (
                   <Box key={s.label} sx={{ display: 'flex', alignItems: 'center', gap: 1.5, opacity: done || active ? 1 : 0.5 }}>
                     <Box sx={{ color: done ? GOLD : active ? '#fff' : 'rgba(255,255,255,0.6)', display: 'flex' }}>
@@ -316,7 +349,14 @@ const OnboardingFormInner: React.FC = () => {
           <Box sx={{ p: { xs: 3, md: 5 }, display: 'flex', flexDirection: 'column' }}>
             {/* Mobile header */}
             <Box sx={{ display: { xs: 'block', md: 'none' }, mb: 3 }}>
-              <VidyaHiveLogo variant="full" size="medium" color="primary" />
+              <Box
+                onClick={() => navigate('/')}
+                sx={{ cursor: 'pointer', display: 'inline-flex' }}
+                role="link"
+                aria-label="Go to homepage"
+              >
+                <VidyaHiveLogo variant="full" size="medium" color="primary" />
+              </Box>
             </Box>
 
             {/* Mobile progress */}

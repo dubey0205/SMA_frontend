@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Box,
   Card,
@@ -14,181 +14,267 @@ import {
   Avatar,
   Chip,
   IconButton,
-  Pagination,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  TextField,
 } from '@mui/material';
 import {
   School,
   Add,
   People,
-  MoreVert,
+  Edit,
+  Delete,
+  ClassOutlined,
 } from '@mui/icons-material';
+import { toast } from 'react-hot-toast';
+
+const PRIMARY = '#0B5FB0';
+const NAVY = '#0A2E52';
+
+interface ClassRow {
+  id: number;
+  name: string;
+  grade: string;
+  section: string;
+  teacher: string;
+  students: number;
+  room: string;
+}
+
+const initialClasses: ClassRow[] = [
+  { id: 1, name: 'Grade 10 - A', grade: 'Grade 10', section: 'A', teacher: 'Sarah Williams', students: 32, room: 'Room 201' },
+  { id: 2, name: 'Grade 10 - B', grade: 'Grade 10', section: 'B', teacher: 'Mike Johnson', students: 30, room: 'Room 202' },
+  { id: 3, name: 'Grade 9 - A', grade: 'Grade 9', section: 'A', teacher: 'Emily Carter', students: 28, room: 'Room 105' },
+  { id: 4, name: 'Grade 9 - B', grade: 'Grade 9', section: 'B', teacher: 'David Lee', students: 29, room: 'Room 106' },
+  { id: 5, name: 'Grade 8 - A', grade: 'Grade 8', section: 'A', teacher: 'Priya Sharma', students: 31, room: 'Room 011' },
+  { id: 6, name: 'Grade 8 - B', grade: 'Grade 8', section: 'B', teacher: 'Robert Brown', students: 27, room: 'Room 012' },
+];
+
+const emptyForm = { name: '', grade: '', section: '', teacher: '', students: '', room: '' };
 
 const ClassesManagement: React.FC = () => {
-  // Mock data for classes
-  const classes = [
-    {
-      id: 1,
-      name: 'Grade 10A',
-      teacherId: 'TCH001',
-      grade: 'Grade 10',
-      section: 'Section A',
-      students: 3,
-      subjects: ['Mathematics', 'Physics', 'Chemistry'],
-    },
-    {
-      id: 2,
-      name: 'Grade 9B',
-      teacherId: 'TCH002',
-      grade: 'Grade 9',
-      section: 'Section B',
-      students: 3,
-      subjects: ['Mathematics', 'Biology', 'History'],
-    },
-  ];
+  const [classes, setClasses] = useState<ClassRow[]>(initialClasses);
+  const [openDialog, setOpenDialog] = useState(false);
+  const [editing, setEditing] = useState<ClassRow | null>(null);
+  const [form, setForm] = useState<{ [k: string]: string }>(emptyForm);
+
+  const handleAdd = () => {
+    setEditing(null);
+    setForm(emptyForm);
+    setOpenDialog(true);
+  };
+
+  const handleEdit = (row: ClassRow) => {
+    setEditing(row);
+    setForm({
+      name: row.name,
+      grade: row.grade,
+      section: row.section,
+      teacher: row.teacher,
+      students: String(row.students),
+      room: row.room,
+    });
+    setOpenDialog(true);
+  };
+
+  const handleDelete = (id: number) => {
+    setClasses((prev) => prev.filter((c) => c.id !== id));
+    toast.success('Class deleted');
+  };
+
+  const isValid = form.name.trim() !== '' && form.grade.trim() !== '' && form.section.trim() !== '';
+
+  const handleSave = () => {
+    if (!isValid) return;
+    const students = Number(form.students) || 0;
+    if (editing) {
+      setClasses((prev) =>
+        prev.map((c) =>
+          c.id === editing.id
+            ? { ...c, name: form.name, grade: form.grade, section: form.section, teacher: form.teacher, students, room: form.room }
+            : c
+        )
+      );
+      toast.success('Class updated');
+    } else {
+      const newRow: ClassRow = {
+        id: Date.now(),
+        name: form.name,
+        grade: form.grade,
+        section: form.section,
+        teacher: form.teacher,
+        students,
+        room: form.room,
+      };
+      setClasses((prev) => [...prev, newRow]);
+      toast.success('Class added');
+    }
+    setOpenDialog(false);
+  };
 
   return (
     <Container maxWidth="lg" sx={{ py: 4 }}>
-      <Box sx={{ mb: 4 }}>
-        <Typography 
-          variant="h4" 
-          component="h1" 
-          gutterBottom 
-          fontWeight="bold"
-          sx={{ 
-            background: 'linear-gradient(135deg, #004170 0%, #0056B3 100%)',
-            backgroundClip: 'text',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-          }}
-        >
-          Classes Management
-        </Typography>
-        <Typography variant="body1" color="text.secondary" sx={{ fontSize: '1.1rem' }}>
-          Manage class sections, divisions, and academic groups.
-        </Typography>
-      </Box>
-
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: { xs: 'flex-start', sm: 'center' }, flexDirection: { xs: 'column', sm: 'row' }, gap: 2, mb: 4 }}>
+        <Box>
+          <Typography variant="h4" component="h1" gutterBottom fontWeight="bold" sx={{ color: NAVY }}>
+            Classes Management
+          </Typography>
+          <Typography variant="body1" color="text.secondary">
+            Manage class sections, divisions, and academic groups.
+          </Typography>
+        </Box>
         <Button
           variant="contained"
           startIcon={<Add />}
-          sx={{
-            background: 'linear-gradient(135deg, #004170 0%, #0056B3 100%)',
-            '&:hover': {
-              background: 'linear-gradient(135deg, #002E4D 0%, #004170 100%)',
-            },
-          }}
+          onClick={handleAdd}
+          sx={{ bgcolor: PRIMARY, '&:hover': { bgcolor: NAVY }, px: 3, whiteSpace: 'nowrap' }}
         >
-          Add New Class
+          Add Class
         </Button>
       </Box>
 
-      <Card sx={{
-        borderRadius: 3,
-        background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
-        boxShadow: '0 4px 20px rgba(0, 65, 112, 0.1), 0 2px 8px rgba(0, 0, 0, 0.06)',
-        border: '1px solid rgba(0, 65, 112, 0.1)',
-      }}>
-        <TableContainer>
-          <Table>
-            <TableHead>
-              <TableRow sx={{ backgroundColor: 'rgba(0, 65, 112, 0.05)' }}>
-                <TableCell sx={{ fontWeight: 'bold', color: '#004170' }}>Class</TableCell>
-                <TableCell sx={{ fontWeight: 'bold', color: '#004170' }}>Grade & Section</TableCell>
-                <TableCell sx={{ fontWeight: 'bold', color: '#004170' }}>Students</TableCell>
-                <TableCell sx={{ fontWeight: 'bold', color: '#004170' }}>Subjects</TableCell>
-                <TableCell sx={{ fontWeight: 'bold', color: '#004170' }}>Actions</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {classes.map((cls) => (
-                <TableRow key={cls.id} sx={{ '&:hover': { backgroundColor: 'rgba(0, 65, 112, 0.02)' } }}>
-                  <TableCell>
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                      <Avatar sx={{ bgcolor: '#004170' }}>
-                        <School />
-                      </Avatar>
-                      <Box>
-                        <Typography variant="subtitle1" fontWeight="bold">
+      <Card sx={{ borderRadius: 2, boxShadow: '0 2px 12px rgba(10, 46, 82, 0.08)', border: '1px solid #eef2f6' }}>
+        {classes.length === 0 ? (
+          <Box sx={{ textAlign: 'center', py: 8, px: 3 }}>
+            <ClassOutlined sx={{ fontSize: 64, color: PRIMARY, opacity: 0.4, mb: 2 }} />
+            <Typography variant="h6" fontWeight="bold" sx={{ color: NAVY }} gutterBottom>
+              No classes yet
+            </Typography>
+            <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+              Get started by creating your first class.
+            </Typography>
+            <Button variant="contained" startIcon={<Add />} onClick={handleAdd} sx={{ bgcolor: PRIMARY, '&:hover': { bgcolor: NAVY } }}>
+              Add Class
+            </Button>
+          </Box>
+        ) : (
+          <TableContainer>
+            <Table sx={{ minWidth: 700 }}>
+              <TableHead>
+                <TableRow sx={{ backgroundColor: 'rgba(11, 95, 176, 0.05)' }}>
+                  <TableCell sx={{ fontWeight: 'bold', color: NAVY }}>Class</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold', color: NAVY }}>Grade & Section</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold', color: NAVY }}>Class Teacher</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold', color: NAVY }}>Students</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold', color: NAVY }}>Room</TableCell>
+                  <TableCell align="right" sx={{ fontWeight: 'bold', color: NAVY }}>Actions</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {classes.map((cls) => (
+                  <TableRow key={cls.id} hover>
+                    <TableCell>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                        <Avatar sx={{ bgcolor: PRIMARY }}>
+                          <School />
+                        </Avatar>
+                        <Typography variant="subtitle2" fontWeight="bold">
                           {cls.name}
                         </Typography>
-                        <Typography variant="body2" color="text.secondary">
-                          Teacher ID: {cls.teacherId}
-                        </Typography>
                       </Box>
-                    </Box>
-                  </TableCell>
-                  <TableCell>
-                    <Chip 
-                      label={`${cls.grade} - ${cls.section}`}
-                      sx={{ 
-                        bgcolor: '#004170',
-                        color: 'white',
-                        fontWeight: 'bold',
-                      }}
-                    />
-                  </TableCell>
-                  <TableCell>
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                      <People sx={{ color: '#004170' }} />
-                      <Box>
-                        <Typography variant="body1" fontWeight="bold">
+                    </TableCell>
+                    <TableCell>
+                      <Chip label={`${cls.grade} - ${cls.section}`} sx={{ bgcolor: PRIMARY, color: 'white', fontWeight: 'bold' }} />
+                    </TableCell>
+                    <TableCell>{cls.teacher || '-'}</TableCell>
+                    <TableCell>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                        <People sx={{ color: PRIMARY, fontSize: 18 }} />
+                        <Typography variant="body2" fontWeight="bold">
                           {cls.students}
                         </Typography>
-                        <Typography variant="caption" color="text.secondary">
-                          students
-                        </Typography>
                       </Box>
-                    </Box>
-                  </TableCell>
-                  <TableCell>
-                    <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
-                      {cls.subjects.map((subject, index) => (
-                        <Chip
-                          key={index}
-                          label={subject}
-                          size="small"
-                          sx={{
-                            bgcolor: '#004170',
-                            color: 'white',
-                            fontSize: '0.75rem',
-                            '&:hover': {
-                              bgcolor: '#0056B3',
-                            },
-                          }}
-                        />
-                      ))}
-                    </Box>
-                  </TableCell>
-                  <TableCell>
-                    <IconButton>
-                      <MoreVert />
-                    </IconButton>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
+                    </TableCell>
+                    <TableCell>{cls.room || '-'}</TableCell>
+                    <TableCell align="right">
+                      <IconButton size="small" onClick={() => handleEdit(cls)} sx={{ color: PRIMARY }}>
+                        <Edit fontSize="small" />
+                      </IconButton>
+                      <IconButton size="small" onClick={() => handleDelete(cls.id)} color="error">
+                        <Delete fontSize="small" />
+                      </IconButton>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+        )}
       </Card>
 
-      <Box sx={{ display: 'flex', justifyContent: 'center', mt: 3 }}>
-        <Pagination 
-          count={1} 
-          page={1} 
-          sx={{
-            '& .MuiPaginationItem-root': {
-              color: '#004170',
-            },
-            '& .Mui-selected': {
-              bgcolor: '#004170 !important',
-              color: 'white !important',
-            },
-          }}
-        />
-      </Box>
+      <Dialog open={openDialog} onClose={() => setOpenDialog(false)} maxWidth="sm" fullWidth>
+        <DialogTitle sx={{ fontWeight: 'bold', color: NAVY }}>
+          {editing ? 'Edit Class' : 'Add New Class'}
+        </DialogTitle>
+        <DialogContent>
+          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)' }, gap: 2, mt: 1 }}>
+            <Box sx={{ gridColumn: { xs: '1', sm: '1 / -1' } }}>
+              <TextField
+                fullWidth
+                label="Class Name"
+                placeholder="Grade 10 - A"
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                required
+                error={form.name.trim() === ''}
+                helperText={form.name.trim() === '' ? 'Required' : ' '}
+              />
+            </Box>
+            <TextField
+              fullWidth
+              label="Grade"
+              placeholder="Grade 10"
+              value={form.grade}
+              onChange={(e) => setForm({ ...form, grade: e.target.value })}
+              required
+              error={form.grade.trim() === ''}
+              helperText={form.grade.trim() === '' ? 'Required' : ' '}
+            />
+            <TextField
+              fullWidth
+              label="Section"
+              placeholder="A"
+              value={form.section}
+              onChange={(e) => setForm({ ...form, section: e.target.value })}
+              required
+              error={form.section.trim() === ''}
+              helperText={form.section.trim() === '' ? 'Required' : ' '}
+            />
+            <TextField
+              fullWidth
+              label="Class Teacher"
+              value={form.teacher}
+              onChange={(e) => setForm({ ...form, teacher: e.target.value })}
+            />
+            <TextField
+              fullWidth
+              label="Number of Students"
+              type="number"
+              value={form.students}
+              onChange={(e) => setForm({ ...form, students: e.target.value })}
+            />
+            <Box sx={{ gridColumn: { xs: '1', sm: '1 / -1' } }}>
+              <TextField
+                fullWidth
+                label="Room"
+                placeholder="Room 201"
+                value={form.room}
+                onChange={(e) => setForm({ ...form, room: e.target.value })}
+              />
+            </Box>
+          </Box>
+        </DialogContent>
+        <DialogActions sx={{ px: 3, pb: 2 }}>
+          <Button onClick={() => setOpenDialog(false)}>Cancel</Button>
+          <Button variant="contained" onClick={handleSave} disabled={!isValid} sx={{ bgcolor: PRIMARY, '&:hover': { bgcolor: NAVY } }}>
+            {editing ? 'Update' : 'Add'} Class
+          </Button>
+        </DialogActions>
+      </Dialog>
     </Container>
   );
 };
 
-export default ClassesManagement; 
+export default ClassesManagement;

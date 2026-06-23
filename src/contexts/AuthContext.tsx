@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import type { User } from '../types/index';
 import { UserRole } from '../types/index';
+import { roleHasPermission } from '../config/permissions';
 import type { ReactNode } from 'react';
 
 interface AuthContextType {
@@ -80,48 +81,37 @@ const mockUsers: User[] = [
     createdAt: new Date().toISOString(),
     lastLogin: new Date().toISOString(),
   },
+  {
+    id: '5',
+    email: 'principal@school.com',
+    firstName: 'Patricia',
+    lastName: 'Principal',
+    role: UserRole.PRINCIPAL,
+    isActive: true,
+    createdAt: new Date().toISOString(),
+    lastLogin: new Date().toISOString(),
+  },
+  {
+    id: '6',
+    email: 'accountant@school.com',
+    firstName: 'Alan',
+    lastName: 'Accountant',
+    role: UserRole.ACCOUNTANT,
+    isActive: true,
+    createdAt: new Date().toISOString(),
+    lastLogin: new Date().toISOString(),
+  },
+  {
+    id: '7',
+    email: 'librarian@school.com',
+    firstName: 'Linda',
+    lastName: 'Librarian',
+    role: UserRole.LIBRARIAN,
+    isActive: true,
+    createdAt: new Date().toISOString(),
+    lastLogin: new Date().toISOString(),
+  },
 ];
-
-// Enhanced permission system
-const PERMISSIONS: Record<UserRole, string[]> = {
-  [UserRole.ADMIN]: [
-    'all',
-    'manage_users',
-    'manage_school',
-    'view_analytics',
-    'manage_settings',
-    'manage_fees',
-    'manage_classes',
-    'manage_subjects',
-    'manage_schedule',
-  ],
-  [UserRole.TEACHER]: [
-    'manage_classes',
-    'manage_attendance',
-    'manage_grades',
-    'view_students',
-    'manage_assignments',
-    'view_analytics',
-    'manage_profile',
-  ],
-  [UserRole.PARENT]: [
-    'view_child_info',
-    'view_grades',
-    'manage_payments',
-    'view_attendance',
-    'view_schedule',
-    'manage_profile',
-    'view_assignments',
-  ],
-  [UserRole.STUDENT]: [
-    'view_grades',
-    'view_attendance',
-    'submit_assignments',
-    'view_schedule',
-    'manage_profile',
-    'view_assignments',
-  ],
-};
 
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
@@ -247,12 +237,10 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
   }, []);
 
-  // Enhanced permission checking
+  // Enhanced permission checking (reads the central permission matrix)
   const hasPermission = useCallback((permission: string): boolean => {
     if (!user) return false;
-    
-    const userPermissions = PERMISSIONS[user.role];
-    return userPermissions.includes('all') || userPermissions.includes(permission);
+    return roleHasPermission(user.role, permission);
   }, [user]);
 
   // Refresh user data

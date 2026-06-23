@@ -32,6 +32,13 @@ import {
   Message,
   Analytics,
   Logout,
+  LibraryBooks,
+  Receipt,
+  Security,
+  Badge,
+  MenuBook,
+  Quiz,
+  NotificationsActive,
 } from '@mui/icons-material';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
@@ -102,7 +109,46 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle, variant = 'persistent
           ],
         },
         { title: 'Analytics', path: '/analytics', icon: <Analytics /> },
+        {
+          title: 'Human Resources',
+          path: '/hr',
+          icon: <Badge />,
+          children: [
+            { title: 'HR Dashboard', path: '/hr', icon: <Badge /> },
+            { title: 'Employees', path: '/hr/employees', icon: <People /> },
+          ],
+        },
+        { title: 'Fee Management', path: '/fees', icon: <Receipt /> },
+        { title: 'Library', path: '/library', icon: <LibraryBooks /> },
+        { title: 'Question Papers', path: '/pyq', icon: <MenuBook /> },
+        { title: 'Mock Tests', path: '/mock-tests', icon: <Quiz /> },
+        { title: 'Notifications', path: '/notifications', icon: <NotificationsActive /> },
+        { title: 'Permissions', path: '/permissions', icon: <Security /> },
         { title: 'System Settings', path: '/settings', icon: <Settings /> },
+      ];
+    }
+
+    if (user?.role === UserRole.PRINCIPAL) {
+      return [
+        ...baseItems,
+        { title: 'Analytics', path: '/analytics', icon: <Analytics /> },
+        { title: 'Students', path: '/students', icon: <Person /> },
+        { title: 'Teachers', path: '/teachers', icon: <School /> },
+        { title: 'Question Papers', path: '/pyq', icon: <MenuBook /> },
+      ];
+    }
+
+    if (user?.role === UserRole.ACCOUNTANT) {
+      return [
+        ...baseItems,
+        { title: 'Fee Management', path: '/fees', icon: <Receipt /> },
+      ];
+    }
+
+    if (user?.role === UserRole.LIBRARIAN) {
+      return [
+        ...baseItems,
+        { title: 'Library', path: '/library', icon: <LibraryBooks /> },
       ];
     }
 
@@ -114,6 +160,8 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle, variant = 'persistent
         { title: 'Grades', path: '/grades', icon: <Assessment /> },
         { title: 'Students', path: '/students', icon: <People /> },
         { title: 'Assignments', path: '/assignments', icon: <Book /> },
+        { title: 'Question Papers', path: '/pyq', icon: <MenuBook /> },
+        { title: 'Mock Tests', path: '/mock-tests', icon: <Quiz /> },
       ];
     }
 
@@ -136,6 +184,8 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle, variant = 'persistent
         { title: 'My Attendance', path: '/attendance', icon: <CalendarToday /> },
         { title: 'Assignments', path: '/assignments', icon: <Book /> },
         { title: 'Schedule', path: '/schedule', icon: <CalendarToday /> },
+        { title: 'Question Papers', path: '/pyq', icon: <MenuBook /> },
+        { title: 'Mock Tests', path: '/mock-tests', icon: <Quiz /> },
       ];
     }
 

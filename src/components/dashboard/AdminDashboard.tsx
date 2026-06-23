@@ -21,6 +21,10 @@ import {
   DialogContent,
   DialogActions,
   TextField,
+  FormControl,
+  InputLabel,
+  Select,
+  MenuItem,
 } from '@mui/material';
 import {
   People,
@@ -30,6 +34,8 @@ import {
   TrendingUp,
   TrendingDown,
   Add,
+  FilterAltOutlined,
+  Tune,
 } from '@mui/icons-material';
 import { alpha } from '@mui/material/styles';
 import {
@@ -46,14 +52,21 @@ import {
   BarChart,
   Bar,
 } from 'recharts';
+import { useNavigate } from 'react-router-dom';
 import { useCertificates } from '../../contexts/CertificateContext';
 import { useAuth } from '../../contexts/AuthContext';
+import { useQuickActions } from '../../contexts/QuickActionsContext';
+import { getQuickActionIcon } from '../../config/quickActions';
+import QuickActionsManager from '../common/QuickActionsManager';
 import { CertificateStatus } from '../../types';
 import type { Certificate } from '../../types';
 
 const AdminDashboard: React.FC = () => {
   const { certificates, approveCertificate, rejectCertificate } = useCertificates();
   const { user } = useAuth();
+  const { actions: quickActions } = useQuickActions();
+  const navigate = useNavigate();
+  const [quickActionsManagerOpen, setQuickActionsManagerOpen] = useState(false);
   const [actionFeedback, setActionFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
   const [rejectDialogOpen, setRejectDialogOpen] = useState(false);
   const [selectedCertificate, setSelectedCertificate] = useState<Certificate | null>(null);
@@ -65,32 +78,74 @@ const AdminDashboard: React.FC = () => {
   const [templateUrl, setTemplateUrl] = useState('');
   const [templateErrors, setTemplateErrors] = useState<{ templateName?: string; templateUrl?: string }>({});
 
-  // Mock data for charts
-  const attendanceData = [
-    { month: 'Jan', present: 95, absent: 5 },
-    { month: 'Feb', present: 92, absent: 8 },
-    { month: 'Mar', present: 88, absent: 12 },
-    { month: 'Apr', present: 94, absent: 6 },
-    { month: 'May', present: 91, absent: 9 },
-    { month: 'Jun', present: 96, absent: 4 },
+  // ----- Global dashboard filters (top-right) -----
+  const classOptions = ['All Classes', 'Grade 6', 'Grade 7', 'Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'];
+  const sectionOptions = ['All Sections', 'A', 'B', 'C', 'D'];
+  const teacherOptions = ['All Teachers', 'Sarah Johnson', 'Michael Chen', 'Emily Rodriguez', 'David Kim', 'Priya Sharma'];
+  const periodOptions = [
+    { value: 'monthly', label: 'Monthly' },
+    { value: 'quarterly', label: 'Quarterly' },
+    { value: 'half-yearly', label: 'Half-Yearly' },
+    { value: 'annual', label: 'Annual' },
   ];
 
-  const feeCollectionData = [
-    { month: 'Jan', collected: 45000, pending: 5000 },
-    { month: 'Feb', collected: 48000, pending: 2000 },
-    { month: 'Mar', collected: 42000, pending: 8000 },
-    { month: 'Apr', collected: 46000, pending: 4000 },
-    { month: 'May', collected: 44000, pending: 6000 },
-    { month: 'Jun', collected: 50000, pending: 0 },
-  ];
+  const [filterClass, setFilterClass] = useState('All Classes');
+  const [filterSection, setFilterSection] = useState('All Sections');
+  const [filterTeacher, setFilterTeacher] = useState('All Teachers');
+  const [filterPeriod, setFilterPeriod] = useState('monthly');
 
-  const gradeDistribution = [
-    { name: 'A+', value: 25, color: '#10b981' },
-    { name: 'A', value: 35, color: '#1E40AF' },
-    { name: 'B+', value: 20, color: '#3B82F6' },
-    { name: 'B', value: 15, color: '#60A5FA' },
-    { name: 'C', value: 5, color: '#6B7280' },
-  ];
+  // Mock data derived from the active filters (academic reporting periods only).
+  const { attendanceData, feeCollectionData, gradeDistribution, statsCards } = useMemo(() => {
+    const periodLabels: Record<string, string[]> = {
+      monthly: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+      quarterly: ['Q1', 'Q2', 'Q3', 'Q4'],
+      'half-yearly': ['H1', 'H2'],
+      annual: ['2022-23', '2023-24', '2024-25'],
+    };
+
+    // Cohort size implied by the active filters.
+    let students = 1234;
+    if (filterClass !== 'All Classes') students = 168;
+    if (filterClass !== 'All Classes' && filterSection !== 'All Sections') students = 38;
+    if (filterTeacher !== 'All Teachers') students = 124;
+    const teachers = filterTeacher !== 'All Teachers' ? 1 : 89;
+
+    // Deterministic per-filter variation so analytics visibly respond.
+    const seed = filterClass.length + filterSection.length * 2 + filterTeacher.length;
+    const labels = periodLabels[filterPeriod];
+
+    const attendance = labels.map((label, i) => {
+      const present = Math.max(80, Math.min(99, 90 + ((seed + i * 3) % 9)));
+      return { month: label, present, absent: 100 - present };
+    });
+
+    const perLabelFee = Math.round((students * 1800) / labels.length);
+    const fee = labels.map((label, i) => {
+      const collected = perLabelFee + ((seed + i) % 5) * 1000;
+      const pending = Math.max(0, Math.round(collected * (0.04 + ((i + seed) % 3) * 0.02)));
+      return { month: label, collected, pending };
+    });
+
+    const avgAttendance = (attendance.reduce((s, d) => s + d.present, 0) / attendance.length).toFixed(1);
+    const totalCollected = fee.reduce((s, d) => s + d.collected, 0);
+
+    const grades = [
+      { name: 'A+', value: Math.round(students * 0.25), color: '#10b981' },
+      { name: 'A', value: Math.round(students * 0.35), color: '#1E40AF' },
+      { name: 'B+', value: Math.round(students * 0.20), color: '#3B82F6' },
+      { name: 'B', value: Math.round(students * 0.15), color: '#60A5FA' },
+      { name: 'C', value: Math.round(students * 0.05), color: '#6B7280' },
+    ];
+
+    const cards = [
+      { title: 'Total Students', value: students.toLocaleString(), change: '+12%', changeType: 'increase', icon: <People />, color: '#1E40AF' },
+      { title: filterTeacher !== 'All Teachers' ? 'Selected Teacher' : 'Total Teachers', value: teachers.toLocaleString(), change: '+5%', changeType: 'increase', icon: <School />, color: '#3B82F6' },
+      { title: 'Attendance Rate', value: `${avgAttendance}%`, change: '+2.1%', changeType: 'increase', icon: <Assessment />, color: '#60A5FA' },
+      { title: 'Fee Collection', value: `$${totalCollected.toLocaleString()}`, change: '+8.5%', changeType: 'increase', icon: <Payment />, color: '#6B7280' },
+    ];
+
+    return { attendanceData: attendance, feeCollectionData: fee, gradeDistribution: grades, statsCards: cards };
+  }, [filterClass, filterSection, filterTeacher, filterPeriod]);
 
   const recentActivities = [
     {
@@ -120,41 +175,6 @@ const AdminDashboard: React.FC = () => {
       description: 'Daily attendance marked',
       timestamp: '2 days ago',
       status: 'completed',
-    },
-  ];
-
-  const statsCards = [
-    {
-      title: 'Total Students',
-      value: '1,234',
-      change: '+12%',
-      changeType: 'increase',
-      icon: <People />,
-      color: '#1E40AF',
-    },
-    {
-      title: 'Total Teachers',
-      value: '89',
-      change: '+5%',
-      changeType: 'increase',
-      icon: <School />,
-      color: '#3B82F6',
-    },
-    {
-      title: 'Attendance Rate',
-      value: '94.2%',
-      change: '+2.1%',
-      changeType: 'increase',
-      icon: <Assessment />,
-      color: '#60A5FA',
-    },
-    {
-      title: 'Fee Collection',
-      value: '$275,000',
-      change: '+8.5%',
-      changeType: 'increase',
-      icon: <Payment />,
-      color: '#6B7280',
     },
   ];
 
@@ -299,14 +319,64 @@ const AdminDashboard: React.FC = () => {
   }, [actionFeedback]);
 
   return (
-    <Box>
-      <Box sx={{ mb: 4 }}>
-        <Typography variant="h4" component="h1" gutterBottom>
-          Admin Dashboard
-        </Typography>
-        <Typography variant="body1">
-          Welcome back! Here's what's happening in your school today.
-        </Typography>
+    <Box sx={{ p: { xs: 2, sm: 3 } }}>
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: { xs: 'column', lg: 'row' },
+          justifyContent: 'space-between',
+          alignItems: { xs: 'stretch', lg: 'flex-start' },
+          gap: 2,
+          mb: 4,
+        }}
+      >
+        <Box>
+          <Typography variant="h4" component="h1" gutterBottom>
+            Admin Dashboard
+          </Typography>
+          <Typography variant="body1">
+            Welcome back! Here's what's happening in your school today.
+          </Typography>
+        </Box>
+
+        {/* Global filters */}
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr 1fr', md: 'repeat(4, auto)' },
+            gap: 1.5,
+            alignItems: 'center',
+          }}
+        >
+          <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', color: 'text.secondary', gap: 0.5 }}>
+            <FilterAltOutlined fontSize="small" />
+            <Typography variant="caption" sx={{ fontWeight: 600 }}>Filters</Typography>
+          </Box>
+          <FormControl size="small" sx={{ minWidth: 130 }}>
+            <InputLabel>Class</InputLabel>
+            <Select label="Class" value={filterClass} onChange={(e) => setFilterClass(e.target.value)}>
+              {classOptions.map((o) => <MenuItem key={o} value={o}>{o}</MenuItem>)}
+            </Select>
+          </FormControl>
+          <FormControl size="small" sx={{ minWidth: 120 }}>
+            <InputLabel>Section</InputLabel>
+            <Select label="Section" value={filterSection} onChange={(e) => setFilterSection(e.target.value)}>
+              {sectionOptions.map((o) => <MenuItem key={o} value={o}>{o}</MenuItem>)}
+            </Select>
+          </FormControl>
+          <FormControl size="small" sx={{ minWidth: 150 }}>
+            <InputLabel>Teacher</InputLabel>
+            <Select label="Teacher" value={filterTeacher} onChange={(e) => setFilterTeacher(e.target.value)}>
+              {teacherOptions.map((o) => <MenuItem key={o} value={o}>{o}</MenuItem>)}
+            </Select>
+          </FormControl>
+          <FormControl size="small" sx={{ minWidth: 130 }}>
+            <InputLabel>Period</InputLabel>
+            <Select label="Period" value={filterPeriod} onChange={(e) => setFilterPeriod(e.target.value)}>
+              {periodOptions.map((o) => <MenuItem key={o.value} value={o.value}>{o.label}</MenuItem>)}
+            </Select>
+          </FormControl>
+        </Box>
       </Box>
 
       {/* Stats Cards */}
@@ -678,30 +748,42 @@ const AdminDashboard: React.FC = () => {
         <Box sx={{ flex: '1 1 400px', minWidth: 0 }}>
           <Card>
             <CardContent>
-              <Typography variant="h6" gutterBottom>
-                Quick Actions
-              </Typography>
-              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5 }}>
-                {[
-                  { label: 'Add Student', icon: <Add /> },
-                  { label: 'Create Class', icon: <School /> },
-                  { label: 'Schedule Exam', icon: <Assessment /> },
-                  { label: 'Fee Structure', icon: <Payment /> },
-                ].map((action) => (
-                  <Button
-                    key={action.label}
-                    variant="outlined"
-                    startIcon={action.icon}
-                    sx={{ flex: '1 1 160px', justifyContent: 'flex-start', py: 1.5 }}
-                  >
-                    {action.label}
-                  </Button>
-                ))}
+              <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
+                <Typography variant="h6">
+                  Quick Actions
+                </Typography>
+                <Button size="small" startIcon={<Tune />} onClick={() => setQuickActionsManagerOpen(true)}>
+                  Customize
+                </Button>
               </Box>
+              {quickActions.length === 0 ? (
+                <Box sx={{ textAlign: 'center', py: 3, color: 'text.secondary' }}>
+                  <Typography variant="body2" sx={{ mb: 1 }}>No quick actions configured.</Typography>
+                  <Button size="small" variant="outlined" startIcon={<Add />} onClick={() => setQuickActionsManagerOpen(true)}>
+                    Add one
+                  </Button>
+                </Box>
+              ) : (
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5 }}>
+                  {quickActions.map((action) => (
+                    <Button
+                      key={action.id}
+                      variant="outlined"
+                      startIcon={getQuickActionIcon(action.icon)}
+                      onClick={() => navigate(action.route)}
+                      sx={{ flex: '1 1 160px', justifyContent: 'flex-start', py: 1.5 }}
+                    >
+                      {action.label}
+                    </Button>
+                  ))}
+                </Box>
+              )}
             </CardContent>
           </Card>
         </Box>
       </Box>
+
+      <QuickActionsManager open={quickActionsManagerOpen} onClose={() => setQuickActionsManagerOpen(false)} />
 
       <Dialog open={templateDialogOpen} onClose={handleCloseTemplateDialog} maxWidth="sm" fullWidth>
         <DialogTitle>Approve Certificate & Upload Template</DialogTitle>

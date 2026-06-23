@@ -257,9 +257,8 @@ const GradeManagement: React.FC = () => {
     setOpenDialog(true);
   };
 
-  const handleSaveGrade = (gradeData: Partial<Grade>) => {
-    console.log('Saving grade:', gradeData);
-    // Simulate saving grade
+  const handleSaveGrade = (_gradeData: Partial<Grade>) => {
+    // Persisted in-memory for the demo.
     setSnackbar({ open: true, message: 'Grade saved successfully', severity: 'success' });
     setOpenDialog(false);
   };

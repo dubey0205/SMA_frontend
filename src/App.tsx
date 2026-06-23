@@ -3,13 +3,28 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { Box } from '@mui/material';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { CertificateProvider } from './contexts/CertificateContext';
+import { QuickActionsProvider } from './contexts/QuickActionsContext';
+import { MockTestProvider } from './contexts/MockTestContext';
+import { NotificationProvider } from './contexts/NotificationContext';
 import { UserRole } from './types';
 import Layout from './components/layout/Layout';
 import LandingPage from './components/landing/LandingPage';
 import LoginForm from './components/auth/LoginForm';
 import Dashboard from './components/dashboard/Dashboard';
 import OnboardingForm from './components/onboarding/OnboardingForm';
+import ContactPage from './components/contact/ContactPage';
 import UserManagement from './components/users/UserManagement';
+import ProfileManagement from './components/profile/ProfileManagement';
+import ErrorBoundary from './components/common/ErrorBoundary';
+import FeeManagement from './components/accountant/FeeManagement';
+import LibraryManagement from './components/library/LibraryManagement';
+import PermissionMatrix from './components/admin/PermissionMatrix';
+import HRDashboard from './components/hr/HRDashboard';
+import EmployeeManagement from './components/hr/EmployeeManagement';
+import PYQManagement from './components/pyq/PYQManagement';
+import MockTestManagement from './components/mocktest/MockTestManagement';
+import StudentMockTests from './components/mocktest/StudentMockTests';
+import NotificationManagement from './components/notifications/NotificationManagement';
 import StudentList from './components/students/StudentList';
 import TeacherList from './components/teachers/TeacherList';
 import Analytics from './components/analytics/Analytics';
@@ -32,47 +47,63 @@ import './App.css';
 // Conditional Attendance Component
 const AttendanceRoute: React.FC = () => {
   const { user } = useAuth();
-  
+
   if (user?.role === UserRole.PARENT) {
     return <AttendanceView />;
   }
-  
+
   return <AttendanceManagement />;
 };
 
-// Protected Route Component
-const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { isAuthenticated, loading } = useAuth();
+// Mock tests: students take tests; admin/teacher manage them.
+const MockTestRoute: React.FC = () => {
+  const { user } = useAuth();
+  return user?.role === UserRole.STUDENT ? <StudentMockTests /> : <MockTestManagement />;
+};
+
+// Protected Route Component — requires auth, and optionally a specific role.
+const ProtectedRoute: React.FC<{ children: React.ReactNode; roles?: UserRole[] }> = ({ children, roles }) => {
+  const { isAuthenticated, loading, user } = useAuth();
 
   if (loading) {
   return (
-      <div style={{ 
-        display: 'flex', 
-        justifyContent: 'center', 
-        alignItems: 'center', 
+      <div style={{
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
         height: '100vh',
         background: 'linear-gradient(135deg, #1e40af 0%, #3b82f6 100%)'
       }}>
-        <div style={{ 
-          background: 'white', 
-          padding: '2rem', 
+        <div style={{
+          background: 'white',
+          padding: '2rem',
           borderRadius: '12px',
           boxShadow: '0 20px 40px rgba(0,0,0,0.1)'
         }}>
-          <div style={{ 
-            width: '40px', 
-            height: '40px', 
-            border: '4px solid #e2e8f0', 
-            borderTop: '4px solid #1e40af', 
-            borderRadius: '50%', 
-            animation: 'spin 1s linear infinite' 
+          <div style={{
+            width: '40px',
+            height: '40px',
+            border: '4px solid #e2e8f0',
+            borderTop: '4px solid #1e40af',
+            borderRadius: '50%',
+            animation: 'spin 1s linear infinite'
           }}></div>
       </div>
       </div>
     );
   }
 
-  return isAuthenticated ? <>{children}</> : <Navigate to="/login" replace />;
+  // Not signed in → login.
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+
+  // Signed in but role not permitted for this route → send to their own dashboard.
+  if (roles && user && !roles.includes(user.role)) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  return <>{children}</>;
 };
 
 // Main App Component
@@ -86,66 +117,42 @@ const AppContent: React.FC = () => {
         <Route path="/" element={<LandingPage />} />
         <Route path="/landing" element={<LandingPage />} />
         <Route path="/onboarding" element={<OnboardingForm />} />
+        <Route path="/contact" element={<ContactPage />} />
         <Route 
           path="/login" 
           element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <LoginForm />} 
         />
         
-        {/* Protected Routes */}
+        {/* Protected Routes — any authenticated role */}
+        {['/dashboard', '/admin-dashboard', '/teacher-dashboard', '/parent-dashboard', '/student-dashboard'].map((path) => (
+          <Route
+            key={path}
+            path={path}
+            element={
+              <ProtectedRoute>
+                <Layout>
+                  <Dashboard />
+                </Layout>
+              </ProtectedRoute>
+            }
+          />
+        ))}
         <Route
-          path="/dashboard"
+          path="/profile"
           element={
             <ProtectedRoute>
               <Layout>
-                <Dashboard />
+                <ProfileManagement />
               </Layout>
             </ProtectedRoute>
           }
         />
-        <Route
-          path="/admin-dashboard"
-          element={
-            <ProtectedRoute>
-              <Layout>
-                <Dashboard />
-              </Layout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/teacher-dashboard"
-          element={
-            <ProtectedRoute>
-              <Layout>
-                <Dashboard />
-              </Layout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/parent-dashboard"
-          element={
-            <ProtectedRoute>
-              <Layout>
-                <Dashboard />
-              </Layout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/student-dashboard"
-          element={
-            <ProtectedRoute>
-              <Layout>
-                <Dashboard />
-              </Layout>
-            </ProtectedRoute>
-          }
-        />
+
+        {/* Admin-only routes */}
         <Route
           path="/users"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute roles={[UserRole.ADMIN]}>
               <Layout>
                 <UserManagement />
               </Layout>
@@ -153,19 +160,9 @@ const AppContent: React.FC = () => {
           }
         />
         <Route
-          path="/students"
-          element={
-            <ProtectedRoute>
-              <Layout>
-                <StudentList />
-              </Layout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
           path="/teachers"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.PRINCIPAL]}>
               <Layout>
                 <TeacherList />
               </Layout>
@@ -175,7 +172,7 @@ const AppContent: React.FC = () => {
         <Route
           path="/analytics"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.PRINCIPAL]}>
               <Layout>
                 <Analytics />
               </Layout>
@@ -183,9 +180,89 @@ const AppContent: React.FC = () => {
           }
         />
         <Route
+          path="/permissions"
+          element={
+            <ProtectedRoute roles={[UserRole.ADMIN]}>
+              <Layout>
+                <PermissionMatrix />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/fees"
+          element={
+            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.ACCOUNTANT]}>
+              <Layout>
+                <FeeManagement />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/library"
+          element={
+            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.LIBRARIAN]}>
+              <Layout>
+                <LibraryManagement />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/hr"
+          element={
+            <ProtectedRoute roles={[UserRole.ADMIN]}>
+              <Layout>
+                <HRDashboard />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/hr/employees"
+          element={
+            <ProtectedRoute roles={[UserRole.ADMIN]}>
+              <Layout>
+                <EmployeeManagement />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/pyq"
+          element={
+            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.PRINCIPAL, UserRole.TEACHER, UserRole.STUDENT]}>
+              <Layout>
+                <PYQManagement />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/mock-tests"
+          element={
+            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.TEACHER, UserRole.STUDENT]}>
+              <Layout>
+                <MockTestRoute />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/notifications"
+          element={
+            <ProtectedRoute roles={[UserRole.ADMIN]}>
+              <Layout>
+                <NotificationManagement />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
           path="/settings"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute roles={[UserRole.ADMIN]}>
               <Layout>
                 <Settings />
               </Layout>
@@ -195,7 +272,7 @@ const AppContent: React.FC = () => {
         <Route
           path="/school"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute roles={[UserRole.ADMIN]}>
               <Layout>
                 <SchoolManagement />
               </Layout>
@@ -205,7 +282,7 @@ const AppContent: React.FC = () => {
         <Route
           path="/school/classes"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute roles={[UserRole.ADMIN]}>
               <Layout>
                 <ClassesManagement />
               </Layout>
@@ -215,7 +292,7 @@ const AppContent: React.FC = () => {
         <Route
           path="/school/subjects"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute roles={[UserRole.ADMIN]}>
               <Layout>
                 <SubjectsManagement />
               </Layout>
@@ -225,18 +302,31 @@ const AppContent: React.FC = () => {
         <Route
           path="/school/schedule"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute roles={[UserRole.ADMIN]}>
               <Layout>
                 <ScheduleManagement />
               </Layout>
             </ProtectedRoute>
           }
         />
-        {/* Teacher Routes */}
+
+        {/* Admin + Teacher + Principal */}
+        <Route
+          path="/students"
+          element={
+            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.TEACHER, UserRole.PRINCIPAL]}>
+              <Layout>
+                <StudentList />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Teacher + Student routes */}
         <Route
           path="/classes"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute roles={[UserRole.TEACHER, UserRole.STUDENT]}>
               <Layout>
                 <ClassList />
               </Layout>
@@ -244,19 +334,9 @@ const AppContent: React.FC = () => {
           }
         />
         <Route
-          path="/attendance"
-          element={
-            <ProtectedRoute>
-              <Layout>
-                <AttendanceRoute />
-              </Layout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
           path="/grades"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute roles={[UserRole.TEACHER, UserRole.STUDENT]}>
               <Layout>
                 <GradeManagement />
               </Layout>
@@ -266,7 +346,7 @@ const AppContent: React.FC = () => {
         <Route
           path="/assignments"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute roles={[UserRole.TEACHER, UserRole.STUDENT]}>
               <Layout>
                 <AssignmentManagement />
               </Layout>
@@ -276,19 +356,31 @@ const AppContent: React.FC = () => {
         <Route
           path="/schedule"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute roles={[UserRole.TEACHER, UserRole.STUDENT]}>
               <Layout>
                 <ScheduleManagement />
               </Layout>
             </ProtectedRoute>
           }
         />
-        
-        {/* Parent Routes */}
+
+        {/* Attendance — teacher, parent (view) and student */}
+        <Route
+          path="/attendance"
+          element={
+            <ProtectedRoute roles={[UserRole.TEACHER, UserRole.PARENT, UserRole.STUDENT]}>
+              <Layout>
+                <AttendanceRoute />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Parent routes */}
         <Route
           path="/children"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute roles={[UserRole.PARENT]}>
               <Layout>
                 <ChildrenManagement />
               </Layout>
@@ -298,7 +390,7 @@ const AppContent: React.FC = () => {
         <Route
           path="/payments"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute roles={[UserRole.PARENT]}>
               <Layout>
                 <PaymentManagement />
               </Layout>
@@ -308,7 +400,7 @@ const AppContent: React.FC = () => {
         <Route
           path="/progress"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute roles={[UserRole.PARENT]}>
               <Layout>
                 <AcademicProgress />
               </Layout>
@@ -318,7 +410,7 @@ const AppContent: React.FC = () => {
         <Route
           path="/communication"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute roles={[UserRole.TEACHER, UserRole.PARENT]}>
               <Layout>
                 <Communication />
               </Layout>
@@ -339,13 +431,21 @@ const AppContent: React.FC = () => {
 // Root App Component with Auth Provider
 const App: React.FC = () => {
   return (
-    <Box sx={{ width: '100%', overflow: 'hidden' }}>
-      <AuthProvider>
-        <CertificateProvider>
-          <AppContent />
-        </CertificateProvider>
-      </AuthProvider>
-    </Box>
+    <ErrorBoundary>
+      <Box sx={{ width: '100%', overflow: 'hidden' }}>
+        <AuthProvider>
+          <CertificateProvider>
+            <QuickActionsProvider>
+              <MockTestProvider>
+                <NotificationProvider>
+                  <AppContent />
+                </NotificationProvider>
+              </MockTestProvider>
+            </QuickActionsProvider>
+          </CertificateProvider>
+        </AuthProvider>
+      </Box>
+    </ErrorBoundary>
   );
 };
 

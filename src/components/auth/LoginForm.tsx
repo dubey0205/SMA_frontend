@@ -330,18 +330,19 @@ const LoginForm: React.FC = () => {
               gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)' },
               gap: 1,
             }}>
-              <Typography variant="caption" color="text.secondary" textAlign="center" sx={{ fontFamily: 'monospace' }}>
-                admin@school.com / password
-              </Typography>
-              <Typography variant="caption" color="text.secondary" textAlign="center" sx={{ fontFamily: 'monospace' }}>
-                teacher@school.com / password
-              </Typography>
-              <Typography variant="caption" color="text.secondary" textAlign="center" sx={{ fontFamily: 'monospace' }}>
-                parent@school.com / password
-              </Typography>
-              <Typography variant="caption" color="text.secondary" textAlign="center" sx={{ fontFamily: 'monospace' }}>
-                student@school.com / password
-              </Typography>
+              {[
+                'admin@school.com',
+                'principal@school.com',
+                'teacher@school.com',
+                'accountant@school.com',
+                'librarian@school.com',
+                'parent@school.com',
+                'student@school.com',
+              ].map((email) => (
+                <Typography key={email} variant="caption" color="text.secondary" textAlign="center" sx={{ fontFamily: 'monospace' }}>
+                  {email} / password
+                </Typography>
+              ))}
             </Box>
           </Box>
         </CardContent>

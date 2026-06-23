@@ -12,6 +12,7 @@ import {
   IconButton,
   Stack,
   Divider,
+  CircularProgress,
 } from '@mui/material';
 import { ThemeProvider } from '@mui/material/styles';
 import {
@@ -45,10 +46,28 @@ import {
   Twitter,
   LinkedIn,
   Instagram,
+  Receipt,
+  LibraryBooks,
 } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
+import toast from 'react-hot-toast';
 import VidyaHiveLogo from '../common/VidyaHiveLogo';
+import ScrollToTopButton from '../common/ScrollToTopButton';
+import { useAuth } from '../../contexts/AuthContext';
 import { theme } from '../../theme/theme';
+
+/** Maps a selected demo role to one of the seeded demo accounts. */
+const ROLE_TO_DEMO_EMAIL: Record<string, string> = {
+  'academic owner': 'admin@school.com',
+  'other staff': 'admin@school.com',
+  principal: 'principal@school.com',
+  'class teacher': 'teacher@school.com',
+  'subject teacher': 'teacher@school.com',
+  accountant: 'accountant@school.com',
+  librarian: 'librarian@school.com',
+  parent: 'parent@school.com',
+  student: 'student@school.com',
+};
 
 // Brand tokens
 const NAVY = '#0A2E52';
@@ -122,7 +141,9 @@ const footerLinks = {
 const LandingPageInner: React.FC = () => {
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const navigate = useNavigate();
+  const { login } = useAuth();
   const [roleModalOpen, setRoleModalOpen] = useState(false);
+  const [signingInRole, setSigningInRole] = useState<string | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -136,6 +157,8 @@ const LandingPageInner: React.FC = () => {
     { name: 'Principal', icon: <SupervisorAccount sx={{ fontSize: 32 }} />, color: '#0056B3' },
     { name: 'Class Teacher', icon: <Class sx={{ fontSize: 32 }} />, color: '#0077CC' },
     { name: 'Subject Teacher', icon: <Subject sx={{ fontSize: 32 }} />, color: '#475569' },
+    { name: 'Accountant', icon: <Receipt sx={{ fontSize: 32 }} />, color: '#0F766E' },
+    { name: 'Librarian', icon: <LibraryBooks sx={{ fontSize: 32 }} />, color: '#7C3AED' },
     { name: 'Parent', icon: <FamilyRestroom sx={{ fontSize: 32 }} />, color: '#0056B3' },
     { name: 'Student', icon: <StudentIcon sx={{ fontSize: 32 }} />, color: '#0077CC' },
     { name: 'Other Staff', icon: <Engineering sx={{ fontSize: 32 }} />, color: '#64748B' },
@@ -143,28 +166,25 @@ const LandingPageInner: React.FC = () => {
 
   const handleExistingUser = () => setRoleModalOpen(true);
   const handleNewSchool = () => navigate('/onboarding');
+  const scrollToSection = (id: string) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
-  const handleRoleSelect = (role: string) => {
-    setRoleModalOpen(false);
-    localStorage.setItem('userRole', role);
-    localStorage.setItem('isLoggedIn', 'true');
-    switch (role.toLowerCase()) {
-      case 'academic owner':
-      case 'principal':
-        navigate('/admin-dashboard');
-        break;
-      case 'class teacher':
-      case 'subject teacher':
-        navigate('/teacher-dashboard');
-        break;
-      case 'parent':
-        navigate('/parent-dashboard');
-        break;
-      case 'student':
-        navigate('/student-dashboard');
-        break;
-      default:
-        navigate('/dashboard');
+  const navSections = [
+    { label: 'Features', onClick: () => scrollToSection('features') },
+    { label: 'Why VidyaHive', onClick: () => scrollToSection('why') },
+    { label: 'Contact', onClick: () => navigate('/contact') },
+  ];
+
+  const handleRoleSelect = async (role: string) => {
+    const email = ROLE_TO_DEMO_EMAIL[role.toLowerCase()] ?? 'admin@school.com';
+    setSigningInRole(role);
+    const result = await login(email, 'password');
+    setSigningInRole(null);
+    if (result.success) {
+      setRoleModalOpen(false);
+      navigate('/dashboard');
+    } else {
+      toast.error(result.error || 'Could not sign in. Please try again.');
     }
   };
 
@@ -187,7 +207,32 @@ const LandingPageInner: React.FC = () => {
       >
         <Container maxWidth="lg">
           <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2 }}>
-            <VidyaHiveLogo size={isMobile ? 'medium' : 'large'} variant="full" color={isScrolled ? 'dark' : 'white'} />
+            <Box
+              onClick={() => navigate('/')}
+              sx={{ cursor: 'pointer', display: 'inline-flex' }}
+              role="link"
+              aria-label="Go to homepage"
+            >
+              <VidyaHiveLogo size={isMobile ? 'medium' : 'large'} variant="full" color={isScrolled ? 'dark' : 'white'} />
+            </Box>
+            <Stack direction="row" spacing={3} sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', ml: 'auto', mr: 1 }}>
+              {navSections.map((s) => (
+                <Button
+                  key={s.label}
+                  onClick={s.onClick}
+                  disableRipple
+                  sx={{
+                    color: isScrolled ? 'text.primary' : '#fff',
+                    fontWeight: 600,
+                    bgcolor: 'transparent',
+                    px: 0.5,
+                    '&:hover': { bgcolor: 'transparent', color: isScrolled ? 'primary.main' : GOLD },
+                  }}
+                >
+                  {s.label}
+                </Button>
+              ))}
+            </Stack>
             <Stack direction="row" spacing={1.5}>
               <Button
                 onClick={handleNewSchool}
@@ -336,7 +381,7 @@ const LandingPageInner: React.FC = () => {
       </Box>
 
       {/* ---------- Features ---------- */}
-      <Container maxWidth="lg" sx={{ py: { xs: 9, md: 14 } }}>
+      <Container id="features" maxWidth="lg" sx={{ py: { xs: 9, md: 14 }, scrollMarginTop: 80 }}>
         <Box sx={{ textAlign: 'center', maxWidth: 640, mx: 'auto', mb: { xs: 6, md: 8 } }}>
           <Typography variant="overline" sx={{ color: BLUE, fontWeight: 700, letterSpacing: '0.08em' }}>
             EVERYTHING IN ONE PLACE
@@ -365,7 +410,7 @@ const LandingPageInner: React.FC = () => {
       </Container>
 
       {/* ---------- Why VidyaHive + Testimonials ---------- */}
-      <Box sx={{ bgcolor: 'grey.50', borderTop: '1px solid', borderBottom: '1px solid', borderColor: 'divider', py: { xs: 9, md: 14 } }}>
+      <Box id="why" sx={{ bgcolor: 'grey.50', borderTop: '1px solid', borderBottom: '1px solid', borderColor: 'divider', py: { xs: 9, md: 14 }, scrollMarginTop: 80 }}>
         <Container maxWidth="lg">
           <Box sx={{ textAlign: 'center', maxWidth: 640, mx: 'auto', mb: { xs: 6, md: 8 } }}>
             <Typography variant="overline" sx={{ color: GOLD_DEEP, fontWeight: 700, letterSpacing: '0.08em' }}>
@@ -412,27 +457,6 @@ const LandingPageInner: React.FC = () => {
         </Container>
       </Box>
 
-      {/* ---------- Final CTA ---------- */}
-      <Box sx={{ position: 'relative', background: HERO_GRADIENT, color: '#fff', overflow: 'hidden' }}>
-        <HexPattern opacity={0.1} />
-        <Container maxWidth="md" sx={{ position: 'relative', py: { xs: 9, md: 13 }, textAlign: 'center' }}>
-          <Typography variant="h3" sx={{ color: '#fff', mb: 2 }}>
-            Ready to transform your school?
-          </Typography>
-          <Typography sx={{ color: 'rgba(255,255,255,0.85)', fontSize: '1.15rem', maxWidth: 560, mx: 'auto', mb: 4 }}>
-            Join thousands of schools running on VidyaHive. Start free today — no credit card, no commitment.
-          </Typography>
-          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} justifyContent="center">
-            <Button size="large" variant="contained" endIcon={<ArrowForward />} onClick={handleNewSchool} sx={{ bgcolor: GOLD, color: NAVY, fontWeight: 700, px: 4, '&:hover': { bgcolor: '#F4CE6A' } }}>
-              Start Free Trial
-            </Button>
-            <Button size="large" onClick={handleExistingUser} sx={{ color: '#fff', border: '1px solid rgba(255,255,255,0.5)', px: 4, '&:hover': { borderColor: '#fff', bgcolor: 'rgba(255,255,255,0.1)' } }}>
-              Book a Demo
-            </Button>
-          </Stack>
-        </Container>
-      </Box>
-
       {/* ---------- Footer ---------- */}
       <Box sx={{ bgcolor: '#0B1B2E', color: '#fff', py: { xs: 7, md: 9 } }}>
         <Container maxWidth="lg">
@@ -459,9 +483,13 @@ const LandingPageInner: React.FC = () => {
                     <Typography
                       key={link}
                       variant="body2"
-                      component="a"
-                      href="#"
-                      sx={{ color: 'rgba(255,255,255,0.6)', textDecoration: 'none', '&:hover': { color: '#fff' } }}
+                      component="button"
+                      onClick={() => (heading === 'Platform' ? scrollToSection('features') : navigate('/contact'))}
+                      sx={{
+                        color: 'rgba(255,255,255,0.6)', textDecoration: 'none', textAlign: 'left',
+                        background: 'none', border: 'none', p: 0, cursor: 'pointer', font: 'inherit',
+                        '&:hover': { color: '#fff' },
+                      }}
                     >
                       {link}
                     </Typography>
@@ -490,7 +518,17 @@ const LandingPageInner: React.FC = () => {
             </Typography>
             <Stack direction="row" spacing={3} sx={{ flexWrap: 'wrap' }}>
               {['Privacy Policy', 'Terms of Service', 'Cookie Policy', 'GDPR'].map((p) => (
-                <Typography key={p} variant="body2" component="a" href="#" sx={{ color: 'rgba(255,255,255,0.55)', textDecoration: 'none', '&:hover': { color: '#fff' } }}>
+                <Typography
+                  key={p}
+                  variant="body2"
+                  component="button"
+                  onClick={() => navigate('/contact')}
+                  sx={{
+                    color: 'rgba(255,255,255,0.55)', textDecoration: 'none',
+                    background: 'none', border: 'none', p: 0, cursor: 'pointer', font: 'inherit',
+                    '&:hover': { color: '#fff' },
+                  }}
+                >
                   {p}
                 </Typography>
               ))}
@@ -511,24 +549,33 @@ const LandingPageInner: React.FC = () => {
           <Typography variant="h6" sx={{ mt: 2 }}>Welcome back</Typography>
           <Typography variant="body2" sx={{ mb: 3 }}>Select your role to continue to your dashboard.</Typography>
           <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'repeat(2, 1fr)', sm: 'repeat(3, 1fr)' }, gap: 1.5 }}>
-            {roles.map((role) => (
-              <Card
-                key={role.name}
-                onClick={() => handleRoleSelect(role.name)}
-                sx={{
-                  p: 2, textAlign: 'center', cursor: 'pointer', border: '1px solid', borderColor: 'divider',
-                  display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1,
-                  transition: 'all .18s ease',
-                  '&:hover': { borderColor: role.color, color: role.color, transform: 'translateY(-2px)', boxShadow: '0 8px 20px rgba(16,24,40,0.1)' },
-                }}
-              >
-                <Box sx={{ color: role.color }}>{role.icon}</Box>
-                <Typography variant="body2" sx={{ fontWeight: 600 }}>{role.name}</Typography>
-              </Card>
-            ))}
+            {roles.map((role) => {
+              const isSigningIn = signingInRole === role.name;
+              const busy = signingInRole !== null;
+              return (
+                <Card
+                  key={role.name}
+                  onClick={() => !busy && handleRoleSelect(role.name)}
+                  sx={{
+                    p: 2, textAlign: 'center', cursor: busy ? 'default' : 'pointer', border: '1px solid', borderColor: 'divider',
+                    display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1,
+                    opacity: busy && !isSigningIn ? 0.5 : 1,
+                    transition: 'all .18s ease',
+                    '&:hover': busy ? undefined : { borderColor: role.color, color: role.color, transform: 'translateY(-2px)', boxShadow: '0 8px 20px rgba(16,24,40,0.1)' },
+                  }}
+                >
+                  <Box sx={{ color: role.color, display: 'flex', height: 32, alignItems: 'center' }}>
+                    {isSigningIn ? <CircularProgress size={24} sx={{ color: role.color }} /> : role.icon}
+                  </Box>
+                  <Typography variant="body2" sx={{ fontWeight: 600 }}>{role.name}</Typography>
+                </Card>
+              );
+            })}
           </Box>
         </DialogContent>
       </Dialog>
+
+      <ScrollToTopButton />
     </Box>
   );
 };

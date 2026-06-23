@@ -4,17 +4,46 @@ import {
   Card,
   CardContent,
   Typography,
-  Alert,
   Button,
 } from '@mui/material';
 import {
   Class,
   Book,
   CalendarToday,
-  Add,
+  ArrowForward,
 } from '@mui/icons-material';
+import { useNavigate } from 'react-router-dom';
+
+const sections = [
+  {
+    title: 'Classes',
+    description: 'Manage class sections, divisions and class teachers.',
+    icon: <Class sx={{ fontSize: 40 }} />,
+    color: '#0B5FB0',
+    path: '/school/classes',
+    cta: 'Manage Classes',
+  },
+  {
+    title: 'Subjects',
+    description: 'Configure academic subjects, codes and curriculum.',
+    icon: <Book sx={{ fontSize: 40 }} />,
+    color: '#16A34A',
+    path: '/school/subjects',
+    cta: 'Manage Subjects',
+  },
+  {
+    title: 'Schedule',
+    description: 'Set up class timetables and weekly schedules.',
+    icon: <CalendarToday sx={{ fontSize: 40 }} />,
+    color: '#CA8A04',
+    path: '/school/schedule',
+    cta: 'Manage Schedule',
+  },
+];
 
 const SchoolManagement: React.FC = () => {
+  const navigate = useNavigate();
+
   return (
     <Box sx={{ p: 3 }}>
       <Box sx={{ mb: 4 }}>
@@ -22,125 +51,66 @@ const SchoolManagement: React.FC = () => {
           School Management
         </Typography>
         <Typography variant="body1" color="text.secondary">
-          Manage school-wide settings, classes, subjects, and schedules.
+          Manage school-wide settings — classes, subjects and schedules — from one place.
         </Typography>
       </Box>
 
-      <Alert severity="info" sx={{ mb: 3 }}>
-        School management features are under development. This will include comprehensive school administration tools.
-      </Alert>
-
-      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3 }}>
-        <Box sx={{ flex: '1 1 300px', minWidth: 0 }}>
-          <Card>
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
+          gap: 3,
+        }}
+      >
+        {sections.map((section) => (
+          <Card
+            key={section.title}
+            onClick={() => navigate(section.path)}
+            sx={{
+              cursor: 'pointer',
+              height: '100%',
+              transition: 'transform .2s ease, box-shadow .2s ease',
+              '&:hover': { transform: 'translateY(-4px)', boxShadow: '0 16px 32px rgba(16,24,40,0.12)' },
+            }}
+          >
             <CardContent>
               <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-                <Class sx={{ fontSize: 40, color: 'primary.main', mr: 2 }} />
+                <Box
+                  sx={{
+                    width: 64,
+                    height: 64,
+                    borderRadius: 2.5,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    bgcolor: `${section.color}1A`,
+                    color: section.color,
+                    mr: 2,
+                  }}
+                >
+                  {section.icon}
+                </Box>
                 <Box>
-                  <Typography variant="h5" fontWeight="bold">
-                    Classes
-                  </Typography>
-                  <Typography variant="body2" color="text.secondary">
-                    Manage class sections and divisions
-                  </Typography>
+                  <Typography variant="h5" fontWeight="bold">{section.title}</Typography>
                 </Box>
               </Box>
+              <Typography variant="body2" color="text.secondary" sx={{ mb: 2, minHeight: 40 }}>
+                {section.description}
+              </Typography>
               <Button
                 variant="outlined"
-                startIcon={<Add />}
+                endIcon={<ArrowForward />}
                 fullWidth
-                sx={{ mt: 2 }}
+                onClick={(e) => { e.stopPropagation(); navigate(section.path); }}
               >
-                Manage Classes
+                {section.cta}
               </Button>
             </CardContent>
           </Card>
-        </Box>
-
-        <Box sx={{ flex: '1 1 300px', minWidth: 0 }}>
-          <Card>
-            <CardContent>
-              <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-                <Book sx={{ fontSize: 40, color: 'success.main', mr: 2 }} />
-                <Box>
-                  <Typography variant="h5" fontWeight="bold">
-                    Subjects
-                  </Typography>
-                  <Typography variant="body2" color="text.secondary">
-                    Configure academic subjects and curriculum
-                  </Typography>
-                </Box>
-              </Box>
-              <Button
-                variant="outlined"
-                startIcon={<Add />}
-                fullWidth
-                sx={{ mt: 2 }}
-              >
-                Manage Subjects
-              </Button>
-            </CardContent>
-          </Card>
-        </Box>
-
-        <Box sx={{ flex: '1 1 300px', minWidth: 0 }}>
-          <Card>
-            <CardContent>
-              <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-                <CalendarToday sx={{ fontSize: 40, color: 'warning.main', mr: 2 }} />
-                <Box>
-                  <Typography variant="h5" fontWeight="bold">
-                    Schedule
-                  </Typography>
-                  <Typography variant="body2" color="text.secondary">
-                    Set up class timetables and schedules
-                  </Typography>
-                </Box>
-              </Box>
-              <Button
-                variant="outlined"
-                startIcon={<Add />}
-                fullWidth
-                sx={{ mt: 2 }}
-              >
-                Manage Schedule
-              </Button>
-            </CardContent>
-          </Card>
-        </Box>
-      </Box>
-
-      <Box sx={{ mt: 4 }}>
-        <Card>
-          <CardContent>
-            <Typography variant="h6" gutterBottom fontWeight="bold">
-              Coming Soon
-            </Typography>
-            <Typography variant="body2" color="text.secondary">
-              Advanced school management features including:
-            </Typography>
-            <Box component="ul" sx={{ mt: 1, pl: 2 }}>
-              <Typography component="li" variant="body2" color="text.secondary">
-                Class section management
-              </Typography>
-              <Typography component="li" variant="body2" color="text.secondary">
-                Subject curriculum planning
-              </Typography>
-              <Typography component="li" variant="body2" color="text.secondary">
-                Timetable generation and optimization
-              </Typography>
-              <Typography component="li" variant="body2" color="text.secondary">
-                Room allocation and management
-              </Typography>
-              <Typography component="li" variant="body2" color="text.secondary">
-                Academic calendar configuration
-              </Typography>
-            </Box>
-          </CardContent>
-        </Card>
+        ))}
       </Box>
     </Box>
   );
 };
 
-export default SchoolManagement; 
+export default SchoolManagement;

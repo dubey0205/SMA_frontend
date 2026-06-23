@@ -65,11 +65,8 @@ const AssignmentManagement: React.FC = () => {
 
   // Check if current user is a student
   const isStudent = user?.role === UserRole.STUDENT;
-  
-  // Debug logging
-  console.log('Current user:', user);
-  console.log('User role:', user?.role);
-  console.log('Is student:', isStudent);
+  // The seeded demo student belongs to Grade 10A.
+  const studentClassName = 'Grade 10A';
 
   // Mock data
   const classes = [
@@ -171,24 +168,16 @@ const AssignmentManagement: React.FC = () => {
   const [assignmentsData, setAssignmentsData] = useState<Assignment[]>(initialAssignments);
 
   const filteredAssignments = assignmentsData.filter(assignment => {
-    // If user is a student, only show their assignments (Grade 10A for Emma Student)
-    if (isStudent) {
-      const studentName = `${user?.firstName} ${user?.lastName}`;
-      console.log('Filtering for student:', studentName, 'Assignment class:', assignment.className);
-      if (studentName === 'Emma Student' && assignment.className !== 'Grade 10A') {
-        console.log('Filtering out assignment:', assignment.title, 'for student');
-        return false;
-      }
+    // Students only see assignments for their own class.
+    if (isStudent && assignment.className !== studentClassName) {
+      return false;
     }
-    
+
     const matchesClass = !selectedClass || assignment.classId === selectedClass;
     const matchesSubject = !selectedSubject || assignment.subject === selectedSubject;
     const matchesStatus = !selectedStatus || assignment.status === selectedStatus;
     return matchesClass && matchesSubject && matchesStatus;
   });
-
-  console.log('Filtered assignments count:', filteredAssignments.length);
-  console.log('Is student view:', isStudent);
 
   const getStatusColor = (status: string) => {
     switch (status) {

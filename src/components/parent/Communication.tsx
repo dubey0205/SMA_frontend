@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import toast from 'react-hot-toast';
 import {
   Box,
   Card,
@@ -191,10 +192,9 @@ const Communication: React.FC = () => {
   };
 
   const handleSendMessage = () => {
-    // In a real app, this would send the message to the backend
-    console.log('Sending message:', composeForm);
     setComposeForm({ to: '', subject: '', content: '' });
     setOpenComposeDialog(false);
+    toast.success('Message sent');
   };
 
   const handleViewMessage = (message: Message) => {

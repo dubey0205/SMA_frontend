@@ -18,9 +18,9 @@ import {
   NotificationsNone,
   AccountCircle,
   Settings,
-  HelpOutline,
   Logout,
 } from '@mui/icons-material';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { HEADER_HEIGHT } from '../../theme/theme';
 import VidyaHiveLogo from '../common/VidyaHiveLogo';
@@ -33,6 +33,12 @@ const Header: React.FC<HeaderProps> = ({ onSidebarToggle }) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [notificationAnchorEl, setNotificationAnchorEl] = useState<null | HTMLElement>(null);
   const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const goTo = (path: string) => {
+    handleMenuClose();
+    navigate(path);
+  };
 
   const handleProfileMenuOpen = (event: React.MouseEvent<HTMLElement>) => setAnchorEl(event.currentTarget);
   const handleNotificationMenuOpen = (event: React.MouseEvent<HTMLElement>) =>
@@ -154,17 +160,13 @@ const Header: React.FC<HeaderProps> = ({ onSidebarToggle }) => {
             )}
           </Box>
           <Divider />
-          <MenuItem onClick={handleMenuClose}>
+          <MenuItem onClick={() => goTo('/profile')}>
             <ListItemIcon><AccountCircle fontSize="small" /></ListItemIcon>
             Profile
           </MenuItem>
-          <MenuItem onClick={handleMenuClose}>
+          <MenuItem onClick={() => goTo('/settings')}>
             <ListItemIcon><Settings fontSize="small" /></ListItemIcon>
             Settings
-          </MenuItem>
-          <MenuItem onClick={handleMenuClose}>
-            <ListItemIcon><HelpOutline fontSize="small" /></ListItemIcon>
-            Help
           </MenuItem>
           <Divider />
           <MenuItem onClick={handleLogout} sx={{ color: 'error.main' }}>

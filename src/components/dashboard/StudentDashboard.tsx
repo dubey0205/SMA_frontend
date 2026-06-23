@@ -46,6 +46,7 @@ import {
   Pie,
   Cell,
 } from 'recharts';
+import { useNavigate } from 'react-router-dom';
 import { useCertificates } from '../../contexts/CertificateContext';
 import { useAuth } from '../../contexts/AuthContext';
 import { CertificateStatus, type Certificate } from '../../types';
@@ -53,6 +54,7 @@ import { CertificateStatus, type Certificate } from '../../types';
 const StudentDashboard: React.FC = () => {
   const { certificates } = useCertificates();
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [viewDialogOpen, setViewDialogOpen] = useState(false);
   const [selectedCertificate, setSelectedCertificate] = useState<Certificate | null>(null);
 
@@ -189,7 +191,7 @@ const StudentDashboard: React.FC = () => {
   };
 
   return (
-    <Box>
+    <Box sx={{ p: { xs: 2, sm: 3 } }}>
       <Box sx={{ mb: 4 }}>
         <Typography variant="h4" component="h1" gutterBottom fontWeight="bold">
           Student Dashboard
@@ -616,7 +618,7 @@ const StudentDashboard: React.FC = () => {
                   </ListItem>
                 ))}
               </List>
-              <Button variant="outlined" fullWidth sx={{ mt: 2 }}>
+              <Button variant="outlined" fullWidth sx={{ mt: 2 }} onClick={() => navigate('/assignments')}>
                 View All Assignments
               </Button>
             </CardContent>
@@ -628,6 +630,7 @@ const StudentDashboard: React.FC = () => {
         variant="outlined"
         fullWidth
         startIcon={<Assessment />}
+        onClick={() => navigate('/grades')}
         sx={{
           py: 2,
           backgroundColor: '#fff',
@@ -641,7 +644,7 @@ const StudentDashboard: React.FC = () => {
           },
         }}
       >
-        Quick Action
+        View My Grades
       </Button>
     </Box>
   );

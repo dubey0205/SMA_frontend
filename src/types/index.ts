@@ -13,7 +13,10 @@ export interface User {
 
 export enum UserRole {
   ADMIN = 'admin',
+  PRINCIPAL = 'principal',
   TEACHER = 'teacher',
+  ACCOUNTANT = 'accountant',
+  LIBRARIAN = 'librarian',
   PARENT = 'parent',
   STUDENT = 'student',
 }

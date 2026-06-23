@@ -15,29 +15,94 @@ import {
   Cancel,
   Person,
   Email,
+  Phone,
   Security,
 } from '@mui/icons-material';
+import { toast } from 'react-hot-toast';
 import { useAuth } from '../../contexts/AuthContext';
 
+interface FormData {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+}
+
+interface FormErrors {
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+}
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 const ProfileManagement: React.FC = () => {
-  const { user, logout } = useAuth();
+  const { user, logout, updateUserProfile } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
-  const [formData, setFormData] = useState({
+  const [isSaving, setIsSaving] = useState(false);
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [formData, setFormData] = useState<FormData>({
     firstName: user?.firstName || '',
     lastName: user?.lastName || '',
     email: user?.email || '',
+    phone: user?.phone || '',
   });
 
-  const handleInputChange = (field: string, value: string) => {
+  const handleInputChange = (field: keyof FormData, value: string) => {
     setFormData(prev => ({
       ...prev,
       [field]: value,
     }));
+    if (field in errors) {
+      setErrors(prev => ({ ...prev, [field]: undefined }));
+    }
+  };
+
+  const validate = (): boolean => {
+    const newErrors: FormErrors = {};
+
+    if (!formData.firstName.trim()) {
+      newErrors.firstName = 'First name is required';
+    }
+    if (!formData.lastName.trim()) {
+      newErrors.lastName = 'Last name is required';
+    }
+    if (!formData.email.trim()) {
+      newErrors.email = 'Email is required';
+    } else if (!EMAIL_REGEX.test(formData.email.trim())) {
+      newErrors.email = 'Enter a valid email address';
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
   };
 
   const handleSave = async () => {
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    setIsEditing(false);
+    if (!validate()) {
+      return;
+    }
+
+    setIsSaving(true);
+    try {
+      const success = await updateUserProfile({
+        firstName: formData.firstName.trim(),
+        lastName: formData.lastName.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim() || undefined,
+      });
+
+      if (success) {
+        toast.success('Profile updated');
+        setIsEditing(false);
+      } else {
+        toast.error('Failed to update profile');
+      }
+    } catch (error) {
+      console.error('Error updating profile:', error);
+      toast.error('Failed to update profile');
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   const handleCancel = () => {
@@ -45,7 +110,9 @@ const ProfileManagement: React.FC = () => {
       firstName: user?.firstName || '',
       lastName: user?.lastName || '',
       email: user?.email || '',
+      phone: user?.phone || '',
     });
+    setErrors({});
     setIsEditing(false);
   };
 
@@ -87,7 +154,9 @@ const ProfileManagement: React.FC = () => {
                     label="First Name"
                     value={formData.firstName}
                     onChange={(e) => handleInputChange('firstName', e.target.value)}
-                    disabled={!isEditing}
+                    disabled={!isEditing || isSaving}
+                    error={!!errors.firstName}
+                    helperText={errors.firstName}
                     InputProps={{
                       startAdornment: <Person sx={{ mr: 1, color: 'text.secondary' }} />,
                     }}
@@ -99,7 +168,9 @@ const ProfileManagement: React.FC = () => {
                     label="Last Name"
                     value={formData.lastName}
                     onChange={(e) => handleInputChange('lastName', e.target.value)}
-                    disabled={!isEditing}
+                    disabled={!isEditing || isSaving}
+                    error={!!errors.lastName}
+                    helperText={errors.lastName}
                     InputProps={{
                       startAdornment: <Person sx={{ mr: 1, color: 'text.secondary' }} />,
                     }}
@@ -111,9 +182,23 @@ const ProfileManagement: React.FC = () => {
                     label="Email"
                     value={formData.email}
                     onChange={(e) => handleInputChange('email', e.target.value)}
-                    disabled={!isEditing}
+                    disabled={!isEditing || isSaving}
+                    error={!!errors.email}
+                    helperText={errors.email}
                     InputProps={{
                       startAdornment: <Email sx={{ mr: 1, color: 'text.secondary' }} />,
+                    }}
+                  />
+                </Box>
+                <Box sx={{ flex: '1 1 300px', minWidth: 0 }}>
+                  <TextField
+                    fullWidth
+                    label="Phone"
+                    value={formData.phone}
+                    onChange={(e) => handleInputChange('phone', e.target.value)}
+                    disabled={!isEditing || isSaving}
+                    InputProps={{
+                      startAdornment: <Phone sx={{ mr: 1, color: 'text.secondary' }} />,
                     }}
                   />
                 </Box>
@@ -125,13 +210,15 @@ const ProfileManagement: React.FC = () => {
                     variant="contained"
                     startIcon={<Save />}
                     onClick={handleSave}
+                    disabled={isSaving}
                   >
-                    Save Changes
+                    {isSaving ? 'Saving...' : 'Save Changes'}
                   </Button>
                   <Button
                     variant="outlined"
                     startIcon={<Cancel />}
                     onClick={handleCancel}
+                    disabled={isSaving}
                   >
                     Cancel
                   </Button>
@@ -203,4 +290,4 @@ const ProfileManagement: React.FC = () => {
   );
 };
 
-export default ProfileManagement; 
+export default ProfileManagement;

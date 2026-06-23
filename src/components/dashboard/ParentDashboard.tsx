@@ -38,8 +38,10 @@ import {
   BarChart,
   Bar,
 } from 'recharts';
+import { useNavigate } from 'react-router-dom';
 
 const ParentDashboard: React.FC = () => {
+  const navigate = useNavigate();
   const [selectedChild, setSelectedChild] = useState('1');
   const [tabValue, setTabValue] = useState(0);
 
@@ -167,7 +169,7 @@ const ParentDashboard: React.FC = () => {
   };
 
   return (
-    <Box>
+    <Box sx={{ p: { xs: 2, sm: 3 } }}>
       <Box sx={{ mb: 4 }}>
         <Typography variant="h4" component="h1" gutterBottom>
           Parent Dashboard
@@ -476,6 +478,7 @@ const ParentDashboard: React.FC = () => {
         variant="outlined"
         fullWidth
         startIcon={<Assessment />}
+        onClick={() => navigate('/progress')}
         sx={{
           py: 2,
           backgroundColor: '#fff',
@@ -489,7 +492,7 @@ const ParentDashboard: React.FC = () => {
           },
         }}
       >
-        Quick Action
+        View Academic Progress
       </Button>
     </Box>
   );

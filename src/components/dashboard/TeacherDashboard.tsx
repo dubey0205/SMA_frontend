@@ -33,9 +33,11 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from 'recharts';
+import { useNavigate } from 'react-router-dom';
 import TeacherCertificates from '../teachers/TeacherCertificates';
 
 const TeacherDashboard: React.FC = () => {
+  const navigate = useNavigate();
   const [selectedClass, setSelectedClass] = useState('1');
 
   // Mock data
@@ -129,7 +131,7 @@ const TeacherDashboard: React.FC = () => {
   ];
 
   return (
-    <Box>
+    <Box sx={{ p: { xs: 2, sm: 3 } }}>
       <Box sx={{ mb: 4 }}>
         <Typography variant="h4" component="h1" gutterBottom>
           Teacher Dashboard
@@ -346,7 +348,7 @@ const TeacherDashboard: React.FC = () => {
                   </ListItem>
                 ))}
               </List>
-              <Button variant="outlined" fullWidth sx={{ mt: 2 }}>
+              <Button variant="outlined" fullWidth sx={{ mt: 2 }} onClick={() => navigate('/assignments')}>
                 Create Assignment
               </Button>
             </CardContent>
@@ -366,6 +368,7 @@ const TeacherDashboard: React.FC = () => {
                     variant="outlined"
                     fullWidth
                     startIcon={<Assessment />}
+                    onClick={() => navigate('/attendance')}
                     sx={{
                       py: 2,
                       backgroundColor: '#fff',
@@ -387,6 +390,7 @@ const TeacherDashboard: React.FC = () => {
                     variant="outlined"
                     fullWidth
                     startIcon={<Assignment />}
+                    onClick={() => navigate('/grades')}
                     sx={{ py: 2 }}
                   >
                     Grade Assignments
@@ -397,6 +401,7 @@ const TeacherDashboard: React.FC = () => {
                     variant="outlined"
                     fullWidth
                     startIcon={<Schedule />}
+                    onClick={() => navigate('/schedule')}
                     sx={{ py: 2 }}
                   >
                     Schedule Class
@@ -407,6 +412,7 @@ const TeacherDashboard: React.FC = () => {
                     variant="outlined"
                     fullWidth
                     startIcon={<Notifications />}
+                    onClick={() => navigate('/communication')}
                     sx={{ py: 2 }}
                   >
                     Send Message

@@ -24,6 +24,7 @@ import {
   Phone,
   Email,
 } from '@mui/icons-material';
+import { useNavigate } from 'react-router-dom';
 
 interface ChildInfo {
   id: string;
@@ -43,6 +44,7 @@ interface ChildInfo {
 
 const ChildrenManagement: React.FC = () => {
   const theme = useTheme();
+  const navigate = useNavigate();
   const [children, setChildren] = useState<ChildInfo[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -263,6 +265,7 @@ const ChildrenManagement: React.FC = () => {
                       size="small"
                       startIcon={<TrendingUp />}
                       fullWidth
+                      onClick={() => navigate('/progress')}
                     >
                       View Progress
                     </Button>
@@ -271,6 +274,7 @@ const ChildrenManagement: React.FC = () => {
                       size="small"
                       startIcon={<CalendarToday />}
                       fullWidth
+                      onClick={() => navigate('/attendance')}
                     >
                       View Attendance
                     </Button>
