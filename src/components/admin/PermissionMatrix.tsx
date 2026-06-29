@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useReducer } from 'react';
 import {
   Box,
   Card,
@@ -10,27 +10,66 @@ import {
   TableHead,
   TableRow,
   Chip,
+  Checkbox,
+  Button,
+  Tooltip,
 } from '@mui/material';
-import { CheckCircle, RemoveCircleOutline } from '@mui/icons-material';
+import { Lock, RestartAlt } from '@mui/icons-material';
+import { toast } from 'react-hot-toast';
 import { UserRole } from '../../types';
-import { ALL_PERMISSIONS, ROLE_LABELS, roleHasPermission } from '../../config/permissions';
+import {
+  ALL_PERMISSIONS,
+  ROLE_LABELS,
+  roleHasPermission,
+  setRolePermission,
+  resetRolePermissions,
+} from '../../config/permissions';
 
 const ROLES = Object.values(UserRole);
 
-/** Read-only roles × permissions grid (client-side RBAC matrix). */
+/** Editable roles × permissions grid (client-side RBAC matrix). */
 const PermissionMatrix: React.FC = () => {
+  // The permission store lives in the config module; bump this to re-render after edits.
+  const [, forceUpdate] = useReducer((x: number) => x + 1, 0);
+
   // Group permissions for readability.
   const groups = Array.from(new Set(ALL_PERMISSIONS.map((p) => p.group)));
 
+  const handleToggle = (role: UserRole, key: string, allowed: boolean) => {
+    setRolePermission(role, key, allowed);
+    forceUpdate();
+  };
+
+  const handleReset = () => {
+    resetRolePermissions();
+    forceUpdate();
+    toast.success('Permissions reset to defaults');
+  };
+
   return (
     <Box sx={{ p: { xs: 2, sm: 3 } }}>
-      <Box sx={{ mb: 3 }}>
-        <Typography variant="h4" component="h1" gutterBottom fontWeight="bold">
-          Permission Matrix
-        </Typography>
-        <Typography variant="body1" color="text.secondary">
-          Role-based access control across the platform. Each role only sees the menus, routes and actions it is permitted.
-        </Typography>
+      <Box
+        sx={{
+          mb: 3,
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: 2,
+          justifyContent: 'space-between',
+          alignItems: 'flex-start',
+        }}
+      >
+        <Box>
+          <Typography variant="h4" component="h1" gutterBottom fontWeight="bold">
+            Permission Matrix
+          </Typography>
+          <Typography variant="body1" color="text.secondary">
+            Role-based access control across the platform. Tick or untick a box to grant or revoke a
+            permission for a role — changes are saved automatically. Admin always has full access.
+          </Typography>
+        </Box>
+        <Button variant="outlined" startIcon={<RestartAlt />} onClick={handleReset} sx={{ whiteSpace: 'nowrap' }}>
+          Reset to defaults
+        </Button>
       </Box>
 
       <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 3 }}>
@@ -79,13 +118,24 @@ const PermissionMatrix: React.FC = () => {
                       <TableCell>{perm.label}</TableCell>
                       {ROLES.map((role) => {
                         const allowed = roleHasPermission(role, perm.key);
+                        // Admin is always all-access and not editable.
+                        if (role === UserRole.ADMIN) {
+                          return (
+                            <TableCell key={role} align="center">
+                              <Tooltip title="Admin always has full access">
+                                <Lock sx={{ fontSize: 16, color: 'text.disabled' }} />
+                              </Tooltip>
+                            </TableCell>
+                          );
+                        }
                         return (
-                          <TableCell key={role} align="center">
-                            {allowed ? (
-                              <CheckCircle sx={{ fontSize: 18, color: 'success.main' }} />
-                            ) : (
-                              <RemoveCircleOutline sx={{ fontSize: 18, color: 'text.disabled' }} />
-                            )}
+                          <TableCell key={role} align="center" sx={{ p: 0.5 }}>
+                            <Checkbox
+                              size="small"
+                              checked={allowed}
+                              onChange={(e) => handleToggle(role, perm.key, e.target.checked)}
+                              inputProps={{ 'aria-label': `${ROLE_LABELS[role]} – ${perm.label}` }}
+                            />
                           </TableCell>
                         );
                       })}

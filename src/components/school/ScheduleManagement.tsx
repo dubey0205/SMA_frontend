@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Box,
   Card,
@@ -23,6 +23,8 @@ import {
   InputLabel,
   Select,
   MenuItem,
+  Divider,
+  Stack,
 } from '@mui/material';
 import {
   Add,
@@ -30,6 +32,7 @@ import {
   Delete,
   AccessTime,
   EventNote,
+  EventAvailable,
 } from '@mui/icons-material';
 import { toast } from 'react-hot-toast';
 import { BRAND } from '../../config/brandColors';
@@ -39,29 +42,41 @@ const NAVY = BRAND.navy;
 const GOLD = BRAND.gold;
 
 const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+const SECTIONS = ['A', 'B', 'C', 'D'];
 
 interface ScheduleRow {
   id: number;
   day: string;
   timeSlot: string;
   className: string;
+  section: string;
   subject: string;
   teacher: string;
   room: string;
 }
 
+// Derive a sensible section letter from an existing className like "Grade 10 - A".
+const sectionFromClassName = (className: string): string => {
+  const match = className.match(/-\s*([A-D])\s*$/i);
+  return match ? match[1].toUpperCase() : 'A';
+};
+
 const initialSchedule: ScheduleRow[] = [
-  { id: 1, day: 'Monday', timeSlot: '09:00 - 10:00', className: 'Grade 10 - A', subject: 'Mathematics', teacher: 'Sarah Williams', room: 'Room 201' },
-  { id: 2, day: 'Monday', timeSlot: '10:00 - 11:00', className: 'Grade 10 - A', subject: 'Physics', teacher: 'Mike Johnson', room: 'Lab 1' },
-  { id: 3, day: 'Tuesday', timeSlot: '09:00 - 10:00', className: 'Grade 9 - B', subject: 'English', teacher: 'David Lee', room: 'Room 106' },
-  { id: 4, day: 'Tuesday', timeSlot: '11:00 - 12:00', className: 'Grade 9 - A', subject: 'Biology', teacher: 'Priya Sharma', room: 'Lab 2' },
-  { id: 5, day: 'Wednesday', timeSlot: '09:00 - 10:00', className: 'Grade 8 - A', subject: 'History', teacher: 'Robert Brown', room: 'Room 011' },
-  { id: 6, day: 'Wednesday', timeSlot: '10:00 - 11:00', className: 'Grade 10 - B', subject: 'Chemistry', teacher: 'Emily Carter', room: 'Lab 1' },
-  { id: 7, day: 'Thursday', timeSlot: '12:00 - 13:00', className: 'Grade 10 - A', subject: 'Computer Science', teacher: 'James Miller', room: 'Lab 3' },
-  { id: 8, day: 'Friday', timeSlot: '09:00 - 10:00', className: 'Grade 8 - B', subject: 'Geography', teacher: 'Anna Davis', room: 'Room 012' },
+  { id: 1, day: 'Monday', timeSlot: '09:00 - 10:00', className: 'Grade 10 - A', section: 'A', subject: 'Mathematics', teacher: 'Sarah Williams', room: 'Room 201' },
+  { id: 2, day: 'Monday', timeSlot: '10:00 - 11:00', className: 'Grade 10 - A', section: 'A', subject: 'Physics', teacher: 'Mike Johnson', room: 'Lab 1' },
+  { id: 3, day: 'Tuesday', timeSlot: '09:00 - 10:00', className: 'Grade 9 - B', section: 'B', subject: 'English', teacher: 'David Lee', room: 'Room 106' },
+  { id: 4, day: 'Tuesday', timeSlot: '11:00 - 12:00', className: 'Grade 9 - A', section: 'A', subject: 'Biology', teacher: 'Priya Sharma', room: 'Lab 2' },
+  { id: 5, day: 'Wednesday', timeSlot: '09:00 - 10:00', className: 'Grade 8 - A', section: 'A', subject: 'History', teacher: 'Robert Brown', room: 'Room 011' },
+  { id: 6, day: 'Wednesday', timeSlot: '10:00 - 11:00', className: 'Grade 10 - B', section: 'B', subject: 'Chemistry', teacher: 'Emily Carter', room: 'Lab 1' },
+  { id: 7, day: 'Thursday', timeSlot: '12:00 - 13:00', className: 'Grade 10 - A', section: 'A', subject: 'Computer Science', teacher: 'James Miller', room: 'Lab 3' },
+  { id: 8, day: 'Friday', timeSlot: '09:00 - 10:00', className: 'Grade 8 - B', section: 'B', subject: 'Geography', teacher: 'Anna Davis', room: 'Room 012' },
 ];
 
-const emptyForm = { day: 'Monday', timeSlot: '', className: '', subject: '', teacher: '', room: '' };
+const emptyForm = { day: 'Monday', timeSlot: '', className: '', section: 'A', subject: '', teacher: '', room: '' };
+
+const ALL_CLASSES = 'All Classes';
+const ALL_SECTIONS = 'All Sections';
+const ALL_TEACHERS = 'All Teachers';
 
 const dayColor = (day: string) =>
   ({
@@ -72,11 +87,65 @@ const dayColor = (day: string) =>
     Friday: GOLD,
   }[day] || PRIMARY);
 
+// Default to today's weekday name; fall back to Monday on weekends.
+const todayWeekday = (): string => {
+  const names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const name = names[new Date().getDay()];
+  return WEEKDAYS.includes(name) ? name : 'Monday';
+};
+
 const ScheduleManagement: React.FC = () => {
   const [schedule, setSchedule] = useState<ScheduleRow[]>(initialSchedule);
   const [openDialog, setOpenDialog] = useState(false);
   const [editing, setEditing] = useState<ScheduleRow | null>(null);
   const [form, setForm] = useState<{ [k: string]: string }>(emptyForm);
+
+  // Filter state
+  const [dayFilter, setDayFilter] = useState<string>(todayWeekday());
+  const [classFilter, setClassFilter] = useState<string>(ALL_CLASSES);
+  const [sectionFilter, setSectionFilter] = useState<string>(ALL_SECTIONS);
+  const [teacherFilter, setTeacherFilter] = useState<string>(ALL_TEACHERS);
+  const [showFreeTeachers, setShowFreeTeachers] = useState(false);
+
+  const distinctClasses = useMemo(
+    () => Array.from(new Set(schedule.map((s) => s.className))).sort(),
+    [schedule]
+  );
+
+  const distinctTeachers = useMemo(
+    () => Array.from(new Set(schedule.map((s) => s.teacher).filter((t) => t.trim() !== ''))).sort(),
+    [schedule]
+  );
+
+  const distinctSlots = useMemo(
+    () => Array.from(new Set(schedule.map((s) => s.timeSlot).filter((t) => t.trim() !== ''))).sort(),
+    [schedule]
+  );
+
+  const filteredSchedule = useMemo(
+    () =>
+      schedule.filter((s) => {
+        if (s.day !== dayFilter) return false;
+        if (classFilter !== ALL_CLASSES && s.className !== classFilter) return false;
+        if (sectionFilter !== ALL_SECTIONS && s.section !== sectionFilter) return false;
+        if (teacherFilter !== ALL_TEACHERS && s.teacher !== teacherFilter) return false;
+        return true;
+      }),
+    [schedule, dayFilter, classFilter, sectionFilter, teacherFilter]
+  );
+
+  // For the selected day, compute each teacher's free time slots.
+  const freeSlotsByTeacher = useMemo(() => {
+    return distinctTeachers.map((teacher) => {
+      const freeSlots = distinctSlots.filter(
+        (slot) =>
+          !schedule.some(
+            (s) => s.day === dayFilter && s.timeSlot === slot && s.teacher === teacher
+          )
+      );
+      return { teacher, freeSlots };
+    });
+  }, [distinctTeachers, distinctSlots, schedule, dayFilter]);
 
   const handleAdd = () => {
     setEditing(null);
@@ -90,6 +159,7 @@ const ScheduleManagement: React.FC = () => {
       day: row.day,
       timeSlot: row.timeSlot,
       className: row.className,
+      section: row.section,
       subject: row.subject,
       teacher: row.teacher,
       room: row.room,
@@ -102,7 +172,12 @@ const ScheduleManagement: React.FC = () => {
     toast.success('Schedule entry deleted');
   };
 
-  const isValid = form.day.trim() !== '' && form.timeSlot.trim() !== '' && form.className.trim() !== '' && form.subject.trim() !== '';
+  const isValid =
+    form.day.trim() !== '' &&
+    form.timeSlot.trim() !== '' &&
+    form.className.trim() !== '' &&
+    form.section.trim() !== '' &&
+    form.subject.trim() !== '';
 
   const handleSave = () => {
     if (!isValid) return;
@@ -110,7 +185,7 @@ const ScheduleManagement: React.FC = () => {
       setSchedule((prev) =>
         prev.map((s) =>
           s.id === editing.id
-            ? { ...s, day: form.day, timeSlot: form.timeSlot, className: form.className, subject: form.subject, teacher: form.teacher, room: form.room }
+            ? { ...s, day: form.day, timeSlot: form.timeSlot, className: form.className, section: form.section, subject: form.subject, teacher: form.teacher, room: form.room }
             : s
         )
       );
@@ -121,6 +196,7 @@ const ScheduleManagement: React.FC = () => {
         day: form.day,
         timeSlot: form.timeSlot,
         className: form.className,
+        section: form.section,
         subject: form.subject,
         teacher: form.teacher,
         room: form.room,
@@ -152,15 +228,119 @@ const ScheduleManagement: React.FC = () => {
         </Button>
       </Box>
 
+      {/* Filter bar */}
+      <Card sx={{ borderRadius: 2, boxShadow: '0 2px 12px rgba(10, 46, 82, 0.08)', border: '1px solid #eef2f6', p: 2.5, mb: 3 }}>
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'center' }}>
+          <FormControl size="small" sx={{ minWidth: 150 }}>
+            <InputLabel>Day</InputLabel>
+            <Select value={dayFilter} label="Day" onChange={(e) => setDayFilter(e.target.value)}>
+              {WEEKDAYS.map((d) => (
+                <MenuItem key={d} value={d}>{d}</MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+
+          <FormControl size="small" sx={{ minWidth: 160 }}>
+            <InputLabel>Class</InputLabel>
+            <Select value={classFilter} label="Class" onChange={(e) => setClassFilter(e.target.value)}>
+              <MenuItem value={ALL_CLASSES}>{ALL_CLASSES}</MenuItem>
+              {distinctClasses.map((c) => (
+                <MenuItem key={c} value={c}>{c}</MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+
+          <FormControl size="small" sx={{ minWidth: 150 }}>
+            <InputLabel>Section</InputLabel>
+            <Select value={sectionFilter} label="Section" onChange={(e) => setSectionFilter(e.target.value)}>
+              <MenuItem value={ALL_SECTIONS}>{ALL_SECTIONS}</MenuItem>
+              {SECTIONS.map((s) => (
+                <MenuItem key={s} value={s}>{s}</MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+
+          <FormControl size="small" sx={{ minWidth: 180 }}>
+            <InputLabel>Teacher</InputLabel>
+            <Select value={teacherFilter} label="Teacher" onChange={(e) => setTeacherFilter(e.target.value)}>
+              <MenuItem value={ALL_TEACHERS}>{ALL_TEACHERS}</MenuItem>
+              {distinctTeachers.map((t) => (
+                <MenuItem key={t} value={t}>{t}</MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+
+          <Box sx={{ flexGrow: 1 }} />
+
+          <Button
+            variant="outlined"
+            startIcon={<EventAvailable />}
+            onClick={() => setShowFreeTeachers((v) => !v)}
+            sx={{ color: PRIMARY, borderColor: PRIMARY, whiteSpace: 'nowrap', '&:hover': { borderColor: NAVY, bgcolor: 'rgba(11, 95, 176, 0.04)' } }}
+          >
+            {showFreeTeachers ? 'Hide free teachers' : 'Show free teachers'}
+          </Button>
+        </Box>
+      </Card>
+
+      {/* Free teachers panel */}
+      {showFreeTeachers && (
+        <Card sx={{ borderRadius: 2, boxShadow: '0 2px 12px rgba(10, 46, 82, 0.08)', border: '1px solid #eef2f6', p: 3, mb: 3 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
+            <EventAvailable sx={{ color: PRIMARY }} />
+            <Typography variant="h6" fontWeight="bold" sx={{ color: NAVY }}>
+              Free teacher slots
+            </Typography>
+            <Chip label={dayFilter} size="small" sx={{ bgcolor: dayColor(dayFilter), color: 'white', fontWeight: 'bold' }} />
+          </Box>
+          <Divider sx={{ mb: 2 }} />
+          {freeSlotsByTeacher.length === 0 ? (
+            <Typography variant="body2" color="text.secondary">
+              No teachers in the schedule yet.
+            </Typography>
+          ) : (
+            <Stack spacing={2}>
+              {freeSlotsByTeacher.map(({ teacher, freeSlots }) => (
+                <Box key={teacher} sx={{ display: 'flex', alignItems: 'flex-start', gap: 2, flexWrap: 'wrap' }}>
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, minWidth: 200 }}>
+                    <Avatar sx={{ bgcolor: NAVY, width: 32, height: 32, fontSize: 13 }}>
+                      {teacher.split(' ').map((n) => n[0]).join('').slice(0, 2).toUpperCase()}
+                    </Avatar>
+                    <Typography variant="body2" fontWeight="bold">{teacher}</Typography>
+                  </Box>
+                  <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75, flex: 1 }}>
+                    {freeSlots.length === 0 ? (
+                      <Chip label="Fully booked" size="small" color="error" variant="outlined" />
+                    ) : (
+                      freeSlots.map((slot) => (
+                        <Chip
+                          key={slot}
+                          label={slot}
+                          size="small"
+                          icon={<AccessTime sx={{ fontSize: 14 }} />}
+                          sx={{ bgcolor: 'rgba(11, 95, 176, 0.08)', color: NAVY, fontWeight: 500 }}
+                        />
+                      ))
+                    )}
+                  </Box>
+                </Box>
+              ))}
+            </Stack>
+          )}
+        </Card>
+      )}
+
       <Card sx={{ borderRadius: 2, boxShadow: '0 2px 12px rgba(10, 46, 82, 0.08)', border: '1px solid #eef2f6' }}>
-        {schedule.length === 0 ? (
+        {filteredSchedule.length === 0 ? (
           <Box sx={{ textAlign: 'center', py: 8, px: 3 }}>
             <EventNote sx={{ fontSize: 64, color: PRIMARY, opacity: 0.4, mb: 2 }} />
             <Typography variant="h6" fontWeight="bold" sx={{ color: NAVY }} gutterBottom>
-              No schedule entries yet
+              {schedule.length === 0 ? 'No schedule entries yet' : 'No entries match these filters'}
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-              Get started by adding your first timetable entry.
+              {schedule.length === 0
+                ? 'Get started by adding your first timetable entry.'
+                : `Nothing scheduled for ${dayFilter} with the current filters.`}
             </Typography>
             <Button variant="contained" startIcon={<Add />} onClick={handleAdd} sx={{ bgcolor: PRIMARY, '&:hover': { bgcolor: NAVY } }}>
               Add Schedule Entry
@@ -168,12 +348,13 @@ const ScheduleManagement: React.FC = () => {
           </Box>
         ) : (
           <TableContainer>
-            <Table sx={{ minWidth: 800 }}>
+            <Table sx={{ minWidth: 880 }}>
               <TableHead>
                 <TableRow sx={{ backgroundColor: 'rgba(11, 95, 176, 0.05)' }}>
                   <TableCell sx={{ fontWeight: 'bold', color: NAVY }}>Day</TableCell>
                   <TableCell sx={{ fontWeight: 'bold', color: NAVY }}>Time Slot</TableCell>
                   <TableCell sx={{ fontWeight: 'bold', color: NAVY }}>Class</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold', color: NAVY }}>Section</TableCell>
                   <TableCell sx={{ fontWeight: 'bold', color: NAVY }}>Subject</TableCell>
                   <TableCell sx={{ fontWeight: 'bold', color: NAVY }}>Teacher</TableCell>
                   <TableCell sx={{ fontWeight: 'bold', color: NAVY }}>Room</TableCell>
@@ -181,7 +362,7 @@ const ScheduleManagement: React.FC = () => {
                 </TableRow>
               </TableHead>
               <TableBody>
-                {schedule.map((entry) => (
+                {filteredSchedule.map((entry) => (
                   <TableRow key={entry.id} hover>
                     <TableCell>
                       <Chip label={entry.day} size="small" sx={{ bgcolor: dayColor(entry.day), color: 'white', fontWeight: 'bold' }} />
@@ -199,6 +380,9 @@ const ScheduleManagement: React.FC = () => {
                         </Avatar>
                         <Typography variant="body2" fontWeight="bold">{entry.className}</Typography>
                       </Box>
+                    </TableCell>
+                    <TableCell>
+                      <Chip label={entry.section} size="small" variant="outlined" sx={{ borderColor: PRIMARY, color: PRIMARY, fontWeight: 'bold' }} />
                     </TableCell>
                     <TableCell>{entry.subject}</TableCell>
                     <TableCell>{entry.teacher || '-'}</TableCell>
@@ -252,11 +436,26 @@ const ScheduleManagement: React.FC = () => {
               label="Class"
               placeholder="Grade 10 - A"
               value={form.className}
-              onChange={(e) => setForm({ ...form, className: e.target.value })}
+              onChange={(e) => {
+                const value = e.target.value;
+                setForm({ ...form, className: value, section: sectionFromClassName(value) });
+              }}
               required
               error={form.className.trim() === ''}
               helperText={form.className.trim() === '' ? 'Required' : ' '}
             />
+            <FormControl fullWidth>
+              <InputLabel>Section</InputLabel>
+              <Select
+                value={form.section}
+                label="Section"
+                onChange={(e) => setForm({ ...form, section: e.target.value })}
+              >
+                {SECTIONS.map((s) => (
+                  <MenuItem key={s} value={s}>{s}</MenuItem>
+                ))}
+              </Select>
+            </FormControl>
             <TextField
               fullWidth
               label="Subject"

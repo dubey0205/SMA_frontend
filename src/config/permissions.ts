@@ -59,7 +59,58 @@ export const ROLE_LABELS: Record<UserRole, string> = {
   [UserRole.STUDENT]: 'Student',
 };
 
+/**
+ * Editable overrides layered on top of the defaults above. The admin Permission
+ * Matrix screen writes here; everything that calls `roleHasPermission` reads it,
+ * so toggles take effect for each role. Persisted to localStorage for the demo.
+ */
+const PERMISSIONS_STORAGE_KEY = 'vidyahive_role_permissions';
+
+let roleOverrides: Partial<Record<UserRole, string[]>> = loadOverrides();
+
+function loadOverrides(): Partial<Record<UserRole, string[]>> {
+  try {
+    const raw = localStorage.getItem(PERMISSIONS_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') return parsed as Partial<Record<UserRole, string[]>>;
+    }
+  } catch {
+    /* ignore malformed storage */
+  }
+  return {};
+}
+
+function persistOverrides() {
+  try {
+    localStorage.setItem(PERMISSIONS_STORAGE_KEY, JSON.stringify(roleOverrides));
+  } catch {
+    /* ignore */
+  }
+}
+
+/** Effective permission list for a role (override if edited, else the default). */
+export const getRolePermissions = (role: UserRole): string[] =>
+  roleOverrides[role] ?? ROLE_PERMISSIONS[role] ?? [];
+
 export const roleHasPermission = (role: UserRole, permission: string): boolean => {
-  const perms = ROLE_PERMISSIONS[role] || [];
+  const perms = getRolePermissions(role);
   return perms.includes('all') || perms.includes(permission);
+};
+
+/** Grant/revoke a single permission for a role; returns the new permission list. */
+export const setRolePermission = (role: UserRole, permission: string, allowed: boolean): string[] => {
+  const current = new Set(getRolePermissions(role));
+  if (allowed) current.add(permission);
+  else current.delete(permission);
+  const next = Array.from(current);
+  roleOverrides = { ...roleOverrides, [role]: next };
+  persistOverrides();
+  return next;
+};
+
+/** Restore all roles to their built-in defaults. */
+export const resetRolePermissions = (): void => {
+  roleOverrides = {};
+  persistOverrides();
 };

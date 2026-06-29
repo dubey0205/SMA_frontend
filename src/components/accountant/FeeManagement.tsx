@@ -71,11 +71,6 @@ interface PaymentRecord {
   date: string;
 }
 
-interface ClassCollection {
-  className: string;
-  collected: number;
-}
-
 const statusColor = (status: FeeStatus): 'success' | 'warning' | 'error' => {
   switch (status) {
     case 'paid':
@@ -107,14 +102,58 @@ const recentPayments: PaymentRecord[] = [
   { id: '5', receiptNo: 'RCPT-1005', student: 'Liam Smith', amount: 400, method: 'Card', date: '2026-05-22' },
 ];
 
-const collectionByClass: ClassCollection[] = [
-  { className: 'Grade 7', collected: 8000 },
-  { className: 'Grade 8', collected: 12000 },
-  { className: 'Grade 9', collected: 15000 },
-  { className: 'Grade 10', collected: 22000 },
-  { className: 'Grade 11', collected: 18000 },
-  { className: 'Grade 12', collected: 25000 },
+interface ClassMonthCollection {
+  className: string;
+  month: string;
+  collected: number;
+}
+
+// Months covered by the monthly collection dataset (Jan–Jun 2026), in order.
+const reportMonths = ['January', 'February', 'March', 'April', 'May', 'June'];
+const reportGrades = ['Grade 7', 'Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'];
+
+// Per-class, per-month collection figures with varying amounts.
+const collectionByClassMonth: ClassMonthCollection[] = [
+  { className: 'Grade 7', month: 'January', collected: 1200 },
+  { className: 'Grade 7', month: 'February', collected: 1400 },
+  { className: 'Grade 7', month: 'March', collected: 1100 },
+  { className: 'Grade 7', month: 'April', collected: 1600 },
+  { className: 'Grade 7', month: 'May', collected: 1300 },
+  { className: 'Grade 7', month: 'June', collected: 1400 },
+  { className: 'Grade 8', month: 'January', collected: 1800 },
+  { className: 'Grade 8', month: 'February', collected: 2000 },
+  { className: 'Grade 8', month: 'March', collected: 2200 },
+  { className: 'Grade 8', month: 'April', collected: 1900 },
+  { className: 'Grade 8', month: 'May', collected: 2100 },
+  { className: 'Grade 8', month: 'June', collected: 2000 },
+  { className: 'Grade 9', month: 'January', collected: 2400 },
+  { className: 'Grade 9', month: 'February', collected: 2600 },
+  { className: 'Grade 9', month: 'March', collected: 2300 },
+  { className: 'Grade 9', month: 'April', collected: 2800 },
+  { className: 'Grade 9', month: 'May', collected: 2500 },
+  { className: 'Grade 9', month: 'June', collected: 2400 },
+  { className: 'Grade 10', month: 'January', collected: 3600 },
+  { className: 'Grade 10', month: 'February', collected: 3800 },
+  { className: 'Grade 10', month: 'March', collected: 3500 },
+  { className: 'Grade 10', month: 'April', collected: 4000 },
+  { className: 'Grade 10', month: 'May', collected: 3700 },
+  { className: 'Grade 10', month: 'June', collected: 3400 },
+  { className: 'Grade 11', month: 'January', collected: 2900 },
+  { className: 'Grade 11', month: 'February', collected: 3100 },
+  { className: 'Grade 11', month: 'March', collected: 2800 },
+  { className: 'Grade 11', month: 'April', collected: 3300 },
+  { className: 'Grade 11', month: 'May', collected: 3000 },
+  { className: 'Grade 11', month: 'June', collected: 2900 },
+  { className: 'Grade 12', month: 'January', collected: 4100 },
+  { className: 'Grade 12', month: 'February', collected: 4300 },
+  { className: 'Grade 12', month: 'March', collected: 4000 },
+  { className: 'Grade 12', month: 'April', collected: 4500 },
+  { className: 'Grade 12', month: 'May', collected: 4200 },
+  { className: 'Grade 12', month: 'June', collected: 3900 },
 ];
+
+const reportClassOptions = ['All Classes', ...reportGrades];
+const reportMonthOptions = ['All Months', ...reportMonths];
 
 const classOptions = ['All Classes', 'Grade 7', 'Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'];
 const sectionOptions = ['All Sections', 'A', 'B', 'C', 'D'];
@@ -154,6 +193,10 @@ const FeeManagement: React.FC = () => {
   const [filterSection, setFilterSection] = useState('All Sections');
   const [filterStatus, setFilterStatus] = useState<'all' | FeeStatus>('all');
   const [filterPeriod, setFilterPeriod] = useState('annual');
+
+  // Filters used ONLY by the Financial Reports tab.
+  const [reportClass, setReportClass] = useState('All Classes');
+  const [reportMonth, setReportMonth] = useState('All Months');
 
   const handleTabChange = (_event: React.SyntheticEvent, newValue: number) => {
     setTabValue(newValue);
@@ -237,19 +280,43 @@ const FeeManagement: React.FC = () => {
     toast.success('Report exported');
   };
 
-  // Financial Reports KPIs (derived from current fees)
+  // ----- Financial Reports tab: class/month-aware derivations -----
+  // Rows from the monthly dataset matching the report filters.
+  const filteredReportRows = useMemo(
+    () =>
+      collectionByClassMonth.filter((row) => {
+        const matchesClass = reportClass === 'All Classes' || row.className === reportClass;
+        const matchesMonth = reportMonth === 'All Months' || row.month === reportMonth;
+        return matchesClass && matchesMonth;
+      }),
+    [reportClass, reportMonth]
+  );
+
+  // Chart data: one bar per class, summing collected across the selected month(s).
+  const reportChartData = useMemo(() => {
+    const grades = reportClass === 'All Classes' ? reportGrades : [reportClass];
+    return grades.map((className) => ({
+      className,
+      collected: filteredReportRows
+        .filter((row) => row.className === className)
+        .reduce((sum, row) => sum + row.collected, 0),
+    }));
+  }, [filteredReportRows, reportClass]);
+
+  // KPI cards: Total Collected responds to the report filters; status splits
+  // are estimated proportions so the cards stay meaningful under filtering.
   const reportCards = useMemo(() => {
-    const totalDue = fees.reduce((sum, fee) => sum + fee.amountDue, 0);
-    const collected = fees.filter((f) => f.status === 'paid').reduce((sum, f) => sum + f.amountDue, 0);
-    const pending = fees.filter((f) => f.status === 'pending').reduce((sum, f) => sum + f.amountDue, 0);
-    const overdue = fees.filter((f) => f.status === 'overdue').reduce((sum, f) => sum + f.amountDue, 0);
+    const totalCollected = filteredReportRows.reduce((sum, row) => sum + row.collected, 0);
+    const pending = Math.round(totalCollected * 0.25);
+    const overdue = Math.round(totalCollected * 0.1);
+    const totalBilled = totalCollected + pending + overdue;
     return [
-      { title: 'Total Billed', value: totalDue, color: COLORS.navy },
-      { title: 'Collected', value: collected, color: COLORS.green },
+      { title: 'Total Billed', value: totalBilled, color: COLORS.navy },
+      { title: 'Total Collected', value: totalCollected, color: COLORS.green },
       { title: 'Pending', value: pending, color: COLORS.gold },
       { title: 'Overdue', value: overdue, color: COLORS.red },
     ];
-  }, [fees]);
+  }, [filteredReportRows]);
 
   return (
     <Box sx={{ p: { xs: 2, sm: 3 } }}>
@@ -439,9 +506,31 @@ const FeeManagement: React.FC = () => {
               <Typography variant="h6" fontWeight="bold">
                 Financial Summary
               </Typography>
-              <Button variant="contained" startIcon={<FileDownload />} onClick={handleExportReport}>
-                Export Report
-              </Button>
+              <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap', alignItems: 'center' }}>
+                <FormControl size="small" sx={{ minWidth: { xs: '100%', sm: 160 } }}>
+                  <InputLabel>Class</InputLabel>
+                  <Select label="Class" value={reportClass} onChange={(e) => setReportClass(e.target.value)}>
+                    {reportClassOptions.map((o) => (
+                      <MenuItem key={o} value={o}>
+                        {o}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+                <FormControl size="small" sx={{ minWidth: { xs: '100%', sm: 160 } }}>
+                  <InputLabel>Month</InputLabel>
+                  <Select label="Month" value={reportMonth} onChange={(e) => setReportMonth(e.target.value)}>
+                    {reportMonthOptions.map((o) => (
+                      <MenuItem key={o} value={o}>
+                        {o}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+                <Button variant="contained" startIcon={<FileDownload />} onClick={handleExportReport}>
+                  Export Report
+                </Button>
+              </Box>
             </Box>
 
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2.5, mb: 4 }}>
@@ -477,9 +566,10 @@ const FeeManagement: React.FC = () => {
               <CardContent>
                 <Typography variant="h6" fontWeight="bold" gutterBottom>
                   Collection by Class
+                  {reportMonth !== 'All Months' ? ` · ${reportMonth}` : ''}
                 </Typography>
                 <ResponsiveContainer width="100%" height={300}>
-                  <BarChart data={collectionByClass}>
+                  <BarChart data={reportChartData}>
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="className" />
                     <YAxis />

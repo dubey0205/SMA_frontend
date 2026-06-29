@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   People,
-  Person,
   School,
   Class,
   Book,
@@ -42,11 +41,6 @@ export const ADMIN_NAV_CATALOG: AdminNavEntry[] = [
     title: 'User Management',
     path: '/users',
     icon: <People />,
-    children: [
-      { title: 'All Users', path: '/users', icon: <People /> },
-      { title: 'Students', path: '/students', icon: <Person /> },
-      { title: 'Teachers', path: '/teachers', icon: <School /> },
-    ],
   },
   {
     id: 'school',

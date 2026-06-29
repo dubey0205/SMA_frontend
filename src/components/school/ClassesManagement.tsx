@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Box,
   Card,
@@ -14,6 +14,7 @@ import {
   Avatar,
   Chip,
   IconButton,
+  Collapse,
   Dialog,
   DialogTitle,
   DialogContent,
@@ -27,6 +28,8 @@ import {
   Edit,
   Delete,
   ClassOutlined,
+  ExpandMore,
+  ExpandLess,
 } from '@mui/icons-material';
 import { toast } from 'react-hot-toast';
 import { BRAND } from '../../config/brandColors';
@@ -42,6 +45,12 @@ interface ClassRow {
   teacher: string;
   students: number;
   room: string;
+}
+
+interface GradeGroup {
+  grade: string;
+  sections: ClassRow[];
+  totalStudents: number;
 }
 
 const initialClasses: ClassRow[] = [
@@ -60,6 +69,30 @@ const ClassesManagement: React.FC = () => {
   const [openDialog, setOpenDialog] = useState(false);
   const [editing, setEditing] = useState<ClassRow | null>(null);
   const [form, setForm] = useState<{ [k: string]: string }>(emptyForm);
+  const [expanded, setExpanded] = useState<string[]>([]);
+
+  const groups = useMemo<GradeGroup[]>(() => {
+    const map = new Map<string, ClassRow[]>();
+    classes.forEach((cls) => {
+      const list = map.get(cls.grade);
+      if (list) {
+        list.push(cls);
+      } else {
+        map.set(cls.grade, [cls]);
+      }
+    });
+    return Array.from(map.entries()).map(([grade, sections]) => ({
+      grade,
+      sections,
+      totalStudents: sections.reduce((sum, s) => sum + s.students, 0),
+    }));
+  }, [classes]);
+
+  const toggleExpand = (grade: string) => {
+    setExpanded((prev) =>
+      prev.includes(grade) ? prev.filter((g) => g !== grade) : [...prev, grade]
+    );
+  };
 
   const handleAdd = () => {
     setEditing(null);
@@ -137,7 +170,7 @@ const ClassesManagement: React.FC = () => {
       </Box>
 
       <Card sx={{ borderRadius: 2, boxShadow: '0 2px 12px rgba(10, 46, 82, 0.08)', border: '1px solid #eef2f6' }}>
-        {classes.length === 0 ? (
+        {groups.length === 0 ? (
           <Box sx={{ textAlign: 'center', py: 8, px: 3 }}>
             <ClassOutlined sx={{ fontSize: 64, color: PRIMARY, opacity: 0.4, mb: 2 }} />
             <Typography variant="h6" fontWeight="bold" sx={{ color: NAVY }} gutterBottom>
@@ -156,49 +189,113 @@ const ClassesManagement: React.FC = () => {
               <TableHead>
                 <TableRow sx={{ backgroundColor: 'rgba(11, 95, 176, 0.05)' }}>
                   <TableCell sx={{ fontWeight: 'bold', color: NAVY }}>Class</TableCell>
-                  <TableCell sx={{ fontWeight: 'bold', color: NAVY }}>Grade & Section</TableCell>
-                  <TableCell sx={{ fontWeight: 'bold', color: NAVY }}>Class Teacher</TableCell>
-                  <TableCell sx={{ fontWeight: 'bold', color: NAVY }}>Students</TableCell>
-                  <TableCell sx={{ fontWeight: 'bold', color: NAVY }}>Room</TableCell>
-                  <TableCell align="right" sx={{ fontWeight: 'bold', color: NAVY }}>Actions</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold', color: NAVY }}>Sections</TableCell>
+                  <TableCell sx={{ fontWeight: 'bold', color: NAVY }}>Total Students</TableCell>
+                  <TableCell align="right" sx={{ fontWeight: 'bold', color: NAVY }} />
                 </TableRow>
               </TableHead>
               <TableBody>
-                {classes.map((cls) => (
-                  <TableRow key={cls.id} hover>
-                    <TableCell>
-                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                        <Avatar sx={{ bgcolor: PRIMARY }}>
-                          <School />
-                        </Avatar>
-                        <Typography variant="subtitle2" fontWeight="bold">
-                          {cls.name}
-                        </Typography>
-                      </Box>
-                    </TableCell>
-                    <TableCell>
-                      <Chip label={`${cls.grade} - ${cls.section}`} sx={{ bgcolor: PRIMARY, color: 'white', fontWeight: 'bold' }} />
-                    </TableCell>
-                    <TableCell>{cls.teacher || '-'}</TableCell>
-                    <TableCell>
-                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                        <People sx={{ color: PRIMARY, fontSize: 18 }} />
-                        <Typography variant="body2" fontWeight="bold">
-                          {cls.students}
-                        </Typography>
-                      </Box>
-                    </TableCell>
-                    <TableCell>{cls.room || '-'}</TableCell>
-                    <TableCell align="right">
-                      <IconButton size="small" onClick={() => handleEdit(cls)} sx={{ color: PRIMARY }}>
-                        <Edit fontSize="small" />
-                      </IconButton>
-                      <IconButton size="small" onClick={() => handleDelete(cls.id)} color="error">
-                        <Delete fontSize="small" />
-                      </IconButton>
-                    </TableCell>
-                  </TableRow>
-                ))}
+                {groups.map((group) => {
+                  const isOpen = expanded.includes(group.grade);
+                  return (
+                    <React.Fragment key={group.grade}>
+                      <TableRow
+                        hover
+                        onClick={() => toggleExpand(group.grade)}
+                        sx={{ cursor: 'pointer', '& > *': { borderBottom: isOpen ? 'unset' : undefined } }}
+                      >
+                        <TableCell>
+                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                            <Avatar sx={{ bgcolor: PRIMARY }}>
+                              <School />
+                            </Avatar>
+                            <Typography variant="subtitle2" fontWeight="bold">
+                              {group.grade}
+                            </Typography>
+                          </Box>
+                        </TableCell>
+                        <TableCell>
+                          <Chip
+                            label={`${group.sections.length} ${group.sections.length === 1 ? 'section' : 'sections'}`}
+                            sx={{ bgcolor: PRIMARY, color: 'white', fontWeight: 'bold' }}
+                          />
+                        </TableCell>
+                        <TableCell>
+                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                            <People sx={{ color: PRIMARY, fontSize: 18 }} />
+                            <Typography variant="body2" fontWeight="bold">
+                              {group.totalStudents}
+                            </Typography>
+                          </Box>
+                        </TableCell>
+                        <TableCell align="right">
+                          <IconButton
+                            size="small"
+                            aria-label={isOpen ? 'Collapse' : 'Expand'}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              toggleExpand(group.grade);
+                            }}
+                            sx={{ color: NAVY }}
+                          >
+                            {isOpen ? <ExpandLess /> : <ExpandMore />}
+                          </IconButton>
+                        </TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell sx={{ py: 0, borderBottom: isOpen ? undefined : 'none' }} colSpan={4}>
+                          <Collapse in={isOpen} timeout="auto" unmountOnExit>
+                            <Box sx={{ my: 2, mx: { xs: 0, sm: 2 } }}>
+                              <Table size="small" sx={{ bgcolor: 'rgba(11, 95, 176, 0.03)', borderRadius: 1 }}>
+                                <TableHead>
+                                  <TableRow>
+                                    <TableCell sx={{ fontWeight: 'bold', color: NAVY }}>Section</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', color: NAVY }}>Class Teacher</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', color: NAVY }}>Students</TableCell>
+                                    <TableCell sx={{ fontWeight: 'bold', color: NAVY }}>Room</TableCell>
+                                    <TableCell align="right" sx={{ fontWeight: 'bold', color: NAVY }}>Actions</TableCell>
+                                  </TableRow>
+                                </TableHead>
+                                <TableBody>
+                                  {group.sections.map((sec) => (
+                                    <TableRow key={sec.id} hover>
+                                      <TableCell>
+                                        <Chip
+                                          label={`Section ${sec.section}`}
+                                          size="small"
+                                          variant="outlined"
+                                          sx={{ borderColor: PRIMARY, color: NAVY, fontWeight: 'bold' }}
+                                        />
+                                      </TableCell>
+                                      <TableCell>{sec.teacher || '-'}</TableCell>
+                                      <TableCell>
+                                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                                          <People sx={{ color: PRIMARY, fontSize: 16 }} />
+                                          <Typography variant="body2" fontWeight="bold">
+                                            {sec.students}
+                                          </Typography>
+                                        </Box>
+                                      </TableCell>
+                                      <TableCell>{sec.room || '-'}</TableCell>
+                                      <TableCell align="right">
+                                        <IconButton size="small" onClick={() => handleEdit(sec)} sx={{ color: PRIMARY }}>
+                                          <Edit fontSize="small" />
+                                        </IconButton>
+                                        <IconButton size="small" onClick={() => handleDelete(sec.id)} color="error">
+                                          <Delete fontSize="small" />
+                                        </IconButton>
+                                      </TableCell>
+                                    </TableRow>
+                                  ))}
+                                </TableBody>
+                              </Table>
+                            </Box>
+                          </Collapse>
+                        </TableCell>
+                      </TableRow>
+                    </React.Fragment>
+                  );
+                })}
               </TableBody>
             </Table>
           </TableContainer>

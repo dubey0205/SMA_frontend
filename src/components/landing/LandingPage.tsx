@@ -249,7 +249,7 @@ const LandingPageInner: React.FC = () => {
               </Button>
               <Button
                 variant="contained"
-                onClick={handleExistingUser}
+                onClick={() => navigate('/login')}
                 sx={ isScrolled ? undefined : { bgcolor: '#fff', color: BLUE, '&:hover': { bgcolor: '#EEF3F9' } }}
               >
                 Login
