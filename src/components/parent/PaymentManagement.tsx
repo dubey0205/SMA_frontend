@@ -290,20 +290,20 @@ const PaymentManagement: React.FC = () => {
               <Box sx={{ display: 'flex', gap: 1 }}>
                 <Chip
                   icon={<TrendingUp />}
-                  label={`Paid: $${childPayment.paidAmount}`}
+                  label={`Paid: ₹${childPayment.paidAmount}`}
                   color="success"
                   variant="outlined"
                 />
                 <Chip
                   icon={<Schedule />}
-                  label={`Pending: $${childPayment.pendingAmount}`}
+                  label={`Pending: ₹${childPayment.pendingAmount}`}
                   color="warning"
                   variant="outlined"
                 />
                 {childPayment.overdueAmount > 0 && (
                   <Chip
                     icon={<Warning />}
-                    label={`Overdue: $${childPayment.overdueAmount}`}
+                    label={`Overdue: ₹${childPayment.overdueAmount}`}
                     color="error"
                     variant="outlined"
                   />

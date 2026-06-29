@@ -130,7 +130,7 @@ const AttendanceManagement: React.FC = () => {
       parentId: 'PAR001',
       dateOfBirth: '2008-05-15',
       address: '123 Main St, City',
-      emergencyContact: '+1-555-0123',
+      emergencyContact: '+91 98765 43210',
       avatar: 'EJ',
     },
     {
@@ -147,7 +147,7 @@ const AttendanceManagement: React.FC = () => {
       parentId: 'PAR002',
       dateOfBirth: '2009-03-22',
       address: '456 Oak Ave, Town',
-      emergencyContact: '+1-555-0456',
+      emergencyContact: '+91 98341 56456',
       avatar: 'MS',
     },
     {
@@ -164,7 +164,7 @@ const AttendanceManagement: React.FC = () => {
       parentId: 'PAR003',
       dateOfBirth: '2007-08-10',
       address: '789 Pine Rd, Village',
-      emergencyContact: '+1-555-0789',
+      emergencyContact: '+91 97412 30789',
       avatar: 'SW',
     },
     {
@@ -181,7 +181,7 @@ const AttendanceManagement: React.FC = () => {
       parentId: 'PAR004',
       dateOfBirth: '2008-11-05',
       address: '321 Elm St, City',
-      emergencyContact: '+1-555-0321',
+      emergencyContact: '+91 96123 40321',
       avatar: 'AC',
     },
     {
@@ -198,7 +198,7 @@ const AttendanceManagement: React.FC = () => {
       parentId: 'PAR005',
       dateOfBirth: '2008-07-12',
       address: '654 Maple Dr, Town',
-      emergencyContact: '+1-555-0654',
+      emergencyContact: '+91 95432 10654',
       avatar: 'LG',
     },
     // Emma Student (student@school.com)
@@ -216,7 +216,7 @@ const AttendanceManagement: React.FC = () => {
       parentId: 'PAR006',
       dateOfBirth: '2008-03-15',
       address: '789 Student St, City',
-      emergencyContact: '+1-555-0789',
+      emergencyContact: '+91 94327 80789',
       avatar: 'ES',
     },
   ];

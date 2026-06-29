@@ -48,6 +48,7 @@ import type { SelectChangeEvent } from '@mui/material';
 import { toast } from 'react-hot-toast';
 import TabPanel from '../common/TabPanel';
 import { BRAND } from '../../config/brandColors';
+import { formatINR } from '../../utils/format';
 
 const PRIMARY = BRAND.blue;
 const GREEN = BRAND.green;
@@ -118,14 +119,14 @@ const EmptyState: React.FC<{ message: string }> = ({ message }) => (
 );
 
 const initialEmployees: Employee[] = [
-  { id: '1', name: 'Sarah Johnson', employeeId: 'EMP-001', designation: 'Senior Teacher', department: 'Academics', type: 'Teacher', email: 'sarah.johnson@school.com', phone: '+1 202 555 0101', status: 'Active' },
-  { id: '2', name: 'Michael Chen', employeeId: 'EMP-002', designation: 'Mathematics Teacher', department: 'Academics', type: 'Teacher', email: 'michael.chen@school.com', phone: '+1 202 555 0102', status: 'Active' },
-  { id: '3', name: 'Emily Rodriguez', employeeId: 'EMP-003', designation: 'Science Teacher', department: 'Academics', type: 'Teacher', email: 'emily.rodriguez@school.com', phone: '+1 202 555 0103', status: 'Active' },
-  { id: '4', name: 'David Kim', employeeId: 'EMP-004', designation: 'Lab Assistant', department: 'Support Staff', type: 'Staff', email: 'david.kim@school.com', phone: '+1 202 555 0104', status: 'Active' },
-  { id: '5', name: 'Priya Sharma', employeeId: 'EMP-005', designation: 'Administrative Officer', department: 'Administration', type: 'Staff', email: 'priya.sharma@school.com', phone: '+1 202 555 0105', status: 'Active' },
-  { id: '6', name: 'James Wilson', employeeId: 'EMP-006', designation: 'Physical Ed. Teacher', department: 'Academics', type: 'Teacher', email: 'james.wilson@school.com', phone: '+1 202 555 0106', status: 'Inactive' },
-  { id: '7', name: 'Linda Park', employeeId: 'EMP-007', designation: 'Librarian', department: 'Support Staff', type: 'Staff', email: 'linda.park@school.com', phone: '+1 202 555 0107', status: 'Active' },
-  { id: '8', name: 'Robert Garcia', employeeId: 'EMP-008', designation: 'Maintenance Supervisor', department: 'Maintenance', type: 'Staff', email: 'robert.garcia@school.com', phone: '+1 202 555 0108', status: 'Active' },
+  { id: '1', name: 'Sarah Johnson', employeeId: 'EMP-001', designation: 'Senior Teacher', department: 'Academics', type: 'Teacher', email: 'sarah.johnson@school.com', phone: '+91 98765 43210', status: 'Active' },
+  { id: '2', name: 'Michael Chen', employeeId: 'EMP-002', designation: 'Mathematics Teacher', department: 'Academics', type: 'Teacher', email: 'michael.chen@school.com', phone: '+91 91234 56780', status: 'Active' },
+  { id: '3', name: 'Emily Rodriguez', employeeId: 'EMP-003', designation: 'Science Teacher', department: 'Academics', type: 'Teacher', email: 'emily.rodriguez@school.com', phone: '+91 99887 76651', status: 'Active' },
+  { id: '4', name: 'David Kim', employeeId: 'EMP-004', designation: 'Lab Assistant', department: 'Support Staff', type: 'Staff', email: 'david.kim@school.com', phone: '+91 80012 34567', status: 'Active' },
+  { id: '5', name: 'Priya Sharma', employeeId: 'EMP-005', designation: 'Administrative Officer', department: 'Administration', type: 'Staff', email: 'priya.sharma@school.com', phone: '+91 70654 32198', status: 'Active' },
+  { id: '6', name: 'James Wilson', employeeId: 'EMP-006', designation: 'Physical Ed. Teacher', department: 'Academics', type: 'Teacher', email: 'james.wilson@school.com', phone: '+91 98230 11456', status: 'Inactive' },
+  { id: '7', name: 'Linda Park', employeeId: 'EMP-007', designation: 'Librarian', department: 'Support Staff', type: 'Staff', email: 'linda.park@school.com', phone: '+91 73900 88245', status: 'Active' },
+  { id: '8', name: 'Robert Garcia', employeeId: 'EMP-008', designation: 'Maintenance Supervisor', department: 'Maintenance', type: 'Staff', email: 'robert.garcia@school.com', phone: '+91 96541 23789', status: 'Active' },
 ];
 
 const attendanceData: AttendanceRow[] = [
@@ -521,12 +522,12 @@ const EmployeeManagement: React.FC = () => {
                       return (
                         <TableRow key={row.id} hover>
                           <TableCell>{row.employee}</TableCell>
-                          <TableCell align="right">${row.basic.toLocaleString()}</TableCell>
-                          <TableCell align="right">${row.allowances.toLocaleString()}</TableCell>
-                          <TableCell align="right">${row.deductions.toLocaleString()}</TableCell>
+                          <TableCell align="right">{formatINR(row.basic)}</TableCell>
+                          <TableCell align="right">{formatINR(row.allowances)}</TableCell>
+                          <TableCell align="right">{formatINR(row.deductions)}</TableCell>
                           <TableCell align="right">
                             <Typography variant="body2" fontWeight={700} sx={{ color: GREEN }}>
-                              ${net.toLocaleString()}
+                              {formatINR(net)}
                             </Typography>
                           </TableCell>
                           <TableCell align="right">

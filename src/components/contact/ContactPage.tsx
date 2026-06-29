@@ -136,12 +136,12 @@ const ContactPageInner: React.FC = () => {
               </Box>
               <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'flex-start' }}>
                 <Phone sx={{ color: GOLD }} />
-                <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.85)' }}>+1 (800) 123-SCHOOL</Typography>
+                <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.85)' }}>+91 20 4890 1234</Typography>
               </Box>
               <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'flex-start' }}>
                 <LocationOn sx={{ color: GOLD }} />
                 <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.85)' }}>
-                  123 Education Blvd, Suite 100<br />Learning City, LC 12345
+                  4th Floor, Trident Tower, Baner Road<br />Pune, Maharashtra 411045
                 </Typography>
               </Box>
               <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'flex-start' }}>
@@ -194,7 +194,7 @@ const ContactPageInner: React.FC = () => {
                       <TextField {...field} fullWidth label="Email Address" type="email" placeholder="jane@school.edu" error={!!fieldState.error} helperText={fieldState.error?.message} InputProps={adornment(<Email color="action" />)} />
                     )} />
                     <Controller name="phone" control={control} render={({ field, fieldState }) => (
-                      <TextField {...field} fullWidth label="Phone Number" placeholder="+1 (555) 123-4567" error={!!fieldState.error} helperText={fieldState.error?.message} InputProps={adornment(<Phone color="action" />)} />
+                      <TextField {...field} fullWidth label="Phone Number" placeholder="+91 98765 43210" error={!!fieldState.error} helperText={fieldState.error?.message} InputProps={adornment(<Phone color="action" />)} />
                     )} />
                   </Box>
                   <Controller name="purpose" control={control} render={({ field, fieldState }) => (

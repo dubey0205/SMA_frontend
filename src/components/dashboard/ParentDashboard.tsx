@@ -39,6 +39,7 @@ import {
   Bar,
 } from 'recharts';
 import { useNavigate } from 'react-router-dom';
+import { formatINR } from '../../utils/format';
 
 const ParentDashboard: React.FC = () => {
   const navigate = useNavigate();
@@ -157,7 +158,7 @@ const ParentDashboard: React.FC = () => {
     },
     {
       title: 'Pending Fees',
-      value: '$500',
+      value: '₹500',
       icon: <Payment />,
       color: '#ef4444',
     },
@@ -443,7 +444,7 @@ const ParentDashboard: React.FC = () => {
                         </TableCell>
                         <TableCell>
                           <Typography variant="body2" fontWeight="bold">
-                            ${fee.amount}
+                            {formatINR(fee.amount)}
                           </Typography>
                         </TableCell>
                         <TableCell>

@@ -37,7 +37,7 @@ import {
 import { toast } from 'react-hot-toast';
 import TabPanel from '../common/TabPanel';
 import { BRAND } from '../../config/brandColors';
-import { formatDate } from '../../utils/format';
+import { formatDate, formatINR } from '../../utils/format';
 
 // ----- Palette -----
 const COLORS = {
@@ -85,13 +85,13 @@ const statusColor = (status: FeeStatus): 'success' | 'warning' | 'error' => {
 };
 
 const initialFees: FeeRecord[] = [
-  { id: '1', student: 'Emma Johnson', className: 'Grade 10', section: 'A', feeType: 'Tuition', amountDue: 1500, dueDate: '2026-07-05', status: 'pending', parentContact: '+1 555-0101' },
-  { id: '2', student: 'Liam Smith', className: 'Grade 9', section: 'B', feeType: 'Transport', amountDue: 400, dueDate: '2026-06-10', status: 'overdue', parentContact: '+1 555-0102' },
-  { id: '3', student: 'Olivia Brown', className: 'Grade 11', section: 'A', feeType: 'Lab', amountDue: 600, dueDate: '2026-07-12', status: 'pending', parentContact: '+1 555-0103' },
-  { id: '4', student: 'Noah Davis', className: 'Grade 8', section: 'C', feeType: 'Library', amountDue: 200, dueDate: '2026-06-01', status: 'paid', parentContact: '+1 555-0104' },
-  { id: '5', student: 'Ava Wilson', className: 'Grade 12', section: 'A', feeType: 'Tuition', amountDue: 2000, dueDate: '2026-07-15', status: 'pending', parentContact: '+1 555-0105' },
-  { id: '6', student: 'Sophia Miller', className: 'Grade 7', section: 'B', feeType: 'Misc', amountDue: 150, dueDate: '2026-06-08', status: 'overdue', parentContact: '+1 555-0106' },
-  { id: '7', student: 'Mason Garcia', className: 'Grade 10', section: 'B', feeType: 'Tuition', amountDue: 1500, dueDate: '2026-05-30', status: 'paid', parentContact: '+1 555-0107' },
+  { id: '1', student: 'Emma Johnson', className: 'Grade 10', section: 'A', feeType: 'Tuition', amountDue: 1500, dueDate: '2026-07-05', status: 'pending', parentContact: '+91 98765 43210' },
+  { id: '2', student: 'Liam Smith', className: 'Grade 9', section: 'B', feeType: 'Transport', amountDue: 400, dueDate: '2026-06-10', status: 'overdue', parentContact: '+91 91234 56780' },
+  { id: '3', student: 'Olivia Brown', className: 'Grade 11', section: 'A', feeType: 'Lab', amountDue: 600, dueDate: '2026-07-12', status: 'pending', parentContact: '+91 87654 32109' },
+  { id: '4', student: 'Noah Davis', className: 'Grade 8', section: 'C', feeType: 'Library', amountDue: 200, dueDate: '2026-06-01', status: 'paid', parentContact: '+91 76543 21098' },
+  { id: '5', student: 'Ava Wilson', className: 'Grade 12', section: 'A', feeType: 'Tuition', amountDue: 2000, dueDate: '2026-07-15', status: 'pending', parentContact: '+91 99887 76655' },
+  { id: '6', student: 'Sophia Miller', className: 'Grade 7', section: 'B', feeType: 'Misc', amountDue: 150, dueDate: '2026-06-08', status: 'overdue', parentContact: '+91 70123 45678' },
+  { id: '7', student: 'Mason Garcia', className: 'Grade 10', section: 'B', feeType: 'Tuition', amountDue: 1500, dueDate: '2026-05-30', status: 'paid', parentContact: '+91 88990 11223' },
 ];
 
 const recentPayments: PaymentRecord[] = [
@@ -430,7 +430,7 @@ const FeeManagement: React.FC = () => {
                         <TableCell>{fee.className}</TableCell>
                         <TableCell>{fee.section}</TableCell>
                         <TableCell>{fee.feeType}</TableCell>
-                        <TableCell align="right">${fee.amountDue.toLocaleString()}</TableCell>
+                        <TableCell align="right">{formatINR(fee.amountDue)}</TableCell>
                         <TableCell>{formatDate(fee.dueDate)}</TableCell>
                         <TableCell>
                           <Chip label={fee.status} color={statusColor(fee.status)} size="small" />
@@ -480,7 +480,7 @@ const FeeManagement: React.FC = () => {
                           </Typography>
                         </TableCell>
                         <TableCell>{payment.student}</TableCell>
-                        <TableCell align="right">${payment.amount.toLocaleString()}</TableCell>
+                        <TableCell align="right">{formatINR(payment.amount)}</TableCell>
                         <TableCell>{payment.method}</TableCell>
                         <TableCell>{formatDate(payment.date)}</TableCell>
                       </TableRow>
@@ -554,7 +554,7 @@ const FeeManagement: React.FC = () => {
                         </Typography>
                       </Box>
                       <Typography variant="h5" fontWeight="bold">
-                        ${card.value.toLocaleString()}
+                        {formatINR(card.value)}
                       </Typography>
                     </CardContent>
                   </Card>
@@ -573,7 +573,7 @@ const FeeManagement: React.FC = () => {
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="className" />
                     <YAxis />
-                    <Tooltip formatter={(v: number) => `$${v.toLocaleString()}`} />
+                    <Tooltip formatter={(v: number) => formatINR(v)} />
                     <Legend />
                     <Bar dataKey="collected" fill={COLORS.primary} name="Collected" />
                   </BarChart>

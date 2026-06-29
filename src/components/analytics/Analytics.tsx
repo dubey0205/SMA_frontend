@@ -33,6 +33,7 @@ import {
   Bar,
 } from 'recharts';
 import { BRAND } from '../../config/brandColors';
+import { formatINR } from '../../utils/format';
 
 // Coherent brand palette
 const COLORS = {
@@ -76,7 +77,7 @@ const statsCards = [
   },
   {
     title: 'Fee Collection',
-    value: '$275K',
+    value: '₹2.75 L',
     change: '+8.5% from last month',
     icon: <Payment />,
     color: COLORS.gold,
@@ -123,7 +124,7 @@ const enrollmentByGrade = [
   { grade: 'Grade 12', students: 168 },
 ];
 
-const formatCurrency = (value: number) => `$${(value / 1000).toFixed(0)}K`;
+const formatCurrency = (value: number) => `₹${(value / 1000).toFixed(0)}K`;
 
 const Analytics: React.FC = () => {
   const [range, setRange] = useState<RangeKey>('last6');
@@ -348,7 +349,7 @@ const Analytics: React.FC = () => {
                 <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" vertical={false} />
                 <XAxis dataKey="month" tick={{ fontSize: 12 }} />
                 <YAxis tickFormatter={formatCurrency} tick={{ fontSize: 12 }} />
-                <Tooltip formatter={(v: number) => [`$${v.toLocaleString()}`, 'Collected']} />
+                <Tooltip formatter={(v: number) => [formatINR(v), 'Collected']} />
                 <Bar dataKey="collected" fill={COLORS.gold} name="Collected" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>

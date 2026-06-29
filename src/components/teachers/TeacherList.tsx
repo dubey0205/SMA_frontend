@@ -57,8 +57,8 @@ const TEACHER_BULK_COLUMNS: BulkColumn[] = [
 ];
 
 const TEACHER_SAMPLE_ROWS: Record<string, string>[] = [
-  { Name: 'Robert Lang', 'Employee ID': 'TCH1001', Subject: 'Mathematics', Department: 'Science', 'Contact Number': '+1-555-0170', Email: 'robert.lang@example.com' },
-  { Name: 'Aisha Khan', 'Employee ID': 'TCH1002', Subject: 'English Literature', Department: 'Humanities', 'Contact Number': '+1-555-0171', Email: 'aisha.khan@example.com' },
+  { Name: 'Robert Lang', 'Employee ID': 'TCH1001', Subject: 'Mathematics', Department: 'Science', 'Contact Number': '+91 98201 70170', Email: 'robert.lang@example.com' },
+  { Name: 'Aisha Khan', 'Employee ID': 'TCH1002', Subject: 'English Literature', Department: 'Humanities', 'Contact Number': '+91 99301 80171', Email: 'aisha.khan@example.com' },
 ];
 
 type TeacherForm = {

@@ -203,7 +203,7 @@ const OnboardingFormInner: React.FC = () => {
       )} />
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2.5 }}>
         <Controller name="phone" control={schoolForm.control} render={({ field, fieldState }) => (
-          <TextField {...field} fullWidth label="Phone Number" placeholder="+1 (555) 123-4567" error={!!fieldState.error} helperText={fieldState.error?.message} InputProps={adornment(<Phone color="action" />)} />
+          <TextField {...field} fullWidth label="Phone Number" placeholder="+91 98765 43210" error={!!fieldState.error} helperText={fieldState.error?.message} InputProps={adornment(<Phone color="action" />)} />
         )} />
         <Controller name="email" control={schoolForm.control} render={({ field, fieldState }) => (
           <TextField {...field} fullWidth label="Email Address" type="email" placeholder="admin@school.edu" error={!!fieldState.error} helperText={fieldState.error?.message} InputProps={adornment(<Email color="action" />)} />
@@ -230,7 +230,7 @@ const OnboardingFormInner: React.FC = () => {
           <TextField {...field} fullWidth label="Email Address" type="email" placeholder="jane@school.edu" error={!!fieldState.error} helperText={fieldState.error?.message || 'This will be your login email'} InputProps={adornment(<Email color="action" />)} />
         )} />
         <Controller name="phone" control={adminForm.control} render={({ field, fieldState }) => (
-          <TextField {...field} fullWidth label="Phone Number" placeholder="+1 (555) 123-4567" error={!!fieldState.error} helperText={fieldState.error?.message} InputProps={adornment(<Phone color="action" />)} />
+          <TextField {...field} fullWidth label="Phone Number" placeholder="+91 98765 43210" error={!!fieldState.error} helperText={fieldState.error?.message} InputProps={adornment(<Phone color="action" />)} />
         )} />
       </Box>
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2.5 }}>
@@ -436,7 +436,7 @@ const OnboardingFormInner: React.FC = () => {
                 <TextField fullWidth label="School Name" placeholder="Enter your school name" InputProps={adornment(<School color="action" />)} />
                 <TextField fullWidth label="Contact Person" placeholder="Your name" InputProps={adornment(<Person color="action" />)} />
                 <TextField fullWidth label="Email Address" type="email" placeholder="you@school.com" InputProps={adornment(<Email color="action" />)} />
-                <TextField fullWidth label="Phone Number" placeholder="+1 (555) 123-4567" InputProps={adornment(<Phone color="action" />)} />
+                <TextField fullWidth label="Phone Number" placeholder="+91 98765 43210" InputProps={adornment(<Phone color="action" />)} />
                 <TextField fullWidth label="Number of Students" placeholder="e.g., 500" InputProps={adornment(<School color="action" />)} />
                 <TextField fullWidth label="Additional Notes" multiline rows={3} placeholder="Tell us what you're looking for…" />
               </Box>

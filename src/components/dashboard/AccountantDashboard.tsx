@@ -36,7 +36,7 @@ import {
 } from 'recharts';
 import { useAuth } from '../../contexts/AuthContext';
 import { BRAND } from '../../config/brandColors';
-import { formatDate } from '../../utils/format';
+import { formatDate, formatINR } from '../../utils/format';
 
 // ----- Palette -----
 const COLORS = {
@@ -77,10 +77,10 @@ interface RecentPayment {
 }
 
 const kpiCards: KpiCard[] = [
-  { title: 'Total Collected', value: '$275,000', icon: <AccountBalanceWallet />, color: COLORS.green },
-  { title: 'Pending', value: '$42,000', icon: <HourglassEmpty />, color: COLORS.gold },
-  { title: 'Overdue', value: '$15,000', icon: <WarningAmber />, color: COLORS.red },
-  { title: 'Collected This Month', value: '$50,000', icon: <CalendarMonth />, color: COLORS.primary },
+  { title: 'Total Collected', value: '₹2,75,000', icon: <AccountBalanceWallet />, color: COLORS.green },
+  { title: 'Pending', value: '₹42,000', icon: <HourglassEmpty />, color: COLORS.gold },
+  { title: 'Overdue', value: '₹15,000', icon: <WarningAmber />, color: COLORS.red },
+  { title: 'Collected This Month', value: '₹50,000', icon: <CalendarMonth />, color: COLORS.primary },
 ];
 
 const monthlyCollection: MonthlyPoint[] = [
@@ -185,7 +185,7 @@ const AccountantDashboard: React.FC = () => {
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="month" />
                   <YAxis />
-                  <Tooltip formatter={(v: number) => `$${v.toLocaleString()}`} />
+                  <Tooltip formatter={(v: number) => formatINR(v)} />
                   <Legend />
                   <Bar dataKey="collected" fill={COLORS.green} name="Collected" />
                 </BarChart>
@@ -215,7 +215,7 @@ const AccountantDashboard: React.FC = () => {
                       <Cell key={entry.name} fill={entry.color} />
                     ))}
                   </Pie>
-                  <Tooltip formatter={(v: number) => `$${v.toLocaleString()}`} />
+                  <Tooltip formatter={(v: number) => formatINR(v)} />
                 </PieChart>
               </ResponsiveContainer>
               <Box sx={{ mt: 2 }}>
@@ -229,7 +229,7 @@ const AccountantDashboard: React.FC = () => {
                       <Typography variant="body2">{slice.name}</Typography>
                     </Box>
                     <Typography variant="body2" fontWeight="bold">
-                      ${slice.value.toLocaleString()}
+                      {formatINR(slice.value)}
                     </Typography>
                   </Box>
                 ))}
@@ -251,7 +251,7 @@ const AccountantDashboard: React.FC = () => {
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="month" />
                 <YAxis />
-                <Tooltip formatter={(v: number) => `$${v.toLocaleString()}`} />
+                <Tooltip formatter={(v: number) => formatINR(v)} />
                 <Legend />
                 <Area
                   type="monotone"
@@ -301,7 +301,7 @@ const AccountantDashboard: React.FC = () => {
                         </Typography>
                       </TableCell>
                       <TableCell>{payment.className}</TableCell>
-                      <TableCell align="right">${payment.amount.toLocaleString()}</TableCell>
+                      <TableCell align="right">{formatINR(payment.amount)}</TableCell>
                       <TableCell>{payment.method}</TableCell>
                       <TableCell>{formatDate(payment.date)}</TableCell>
                       <TableCell>

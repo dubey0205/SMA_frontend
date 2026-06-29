@@ -56,6 +56,8 @@ import ScrollToTopButton from '../common/ScrollToTopButton';
 import { useAuth } from '../../contexts/AuthContext';
 import { theme } from '../../theme/theme';
 import { BRAND } from '../../config/brandColors';
+import { SCHOOL_STATS } from '../../config/demoSchool';
+import { formatINRCompact } from '../../utils/format';
 
 /** Maps a selected demo role to one of the seeded demo accounts. */
 const ROLE_TO_DEMO_EMAIL: Record<string, string> = {
@@ -325,9 +327,9 @@ const LandingPageInner: React.FC = () => {
                 </Box>
                 <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 1.25, mb: 1.5 }}>
                   {[
-                    { v: '1,234', l: 'Students', c: BLUE },
-                    { v: '94%', l: 'Attendance', c: '#16A34A' },
-                    { v: '$275K', l: 'Fees', c: GOLD_DEEP },
+                    { v: SCHOOL_STATS.students.toLocaleString('en-IN'), l: 'Students', c: BLUE },
+                    { v: `${SCHOOL_STATS.attendanceRate}%`, l: 'Attendance', c: '#16A34A' },
+                    { v: formatINRCompact(SCHOOL_STATS.feesCollected), l: 'Fees', c: GOLD_DEEP },
                   ].map((s) => (
                     <Box key={s.l} sx={{ p: 1.25, borderRadius: 2, bgcolor: 'grey.50', border: '1px solid', borderColor: 'divider' }}>
                       <Typography sx={{ fontWeight: 800, color: s.c, fontSize: '1.05rem', lineHeight: 1.1 }}>{s.v}</Typography>
@@ -503,9 +505,9 @@ const LandingPageInner: React.FC = () => {
               <Typography variant="subtitle2" sx={{ color: '#fff', mb: 2 }}>Contact</Typography>
               <Stack spacing={1.5}>
                 <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.6)', lineHeight: 1.5 }}>
-                  123 Education Blvd, Suite 100<br />Learning City, LC 12345
+                  4th Floor, Trident Tower, Baner Road<br />Pune, Maharashtra 411045
                 </Typography>
-                <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.6)' }}>+1 (800) 123-SCHOOL</Typography>
+                <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.6)' }}>+91 20 4890 1234</Typography>
                 <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.6)' }}>support@vidyahive.com</Typography>
                 <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.6)' }}>Mon–Fri: 8AM–6PM EST</Typography>
               </Stack>

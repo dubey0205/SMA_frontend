@@ -69,7 +69,7 @@ const ChildrenManagement: React.FC = () => {
             averageGrade: 'A-',
             recentAssignments: 3,
             contactInfo: {
-              phone: '+1234567890',
+              phone: '+91 98765 43890',
               email: 'emma.johnson@school.com',
             },
           },
@@ -83,7 +83,7 @@ const ChildrenManagement: React.FC = () => {
             averageGrade: 'B+',
             recentAssignments: 5,
             contactInfo: {
-              phone: '+1234567891',
+              phone: '+91 98765 43891',
               email: 'michael.johnson@school.com',
             },
           },

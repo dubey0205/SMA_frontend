@@ -10,3 +10,15 @@ export const formatDate = (value?: string): string => {
 /** Two-letter uppercase initials from a first/last name. */
 export const makeInitials = (first?: string, last?: string): string =>
   `${(first?.[0] ?? '').toUpperCase()}${(last?.[0] ?? '').toUpperCase()}`;
+
+/** Indian Rupee currency, with Indian digit grouping — e.g. formatINR(275000) → "₹2,75,000". */
+export const formatINR = (amount: number): string =>
+  new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(amount);
+
+/** Compact INR for headline figures — e.g. ₹22.5 L, ₹1.2 Cr, ₹85 K. */
+export const formatINRCompact = (amount: number): string => {
+  if (amount >= 1e7) return `₹${(amount / 1e7).toFixed(amount % 1e7 === 0 ? 0 : 1)} Cr`;
+  if (amount >= 1e5) return `₹${(amount / 1e5).toFixed(amount % 1e5 === 0 ? 0 : 1)} L`;
+  if (amount >= 1e3) return `₹${Math.round(amount / 1e3)} K`;
+  return `₹${amount}`;
+};

@@ -61,8 +61,8 @@ const STUDENT_BULK_COLUMNS: BulkColumn[] = [
 ];
 
 const STUDENT_SAMPLE_ROWS: Record<string, string>[] = [
-  { Name: 'John Carter', 'Admission Number': 'STU1001', 'Roll Number': '24', Class: 'Grade 10', Section: 'A', 'Parent Details': 'Mary Carter', 'Contact Number': '+1-555-0190', Email: 'john.carter@example.com' },
-  { Name: 'Priya Nair', 'Admission Number': 'STU1002', 'Roll Number': '25', Class: 'Grade 9', Section: 'B', 'Parent Details': 'Anil Nair', 'Contact Number': '+1-555-0191', Email: 'priya.nair@example.com' },
+  { Name: 'John Carter', 'Admission Number': 'STU1001', 'Roll Number': '24', Class: 'Grade 10', Section: 'A', 'Parent Details': 'Mary Carter', 'Contact Number': '+91 98212 30190', Email: 'john.carter@example.com' },
+  { Name: 'Priya Nair', 'Admission Number': 'STU1002', 'Roll Number': '25', Class: 'Grade 9', Section: 'B', 'Parent Details': 'Anil Nair', 'Contact Number': '+91 99876 50191', Email: 'priya.nair@example.com' },
 ];
 
 type StudentForm = {
@@ -124,7 +124,7 @@ const StudentList: React.FC = () => {
       parentId: 'PAR001',
       dateOfBirth: '2008-05-15',
       address: '123 Main St, City',
-      emergencyContact: '+1-555-0123',
+      emergencyContact: '+91 98765 43210',
       avatar: 'EJ',
     },
     {
@@ -141,7 +141,7 @@ const StudentList: React.FC = () => {
       parentId: 'PAR002',
       dateOfBirth: '2009-03-22',
       address: '456 Oak Ave, Town',
-      emergencyContact: '+1-555-0456',
+      emergencyContact: '+91 98341 56456',
       avatar: 'MS',
     },
     {
@@ -158,7 +158,7 @@ const StudentList: React.FC = () => {
       parentId: 'PAR003',
       dateOfBirth: '2007-08-10',
       address: '789 Pine Rd, Village',
-      emergencyContact: '+1-555-0789',
+      emergencyContact: '+91 97412 30789',
       avatar: 'SW',
     },
     {
@@ -175,7 +175,7 @@ const StudentList: React.FC = () => {
       parentId: 'PAR004',
       dateOfBirth: '2006-11-30',
       address: '12 Cedar Blvd, City',
-      emergencyContact: '+1-555-0145',
+      emergencyContact: '+91 90080 10145',
       avatar: 'DL',
     },
     {
@@ -192,7 +192,7 @@ const StudentList: React.FC = () => {
       parentId: 'PAR005',
       dateOfBirth: '2008-02-18',
       address: '34 Birch Ln, Town',
-      emergencyContact: '+1-555-0167',
+      emergencyContact: '+91 96543 20167',
       avatar: 'OM',
     },
     {
@@ -209,7 +209,7 @@ const StudentList: React.FC = () => {
       parentId: 'PAR006',
       dateOfBirth: '2009-07-09',
       address: '56 Elm St, Village',
-      emergencyContact: '+1-555-0188',
+      emergencyContact: '+91 88997 60188',
       avatar: 'JT',
     },
     {
@@ -226,7 +226,7 @@ const StudentList: React.FC = () => {
       parentId: 'PAR007',
       dateOfBirth: '2007-12-01',
       address: '78 Maple Ave, City',
-      emergencyContact: '+1-555-0199',
+      emergencyContact: '+91 77665 40199',
       avatar: 'SC',
     },
     {
@@ -243,7 +243,7 @@ const StudentList: React.FC = () => {
       parentId: 'PAR008',
       dateOfBirth: '2006-04-25',
       address: '90 Walnut Rd, Town',
-      emergencyContact: '+1-555-0210',
+      emergencyContact: '+91 70123 40210',
       avatar: 'LW',
     },
   ]);

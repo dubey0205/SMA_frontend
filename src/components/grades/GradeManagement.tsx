@@ -86,7 +86,7 @@ const GradeManagement: React.FC = () => {
       parentId: 'PAR001',
       dateOfBirth: '2008-05-15',
       address: '123 Main St, City',
-      emergencyContact: '+1-555-0123',
+      emergencyContact: '+91 98765 43210',
       avatar: 'EJ',
     },
     {
@@ -103,7 +103,7 @@ const GradeManagement: React.FC = () => {
       parentId: 'PAR002',
       dateOfBirth: '2009-03-22',
       address: '456 Oak Ave, Town',
-      emergencyContact: '+1-555-0456',
+      emergencyContact: '+91 98341 56456',
       avatar: 'MS',
     },
     {
@@ -120,7 +120,7 @@ const GradeManagement: React.FC = () => {
       parentId: 'PAR003',
       dateOfBirth: '2007-08-10',
       address: '789 Pine Rd, Village',
-      emergencyContact: '+1-555-0789',
+      emergencyContact: '+91 97412 30789',
       avatar: 'SW',
     },
   ];

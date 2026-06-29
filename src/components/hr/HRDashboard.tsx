@@ -39,6 +39,7 @@ import {
 } from 'recharts';
 import { useAuth } from '../../contexts/AuthContext';
 import { BRAND } from '../../config/brandColors';
+import { formatINR } from '../../utils/format';
 
 const PRIMARY = BRAND.blue;
 const DARK = BRAND.navy;
@@ -66,7 +67,7 @@ const kpiCards: KpiCard[] = [
   { title: 'Total Employees', value: '142', icon: <Groups />, color: PRIMARY },
   { title: 'Present Today', value: '128', icon: <HowToReg />, color: GREEN },
   { title: 'On Leave', value: '9', icon: <EventBusy />, color: GOLD },
-  { title: 'Payroll This Month', value: '$186,400', icon: <Payments />, color: DARK },
+  { title: 'Payroll This Month', value: '₹1,86,400', icon: <Payments />, color: DARK },
   { title: 'Pending Leave Requests', value: '5', icon: <PendingActions />, color: RED },
 ];
 
@@ -207,8 +208,8 @@ const HRDashboard: React.FC = () => {
                 <BarChart data={monthlyPayroll}>
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="month" />
-                  <YAxis tickFormatter={(v: number) => `$${(v / 1000).toFixed(0)}k`} />
-                  <Tooltip formatter={(v: number) => `$${v.toLocaleString()}`} />
+                  <YAxis tickFormatter={(v: number) => `₹${(v / 1000).toFixed(0)}k`} />
+                  <Tooltip formatter={(v: number) => formatINR(v)} />
                   <Bar dataKey="amount" name="Payroll" fill={PRIMARY} radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>

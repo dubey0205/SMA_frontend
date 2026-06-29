@@ -64,7 +64,7 @@ const kpiCards: KpiCard[] = [
   { title: 'Issued', value: '1,236', icon: <ImportContacts />, color: COLORS.dark },
   { title: 'Available', value: '7,184', icon: <LibraryBooks />, color: COLORS.green },
   { title: 'Overdue', value: '48', icon: <WarningAmber />, color: COLORS.red },
-  { title: 'Fines Collected', value: '$1,250', icon: <AttachMoney />, color: COLORS.gold },
+  { title: 'Fines Collected', value: '₹1,250', icon: <AttachMoney />, color: COLORS.gold },
 ];
 
 const booksIssuedPerMonth = [

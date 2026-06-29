@@ -61,6 +61,8 @@ import QuickActionsManager from '../common/QuickActionsManager';
 import { CertificateStatus } from '../../types';
 import type { Certificate } from '../../types';
 import { BRAND } from '../../config/brandColors';
+import { SCHOOL_STATS } from '../../config/demoSchool';
+import { formatINR } from '../../utils/format';
 
 const AdminDashboard: React.FC = () => {
   const { certificates, approveCertificate, rejectCertificate } = useCertificates();
@@ -105,11 +107,11 @@ const AdminDashboard: React.FC = () => {
     };
 
     // Cohort size implied by the active filters.
-    let students = 1234;
+    let students = SCHOOL_STATS.students;
     if (filterClass !== 'All Classes') students = 168;
     if (filterClass !== 'All Classes' && filterSection !== 'All Sections') students = 38;
     if (filterTeacher !== 'All Teachers') students = 124;
-    const teachers = filterTeacher !== 'All Teachers' ? 1 : 89;
+    const teachers = filterTeacher !== 'All Teachers' ? 1 : SCHOOL_STATS.teachers;
 
     // Deterministic per-filter variation so analytics visibly respond.
     const seed = filterClass.length + filterSection.length * 2 + filterTeacher.length;
@@ -142,7 +144,7 @@ const AdminDashboard: React.FC = () => {
       { title: 'Total Students', value: students.toLocaleString(), change: '+12%', changeType: 'increase', icon: <People />, color: '#1E40AF' },
       { title: filterTeacher !== 'All Teachers' ? 'Selected Teacher' : 'Total Teachers', value: teachers.toLocaleString(), change: '+5%', changeType: 'increase', icon: <School />, color: '#3B82F6' },
       { title: 'Attendance Rate', value: `${avgAttendance}%`, change: '+2.1%', changeType: 'increase', icon: <Assessment />, color: '#60A5FA' },
-      { title: 'Fee Collection', value: `$${totalCollected.toLocaleString()}`, change: '+8.5%', changeType: 'increase', icon: <Payment />, color: BRAND.grey },
+      { title: 'Fee Collection', value: formatINR(totalCollected), change: '+8.5%', changeType: 'increase', icon: <Payment />, color: BRAND.grey },
     ];
 
     return { attendanceData: attendance, feeCollectionData: fee, gradeDistribution: grades, statsCards: cards };

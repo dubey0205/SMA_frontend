@@ -478,7 +478,7 @@ const LibraryManagement: React.FC = () => {
                 Fines
               </Typography>
               <Chip
-                label={`Total Outstanding: $${totalOutstanding.toFixed(2)}`}
+                label={`Total Outstanding: ₹${totalOutstanding.toFixed(2)}`}
                 sx={{ bgcolor: COLORS.gold, color: '#fff', fontWeight: 700 }}
               />
             </Box>
