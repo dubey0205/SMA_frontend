@@ -35,14 +35,17 @@ import {
   Legend,
 } from 'recharts';
 import { toast } from 'react-hot-toast';
+import TabPanel from '../common/TabPanel';
+import { BRAND } from '../../config/brandColors';
+import { formatDate } from '../../utils/format';
 
 // ----- Palette -----
 const COLORS = {
-  primary: '#0B5FB0',
-  navy: '#0A2E52',
-  gold: '#CA8A04',
-  green: '#16A34A',
-  red: '#DC2626',
+  primary: BRAND.blue,
+  navy: BRAND.navy,
+  gold: BRAND.gold,
+  green: BRAND.green,
+  red: BRAND.red,
 };
 
 type FeeStatus = 'pending' | 'paid' | 'overdue';
@@ -73,20 +76,6 @@ interface ClassCollection {
   collected: number;
 }
 
-interface TabPanelProps {
-  children?: React.ReactNode;
-  index: number;
-  value: number;
-}
-
-function TabPanel({ children, value, index }: TabPanelProps) {
-  return (
-    <div role="tabpanel" hidden={value !== index} id={`fee-tabpanel-${index}`} aria-labelledby={`fee-tab-${index}`}>
-      {value === index && <Box sx={{ pt: 3 }}>{children}</Box>}
-    </div>
-  );
-}
-
 const statusColor = (status: FeeStatus): 'success' | 'warning' | 'error' => {
   switch (status) {
     case 'paid':
@@ -98,11 +87,6 @@ const statusColor = (status: FeeStatus): 'success' | 'warning' | 'error' => {
     default:
       return 'warning';
   }
-};
-
-const formatDate = (value: string) => {
-  const parsed = new Date(value);
-  return Number.isNaN(parsed.getTime()) ? value : parsed.toLocaleDateString();
 };
 
 const initialFees: FeeRecord[] = [

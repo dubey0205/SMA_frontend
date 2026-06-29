@@ -57,12 +57,13 @@ import {
 import { toast } from 'react-hot-toast';
 import { useMockTests } from '../../contexts/MockTestContext';
 import type { MockTest, MockQuestion } from '../../contexts/MockTestContext';
+import { BRAND } from '../../config/brandColors';
 
 const CLASS_OPTIONS = ['Grade 6', 'Grade 7', 'Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'];
 
-const PRIMARY = '#0B5FB0';
-const NAVY = '#0A2E52';
-const GOLD = '#CA8A04';
+const PRIMARY = BRAND.blue;
+const NAVY = BRAND.navy;
+const GOLD = BRAND.gold;
 
 interface QuestionDraft {
   id: string;

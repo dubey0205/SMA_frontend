@@ -43,8 +43,8 @@ export const ROLE_PERMISSIONS: Record<UserRole, string[]> = {
   [UserRole.ADMIN]: ['all'],
   [UserRole.PRINCIPAL]: ['view_analytics', 'view_students', 'view_staff', 'view_pyq', 'view_notifications'],
   [UserRole.TEACHER]: ['manage_attendance', 'manage_grades', 'manage_classes', 'manage_assignments', 'view_students', 'manage_pyq', 'view_pyq', 'manage_mock_tests', 'view_notifications'],
-  [UserRole.ACCOUNTANT]: ['manage_fees', 'manage_payments', 'view_financial_reports', 'view_notifications'],
-  [UserRole.LIBRARIAN]: ['manage_library', 'view_notifications'],
+  [UserRole.ACCOUNTANT]: ['manage_fees', 'manage_payments', 'view_financial_reports', 'view_students', 'view_pyq', 'manage_notifications', 'view_notifications'],
+  [UserRole.LIBRARIAN]: ['manage_library', 'view_students', 'view_pyq', 'manage_notifications', 'view_notifications'],
   [UserRole.PARENT]: ['view_child_info', 'manage_payments', 'view_notifications'],
   [UserRole.STUDENT]: ['view_results', 'view_pyq', 'take_mock_tests', 'view_notifications'],
 };

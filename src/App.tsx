@@ -1,48 +1,57 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { Box } from '@mui/material';
+import { Box, CircularProgress } from '@mui/material';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { CertificateProvider } from './contexts/CertificateContext';
 import { QuickActionsProvider } from './contexts/QuickActionsContext';
 import { MockTestProvider } from './contexts/MockTestContext';
 import { NotificationProvider } from './contexts/NotificationContext';
+import { AdminNavProvider } from './contexts/AdminNavContext';
 import { UserRole } from './types';
 import Layout from './components/layout/Layout';
-import LandingPage from './components/landing/LandingPage';
-import LoginForm from './components/auth/LoginForm';
-import Dashboard from './components/dashboard/Dashboard';
-import OnboardingForm from './components/onboarding/OnboardingForm';
-import ContactPage from './components/contact/ContactPage';
-import UserManagement from './components/users/UserManagement';
-import ProfileManagement from './components/profile/ProfileManagement';
 import ErrorBoundary from './components/common/ErrorBoundary';
-import FeeManagement from './components/accountant/FeeManagement';
-import LibraryManagement from './components/library/LibraryManagement';
-import PermissionMatrix from './components/admin/PermissionMatrix';
-import HRDashboard from './components/hr/HRDashboard';
-import EmployeeManagement from './components/hr/EmployeeManagement';
-import PYQManagement from './components/pyq/PYQManagement';
-import MockTestManagement from './components/mocktest/MockTestManagement';
-import StudentMockTests from './components/mocktest/StudentMockTests';
-import NotificationManagement from './components/notifications/NotificationManagement';
-import StudentList from './components/students/StudentList';
-import TeacherList from './components/teachers/TeacherList';
-import Analytics from './components/analytics/Analytics';
-import Settings from './components/settings/Settings';
-import SchoolManagement from './components/school/SchoolManagement';
-import ClassesManagement from './components/school/ClassesManagement';
-import SubjectsManagement from './components/school/SubjectsManagement';
-import ScheduleManagement from './components/school/ScheduleManagement';
-import AttendanceManagement from './components/attendance/AttendanceManagement';
-import ClassList from './components/classes/ClassList';
-import GradeManagement from './components/grades/GradeManagement';
-import AssignmentManagement from './components/assignments/AssignmentManagement';
-import ChildrenManagement from './components/parent/ChildrenManagement';
-import PaymentManagement from './components/parent/PaymentManagement';
-import AcademicProgress from './components/parent/AcademicProgress';
-import Communication from './components/parent/Communication';
-import AttendanceView from './components/parent/AttendanceView';
+import LandingPage from './components/landing/LandingPage'; // eager: first paint
 import './App.css';
+
+// Route components are code-split so the initial bundle stays small.
+const LoginForm = lazy(() => import('./components/auth/LoginForm'));
+const Dashboard = lazy(() => import('./components/dashboard/Dashboard'));
+const OnboardingForm = lazy(() => import('./components/onboarding/OnboardingForm'));
+const ContactPage = lazy(() => import('./components/contact/ContactPage'));
+const UserManagement = lazy(() => import('./components/users/UserManagement'));
+const ProfileManagement = lazy(() => import('./components/profile/ProfileManagement'));
+const FeeManagement = lazy(() => import('./components/accountant/FeeManagement'));
+const LibraryManagement = lazy(() => import('./components/library/LibraryManagement'));
+const PermissionMatrix = lazy(() => import('./components/admin/PermissionMatrix'));
+const HRDashboard = lazy(() => import('./components/hr/HRDashboard'));
+const EmployeeManagement = lazy(() => import('./components/hr/EmployeeManagement'));
+const PYQManagement = lazy(() => import('./components/pyq/PYQManagement'));
+const MockTestManagement = lazy(() => import('./components/mocktest/MockTestManagement'));
+const StudentMockTests = lazy(() => import('./components/mocktest/StudentMockTests'));
+const NotificationManagement = lazy(() => import('./components/notifications/NotificationManagement'));
+const StudentList = lazy(() => import('./components/students/StudentList'));
+const TeacherList = lazy(() => import('./components/teachers/TeacherList'));
+const Analytics = lazy(() => import('./components/analytics/Analytics'));
+const Settings = lazy(() => import('./components/settings/Settings'));
+const SchoolManagement = lazy(() => import('./components/school/SchoolManagement'));
+const ClassesManagement = lazy(() => import('./components/school/ClassesManagement'));
+const SubjectsManagement = lazy(() => import('./components/school/SubjectsManagement'));
+const ScheduleManagement = lazy(() => import('./components/school/ScheduleManagement'));
+const AttendanceManagement = lazy(() => import('./components/attendance/AttendanceManagement'));
+const ClassList = lazy(() => import('./components/classes/ClassList'));
+const GradeManagement = lazy(() => import('./components/grades/GradeManagement'));
+const AssignmentManagement = lazy(() => import('./components/assignments/AssignmentManagement'));
+const ChildrenManagement = lazy(() => import('./components/parent/ChildrenManagement'));
+const PaymentManagement = lazy(() => import('./components/parent/PaymentManagement'));
+const AcademicProgress = lazy(() => import('./components/parent/AcademicProgress'));
+const Communication = lazy(() => import('./components/parent/Communication'));
+const AttendanceView = lazy(() => import('./components/parent/AttendanceView'));
+
+const RouteFallback: React.FC = () => (
+  <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '60vh', width: '100%' }}>
+    <CircularProgress />
+  </Box>
+);
 
 // Conditional Attendance Component
 const AttendanceRoute: React.FC = () => {
@@ -112,6 +121,7 @@ const AppContent: React.FC = () => {
 
   return (
     <Router>
+      <Suspense fallback={<RouteFallback />}>
       <Routes>
         {/* Public Routes */}
         <Route path="/" element={<LandingPage />} />
@@ -232,7 +242,7 @@ const AppContent: React.FC = () => {
         <Route
           path="/pyq"
           element={
-            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.PRINCIPAL, UserRole.TEACHER, UserRole.STUDENT]}>
+            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.PRINCIPAL, UserRole.TEACHER, UserRole.STUDENT, UserRole.ACCOUNTANT, UserRole.LIBRARIAN]}>
               <Layout>
                 <PYQManagement />
               </Layout>
@@ -252,7 +262,7 @@ const AppContent: React.FC = () => {
         <Route
           path="/notifications"
           element={
-            <ProtectedRoute roles={[UserRole.ADMIN]}>
+            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.ACCOUNTANT, UserRole.LIBRARIAN]}>
               <Layout>
                 <NotificationManagement />
               </Layout>
@@ -314,7 +324,7 @@ const AppContent: React.FC = () => {
         <Route
           path="/students"
           element={
-            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.TEACHER, UserRole.PRINCIPAL]}>
+            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.TEACHER, UserRole.PRINCIPAL, UserRole.ACCOUNTANT, UserRole.LIBRARIAN]}>
               <Layout>
                 <StudentList />
               </Layout>
@@ -424,6 +434,7 @@ const AppContent: React.FC = () => {
           element={<Navigate to="/" replace />} 
         />
       </Routes>
+      </Suspense>
     </Router>
   );
 };
@@ -436,11 +447,13 @@ const App: React.FC = () => {
         <AuthProvider>
           <CertificateProvider>
             <QuickActionsProvider>
-              <MockTestProvider>
-                <NotificationProvider>
-                  <AppContent />
-                </NotificationProvider>
-              </MockTestProvider>
+              <AdminNavProvider>
+                <MockTestProvider>
+                  <NotificationProvider>
+                    <AppContent />
+                  </NotificationProvider>
+                </MockTestProvider>
+              </AdminNavProvider>
             </QuickActionsProvider>
           </CertificateProvider>
         </AuthProvider>

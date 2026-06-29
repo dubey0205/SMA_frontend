@@ -43,10 +43,11 @@ import VidyaHiveLogo from '../common/VidyaHiveLogo';
 import PasswordRequirements from '../common/PasswordRequirements';
 import { isPasswordValid } from '../../utils/validation';
 import { theme } from '../../theme/theme';
+import { BRAND } from '../../config/brandColors';
 
-const NAVY = '#0A2E52';
-const BLUE = '#0B5FB0';
-const GOLD = '#F0C24B';
+const NAVY = BRAND.navy;
+const BLUE = BRAND.blue;
+const GOLD = BRAND.goldBright;
 const HERO_GRADIENT = `linear-gradient(160deg, ${NAVY} 0%, ${BLUE} 100%)`;
 
 // Validation schemas for each step

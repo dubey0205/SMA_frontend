@@ -40,14 +40,15 @@ import {
   Legend,
 } from 'recharts';
 import { useAuth } from '../../contexts/AuthContext';
+import { BRAND } from '../../config/brandColors';
 
 // ----- Palette -----
 const PALETTE = {
-  primary: '#0B5FB0',
-  navy: '#0A2E52',
-  gold: '#CA8A04',
-  green: '#16A34A',
-  grey: '#6B7280',
+  primary: BRAND.blue,
+  navy: BRAND.navy,
+  gold: BRAND.gold,
+  green: BRAND.green,
+  grey: BRAND.grey,
 };
 
 // ----- Synchronous mock data (no backend) -----

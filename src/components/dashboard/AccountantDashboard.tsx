@@ -35,14 +35,16 @@ import {
   Legend,
 } from 'recharts';
 import { useAuth } from '../../contexts/AuthContext';
+import { BRAND } from '../../config/brandColors';
+import { formatDate } from '../../utils/format';
 
 // ----- Palette -----
 const COLORS = {
-  primary: '#0B5FB0',
-  navy: '#0A2E52',
-  gold: '#CA8A04',
-  green: '#16A34A',
-  red: '#DC2626',
+  primary: BRAND.blue,
+  navy: BRAND.navy,
+  gold: BRAND.gold,
+  green: BRAND.green,
+  red: BRAND.red,
 };
 
 interface KpiCard {
@@ -118,11 +120,6 @@ const statusColor = (status: RecentPayment['status']): 'success' | 'warning' | '
     default:
       return 'warning';
   }
-};
-
-const formatDate = (value: string) => {
-  const parsed = new Date(value);
-  return Number.isNaN(parsed.getTime()) ? value : parsed.toLocaleDateString();
 };
 
 const AccountantDashboard: React.FC = () => {

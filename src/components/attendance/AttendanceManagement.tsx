@@ -121,7 +121,7 @@ const AttendanceManagement: React.FC = () => {
       email: 'emma.johnson@school.com',
       firstName: 'Emma',
       lastName: 'Johnson',
-      role: 'student' as any,
+      role: UserRole.STUDENT,
       isActive: true,
       createdAt: '2026-01-15T10:00:00Z',
       studentId: 'STU001',
@@ -138,7 +138,7 @@ const AttendanceManagement: React.FC = () => {
       email: 'mike.smith@school.com',
       firstName: 'Mike',
       lastName: 'Smith',
-      role: 'student' as any,
+      role: UserRole.STUDENT,
       isActive: true,
       createdAt: '2026-01-10T10:00:00Z',
       studentId: 'STU002',
@@ -155,7 +155,7 @@ const AttendanceManagement: React.FC = () => {
       email: 'sarah.wilson@school.com',
       firstName: 'Sarah',
       lastName: 'Wilson',
-      role: 'student' as any,
+      role: UserRole.STUDENT,
       isActive: true,
       createdAt: '2026-01-20T10:00:00Z',
       studentId: 'STU003',
@@ -172,7 +172,7 @@ const AttendanceManagement: React.FC = () => {
       email: 'alex.chen@school.com',
       firstName: 'Alex',
       lastName: 'Chen',
-      role: 'student' as any,
+      role: UserRole.STUDENT,
       isActive: true,
       createdAt: '2026-01-18T10:00:00Z',
       studentId: 'STU004',
@@ -189,7 +189,7 @@ const AttendanceManagement: React.FC = () => {
       email: 'lisa.garcia@school.com',
       firstName: 'Lisa',
       lastName: 'Garcia',
-      role: 'student' as any,
+      role: UserRole.STUDENT,
       isActive: true,
       createdAt: '2026-01-22T10:00:00Z',
       studentId: 'STU005',
@@ -207,7 +207,7 @@ const AttendanceManagement: React.FC = () => {
       email: 'student@school.com',
       firstName: 'Emma',
       lastName: 'Student',
-      role: 'student' as any,
+      role: UserRole.STUDENT,
       isActive: true,
       createdAt: '2026-01-15T10:00:00Z',
       studentId: 'STU006',
@@ -431,6 +431,7 @@ const AttendanceManagement: React.FC = () => {
                           </TableCell>
                           <TableCell align="center">
                             <IconButton
+                              aria-label={`Mark ${student.firstName} present`}
                               onClick={() => handleAttendanceChange(student.id, AttendanceStatus.PRESENT)}
                               color={attendanceData[student.id] === AttendanceStatus.PRESENT ? 'success' : 'default'}
                             >
@@ -439,6 +440,7 @@ const AttendanceManagement: React.FC = () => {
                           </TableCell>
                           <TableCell align="center">
                             <IconButton
+                              aria-label={`Mark ${student.firstName} absent`}
                               onClick={() => handleAttendanceChange(student.id, AttendanceStatus.ABSENT)}
                               color={attendanceData[student.id] === AttendanceStatus.ABSENT ? 'error' : 'default'}
                             >
@@ -447,6 +449,7 @@ const AttendanceManagement: React.FC = () => {
                           </TableCell>
                           <TableCell align="center">
                             <IconButton
+                              aria-label={`Mark ${student.firstName} late`}
                               onClick={() => handleAttendanceChange(student.id, AttendanceStatus.LATE)}
                               color={attendanceData[student.id] === AttendanceStatus.LATE ? 'warning' : 'default'}
                             >
@@ -455,6 +458,7 @@ const AttendanceManagement: React.FC = () => {
                           </TableCell>
                           <TableCell align="center">
                             <IconButton
+                              aria-label={`Mark ${student.firstName} excused`}
                               onClick={() => handleAttendanceChange(student.id, AttendanceStatus.EXCUSED)}
                               color={attendanceData[student.id] === AttendanceStatus.EXCUSED ? 'info' : 'default'}
                             >

@@ -45,6 +45,7 @@ import { toast } from 'react-hot-toast';
 import type { Teacher } from '../../types';
 import { UserRole } from '../../types';
 import BulkUploadDialog, { type BulkColumn } from '../common/BulkUploadDialog';
+import { makeInitials } from '../../utils/format';
 
 const TEACHER_BULK_COLUMNS: BulkColumn[] = [
   { key: 'name', label: 'Name', required: true },
@@ -87,8 +88,7 @@ const emptyForm: TeacherForm = {
   isActive: true,
 };
 
-const makeAvatar = (first: string, last: string) =>
-  `${(first[0] || '').toUpperCase()}${(last[0] || '').toUpperCase()}`;
+const makeAvatar = (first: string, last: string) => makeInitials(first, last);
 
 const splitList = (value: string) =>
   value
@@ -703,6 +703,7 @@ const TeacherList: React.FC = () => {
                       <IconButton
                         onClick={(e) => handleMenuClick(e, teacher)}
                         size="small"
+                        aria-label={`Actions for ${teacher.firstName} ${teacher.lastName}`}
                       >
                         <MoreVert />
                       </IconButton>

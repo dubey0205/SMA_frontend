@@ -21,7 +21,6 @@ import {
   School,
   Assessment,
   Payment,
-  Settings,
   ChevronLeft,
   ExpandLess,
   ExpandMore,
@@ -34,17 +33,19 @@ import {
   Logout,
   LibraryBooks,
   Receipt,
-  Security,
-  Badge,
   MenuBook,
   Quiz,
   NotificationsActive,
+  Tune,
 } from '@mui/icons-material';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
+import { useAdminNav } from '../../contexts/AdminNavContext';
+import { ADMIN_NAV_CATALOG } from '../../config/adminNav';
 import { UserRole } from '../../types';
 import { SIDEBAR_WIDTH, HEADER_HEIGHT } from '../../theme/theme';
 import VidyaHiveLogo from '../common/VidyaHiveLogo';
+import AdminNavManager from './AdminNavManager';
 
 interface SidebarProps {
   open: boolean;
@@ -62,11 +63,13 @@ interface NavItem {
 
 const Sidebar: React.FC<SidebarProps> = ({ open, onToggle, variant = 'persistent' }) => {
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
+  const [navManagerOpen, setNavManagerOpen] = useState(false);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const navigate = useNavigate();
   const location = useLocation();
   const { user, logout, hasPermission } = useAuth();
+  const { enabledIds } = useAdminNav();
 
   const handleItemClick = (path: string) => {
     navigate(path);
@@ -85,47 +88,9 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle, variant = 'persistent
     const baseItems: NavItem[] = [{ title: 'Dashboard', path: '/dashboard', icon: <Dashboard /> }];
 
     if (user?.role === UserRole.ADMIN) {
-      return [
-        ...baseItems,
-        {
-          title: 'User Management',
-          path: '/users',
-          icon: <People />,
-          permission: 'manage_users',
-          children: [
-            { title: 'All Users', path: '/users', icon: <People /> },
-            { title: 'Students', path: '/students', icon: <Person /> },
-            { title: 'Teachers', path: '/teachers', icon: <School /> },
-          ],
-        },
-        {
-          title: 'School Management',
-          path: '/school',
-          icon: <School />,
-          children: [
-            { title: 'Classes', path: '/school/classes', icon: <Class /> },
-            { title: 'Subjects', path: '/school/subjects', icon: <Book /> },
-            { title: 'Schedule', path: '/school/schedule', icon: <CalendarToday /> },
-          ],
-        },
-        { title: 'Analytics', path: '/analytics', icon: <Analytics /> },
-        {
-          title: 'Human Resources',
-          path: '/hr',
-          icon: <Badge />,
-          children: [
-            { title: 'HR Dashboard', path: '/hr', icon: <Badge /> },
-            { title: 'Employees', path: '/hr/employees', icon: <People /> },
-          ],
-        },
-        { title: 'Fee Management', path: '/fees', icon: <Receipt /> },
-        { title: 'Library', path: '/library', icon: <LibraryBooks /> },
-        { title: 'Question Papers', path: '/pyq', icon: <MenuBook /> },
-        { title: 'Mock Tests', path: '/mock-tests', icon: <Quiz /> },
-        { title: 'Notifications', path: '/notifications', icon: <NotificationsActive /> },
-        { title: 'Permissions', path: '/permissions', icon: <Security /> },
-        { title: 'System Settings', path: '/settings', icon: <Settings /> },
-      ];
+      // Admin sees Dashboard + only the tabs they've enabled (customizable).
+      const enabled = ADMIN_NAV_CATALOG.filter((entry) => enabledIds.includes(entry.id));
+      return [...baseItems, ...enabled];
     }
 
     if (user?.role === UserRole.PRINCIPAL) {
@@ -142,6 +107,9 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle, variant = 'persistent
       return [
         ...baseItems,
         { title: 'Fee Management', path: '/fees', icon: <Receipt /> },
+        { title: 'Students', path: '/students', icon: <Person /> },
+        { title: 'Question Papers', path: '/pyq', icon: <MenuBook /> },
+        { title: 'Notifications', path: '/notifications', icon: <NotificationsActive /> },
       ];
     }
 
@@ -149,6 +117,9 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle, variant = 'persistent
       return [
         ...baseItems,
         { title: 'Library', path: '/library', icon: <LibraryBooks /> },
+        { title: 'Question Papers', path: '/pyq', icon: <MenuBook /> },
+        { title: 'Students', path: '/students', icon: <Person /> },
+        { title: 'Notifications', path: '/notifications', icon: <NotificationsActive /> },
       ];
     }
 
@@ -261,7 +232,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle, variant = 'persistent
             }}
           >
             <VidyaHiveLogo variant="full" size="medium" color="primary" sx={{ flexGrow: 1 }} />
-            <IconButton onClick={onToggle} size="small">
+            <IconButton onClick={onToggle} size="small" aria-label="Close navigation">
               <ChevronLeft />
             </IconButton>
           </Box>
@@ -288,7 +259,22 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle, variant = 'persistent
       <Divider />
 
       {/* Nav */}
-      <List sx={{ flexGrow: 1, py: 1.5, overflowY: 'auto' }}>{menuItems.map((item) => renderMenuItem(item))}</List>
+      <List sx={{ flexGrow: 1, py: 1.5, overflowY: 'auto' }}>
+        {menuItems.map((item) => renderMenuItem(item))}
+        {user?.role === UserRole.ADMIN && (
+          <ListItem disablePadding sx={{ px: 1.5, py: 0.25, mt: 0.5 }}>
+            <ListItemButton
+              onClick={() => setNavManagerOpen(true)}
+              sx={{ pl: 1.5, py: 0.85, color: 'primary.main', border: '1px dashed', borderColor: 'divider', borderRadius: 1 }}
+            >
+              <ListItemIcon sx={{ color: 'primary.main', '& svg': { fontSize: 20 } }}><Tune /></ListItemIcon>
+              <ListItemText primary="Customize menu" primaryTypographyProps={{ fontSize: '0.875rem', fontWeight: 600 }} />
+            </ListItemButton>
+          </ListItem>
+        )}
+      </List>
+
+      <AdminNavManager open={navManagerOpen} onClose={() => setNavManagerOpen(false)} />
 
       <Divider />
       <List sx={{ py: 1 }}>

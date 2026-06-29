@@ -157,7 +157,7 @@ const ParentDashboard: React.FC = () => {
     },
     {
       title: 'Pending Fees',
-      value: '$100',
+      value: '$500',
       icon: <Payment />,
       color: '#ef4444',
     },

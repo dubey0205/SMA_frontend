@@ -29,9 +29,10 @@ import {
   ClassOutlined,
 } from '@mui/icons-material';
 import { toast } from 'react-hot-toast';
+import { BRAND } from '../../config/brandColors';
 
-const PRIMARY = '#0B5FB0';
-const NAVY = '#0A2E52';
+const PRIMARY = BRAND.blue;
+const NAVY = BRAND.navy;
 
 interface ClassRow {
   id: number;

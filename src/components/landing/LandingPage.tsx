@@ -55,6 +55,7 @@ import VidyaHiveLogo from '../common/VidyaHiveLogo';
 import ScrollToTopButton from '../common/ScrollToTopButton';
 import { useAuth } from '../../contexts/AuthContext';
 import { theme } from '../../theme/theme';
+import { BRAND } from '../../config/brandColors';
 
 /** Maps a selected demo role to one of the seeded demo accounts. */
 const ROLE_TO_DEMO_EMAIL: Record<string, string> = {
@@ -70,10 +71,10 @@ const ROLE_TO_DEMO_EMAIL: Record<string, string> = {
 };
 
 // Brand tokens
-const NAVY = '#0A2E52';
-const BLUE = '#0B5FB0';
-const GOLD = '#F0C24B';
-const GOLD_DEEP = '#CA8A04';
+const NAVY = BRAND.navy;
+const BLUE = BRAND.blue;
+const GOLD = BRAND.goldBright;
+const GOLD_DEEP = BRAND.gold;
 const HERO_GRADIENT = `linear-gradient(135deg, ${NAVY} 0%, ${BLUE} 100%)`;
 
 /** Subtle honeycomb motif used behind dark brand bands. */

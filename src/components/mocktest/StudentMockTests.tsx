@@ -39,11 +39,12 @@ import { toast } from 'react-hot-toast';
 import { useMockTests } from '../../contexts/MockTestContext';
 import type { MockTest, MockResult } from '../../contexts/MockTestContext';
 import { useAuth } from '../../contexts/AuthContext';
+import { BRAND } from '../../config/brandColors';
 
-const PRIMARY = '#0B5FB0';
-const NAVY = '#0A2E52';
-const GREEN = '#16A34A';
-const RED = '#DC2626';
+const PRIMARY = BRAND.blue;
+const NAVY = BRAND.navy;
+const GREEN = BRAND.green;
+const RED = BRAND.red;
 
 const formatTime = (seconds: number) => {
   const m = Math.floor(seconds / 60);

@@ -32,10 +32,11 @@ import {
   EventNote,
 } from '@mui/icons-material';
 import { toast } from 'react-hot-toast';
+import { BRAND } from '../../config/brandColors';
 
-const PRIMARY = '#0B5FB0';
-const NAVY = '#0A2E52';
-const GOLD = '#CA8A04';
+const PRIMARY = BRAND.blue;
+const NAVY = BRAND.navy;
+const GOLD = BRAND.gold;
 
 const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
 

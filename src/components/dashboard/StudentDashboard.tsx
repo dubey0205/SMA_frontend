@@ -50,6 +50,7 @@ import { useNavigate } from 'react-router-dom';
 import { useCertificates } from '../../contexts/CertificateContext';
 import { useAuth } from '../../contexts/AuthContext';
 import { CertificateStatus, type Certificate } from '../../types';
+import { formatDate } from '../../utils/format';
 
 const StudentDashboard: React.FC = () => {
   const { certificates } = useCertificates();
@@ -139,19 +140,6 @@ const StudentDashboard: React.FC = () => {
     { status: 'Absent', count: 9, color: '#ef4444' },
     { status: 'Late', count: 9, color: '#3B82F6' },
   ];
-
-  const formatDate = (value?: string) => {
-    if (!value) return '—';
-    try {
-      const date = new Date(value);
-      if (Number.isNaN(date.getTime())) {
-        return value;
-      }
-      return date.toLocaleDateString();
-    } catch {
-      return value;
-    }
-  };
 
   const studentCertificates = useMemo(() => {
     if (!user) return [];

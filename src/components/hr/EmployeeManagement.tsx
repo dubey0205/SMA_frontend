@@ -46,9 +46,11 @@ import {
 } from '@mui/icons-material';
 import type { SelectChangeEvent } from '@mui/material';
 import { toast } from 'react-hot-toast';
+import TabPanel from '../common/TabPanel';
+import { BRAND } from '../../config/brandColors';
 
-const PRIMARY = '#0B5FB0';
-const GREEN = '#16A34A';
+const PRIMARY = BRAND.blue;
+const GREEN = BRAND.green;
 
 type EmployeeType = 'Teacher' | 'Staff';
 type EmployeeStatus = 'Active' | 'Inactive';
@@ -107,27 +109,6 @@ interface DocumentRow {
   document: string;
   type: string;
   uploadedOn: string;
-}
-
-interface TabPanelProps {
-  children?: React.ReactNode;
-  index: number;
-  value: number;
-}
-
-function TabPanel(props: TabPanelProps) {
-  const { children, value, index, ...other } = props;
-  return (
-    <div
-      role="tabpanel"
-      hidden={value !== index}
-      id={`hr-tabpanel-${index}`}
-      aria-labelledby={`hr-tab-${index}`}
-      {...other}
-    >
-      {value === index && <Box sx={{ pt: 3 }}>{children}</Box>}
-    </div>
-  );
 }
 
 const EmptyState: React.FC<{ message: string }> = ({ message }) => (

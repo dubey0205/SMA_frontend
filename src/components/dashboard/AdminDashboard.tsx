@@ -60,6 +60,7 @@ import { getQuickActionIcon } from '../../config/quickActions';
 import QuickActionsManager from '../common/QuickActionsManager';
 import { CertificateStatus } from '../../types';
 import type { Certificate } from '../../types';
+import { BRAND } from '../../config/brandColors';
 
 const AdminDashboard: React.FC = () => {
   const { certificates, approveCertificate, rejectCertificate } = useCertificates();
@@ -134,14 +135,14 @@ const AdminDashboard: React.FC = () => {
       { name: 'A', value: Math.round(students * 0.35), color: '#1E40AF' },
       { name: 'B+', value: Math.round(students * 0.20), color: '#3B82F6' },
       { name: 'B', value: Math.round(students * 0.15), color: '#60A5FA' },
-      { name: 'C', value: Math.round(students * 0.05), color: '#6B7280' },
+      { name: 'C', value: Math.round(students * 0.05), color: BRAND.grey },
     ];
 
     const cards = [
       { title: 'Total Students', value: students.toLocaleString(), change: '+12%', changeType: 'increase', icon: <People />, color: '#1E40AF' },
       { title: filterTeacher !== 'All Teachers' ? 'Selected Teacher' : 'Total Teachers', value: teachers.toLocaleString(), change: '+5%', changeType: 'increase', icon: <School />, color: '#3B82F6' },
       { title: 'Attendance Rate', value: `${avgAttendance}%`, change: '+2.1%', changeType: 'increase', icon: <Assessment />, color: '#60A5FA' },
-      { title: 'Fee Collection', value: `$${totalCollected.toLocaleString()}`, change: '+8.5%', changeType: 'increase', icon: <Payment />, color: '#6B7280' },
+      { title: 'Fee Collection', value: `$${totalCollected.toLocaleString()}`, change: '+8.5%', changeType: 'increase', icon: <Payment />, color: BRAND.grey },
     ];
 
     return { attendanceData: attendance, feeCollectionData: fee, gradeDistribution: grades, statsCards: cards };
@@ -408,7 +409,7 @@ const AdminDashboard: React.FC = () => {
                       px: 1,
                       py: 0.25,
                       borderRadius: 1.5,
-                      bgcolor: card.changeType === 'increase' ? alpha('#16A34A', 0.1) : alpha('#DC2626', 0.1),
+                      bgcolor: card.changeType === 'increase' ? alpha(BRAND.green, 0.1) : alpha(BRAND.red, 0.1),
                       color: card.changeType === 'increase' ? 'success.main' : 'error.main',
                     }}
                   >

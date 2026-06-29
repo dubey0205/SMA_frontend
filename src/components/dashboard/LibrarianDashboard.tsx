@@ -33,13 +33,14 @@ import {
   Cell,
 } from 'recharts';
 import { useAuth } from '../../contexts/AuthContext';
+import { BRAND } from '../../config/brandColors';
 
 const COLORS = {
-  primary: '#0B5FB0',
-  dark: '#0A2E52',
-  gold: '#CA8A04',
-  green: '#16A34A',
-  red: '#DC2626',
+  primary: BRAND.blue,
+  dark: BRAND.navy,
+  gold: BRAND.gold,
+  green: BRAND.green,
+  red: BRAND.red,
 };
 
 interface KpiCard {

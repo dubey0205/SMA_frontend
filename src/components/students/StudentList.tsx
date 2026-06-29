@@ -47,6 +47,7 @@ import { toast } from 'react-hot-toast';
 import type { Student } from '../../types';
 import { UserRole } from '../../types';
 import BulkUploadDialog, { type BulkColumn } from '../common/BulkUploadDialog';
+import { makeInitials } from '../../utils/format';
 
 const STUDENT_BULK_COLUMNS: BulkColumn[] = [
   { key: 'name', label: 'Name', required: true },
@@ -93,8 +94,7 @@ const emptyForm: StudentForm = {
   dateOfBirth: '',
 };
 
-const makeAvatar = (first: string, last: string) =>
-  `${(first[0] || '').toUpperCase()}${(last[0] || '').toUpperCase()}`;
+const makeAvatar = (first: string, last: string) => makeInitials(first, last);
 
 const StudentList: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -718,6 +718,7 @@ const StudentList: React.FC = () => {
                       <IconButton
                         onClick={(e) => handleMenuClick(e, student)}
                         size="small"
+                        aria-label={`Actions for ${student.firstName} ${student.lastName}`}
                       >
                         <MoreVert />
                       </IconButton>

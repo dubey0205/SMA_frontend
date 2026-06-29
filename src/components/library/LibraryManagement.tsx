@@ -28,13 +28,15 @@ import {
 } from '@mui/material';
 import { Add, Edit, Delete, Search } from '@mui/icons-material';
 import { toast } from 'react-hot-toast';
+import TabPanel from '../common/TabPanel';
+import { BRAND } from '../../config/brandColors';
 
 const COLORS = {
-  primary: '#0B5FB0',
-  dark: '#0A2E52',
-  gold: '#CA8A04',
-  green: '#16A34A',
-  red: '#DC2626',
+  primary: BRAND.blue,
+  dark: BRAND.navy,
+  gold: BRAND.gold,
+  green: BRAND.green,
+  red: BRAND.red,
 };
 
 const CATEGORIES = ['Science', 'Maths', 'Literature', 'History', 'Reference'] as const;
@@ -66,21 +68,6 @@ interface Fine {
   daysOverdue: number;
   amount: number;
   status: 'Paid' | 'Unpaid';
-}
-
-interface TabPanelProps {
-  children?: React.ReactNode;
-  index: number;
-  value: number;
-}
-
-function TabPanel(props: TabPanelProps) {
-  const { children, value, index, ...other } = props;
-  return (
-    <div role="tabpanel" hidden={value !== index} {...other}>
-      {value === index && <Box sx={{ pt: 3 }}>{children}</Box>}
-    </div>
-  );
 }
 
 const initialBooks: Book[] = [

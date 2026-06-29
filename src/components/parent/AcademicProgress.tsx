@@ -40,13 +40,14 @@ import {
   Bar,
   Legend,
 } from 'recharts';
+import { BRAND } from '../../config/brandColors';
 
 // Brand palette
-const BLUE = '#0B5FB0';
-const NAVY = '#0A2E52';
-const GOLD = '#CA8A04';
-const GREEN = '#16A34A';
-const RED = '#DC2626';
+const BLUE = BRAND.blue;
+const NAVY = BRAND.navy;
+const GOLD = BRAND.gold;
+const GREEN = BRAND.green;
+const RED = BRAND.red;
 
 type Trend = 'up' | 'down';
 

@@ -38,12 +38,13 @@ import {
   ResponsiveContainer,
 } from 'recharts';
 import { useAuth } from '../../contexts/AuthContext';
+import { BRAND } from '../../config/brandColors';
 
-const PRIMARY = '#0B5FB0';
-const DARK = '#0A2E52';
-const GOLD = '#CA8A04';
-const GREEN = '#16A34A';
-const RED = '#DC2626';
+const PRIMARY = BRAND.blue;
+const DARK = BRAND.navy;
+const GOLD = BRAND.gold;
+const GREEN = BRAND.green;
+const RED = BRAND.red;
 
 interface KpiCard {
   title: string;

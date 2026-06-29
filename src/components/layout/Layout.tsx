@@ -41,7 +41,11 @@ const LayoutContent: React.FC<LayoutProps> = ({ children }) => {
           minHeight: '100vh',
           width: '100%',
           minWidth: 0,
-          ml: { xs: 0, md: sidebarOpen ? `${SIDEBAR_WIDTH}px` : 0 },
+          // The persistent Drawer already reserves SIDEBAR_WIDTH in the flex row.
+          // So main needs NO left margin when open; when closed (drawer slid out)
+          // a negative margin reclaims that reserved space. (Adding a positive
+          // margin here as well caused a full sidebar-width empty gap.)
+          ml: { xs: 0, md: sidebarOpen ? 0 : `-${SIDEBAR_WIDTH}px` },
           transition: muiTheme.transitions.create('margin', {
             easing: muiTheme.transitions.easing.sharp,
             duration: muiTheme.transitions.duration.leavingScreen,

@@ -90,7 +90,7 @@ const ChildrenManagement: React.FC = () => {
         ];
         
         setChildren(mockChildren);
-      } catch (err) {
+      } catch {
         setError('Failed to load children information');
       } finally {
         setLoading(false);
@@ -205,7 +205,7 @@ const ChildrenManagement: React.FC = () => {
                         <Chip
                           label={child.attendance >= 90 ? 'Excellent' : child.attendance >= 80 ? 'Good' : 'Needs Improvement'}
                           size="small"
-                          color={getAttendanceColor(child.attendance) as any}
+                          color={getAttendanceColor(child.attendance)}
                           sx={{ mt: 1 }}
                         />
                       </Box>
@@ -219,7 +219,7 @@ const ChildrenManagement: React.FC = () => {
                         <Chip
                           label={child.averageGrade.charAt(0) === 'A' ? 'Excellent' : child.averageGrade.charAt(0) === 'B' ? 'Good' : 'Average'}
                           size="small"
-                          color={getGradeColor(child.averageGrade) as any}
+                          color={getGradeColor(child.averageGrade)}
                           sx={{ mt: 1 }}
                         />
                       </Box>

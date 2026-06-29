@@ -1,6 +1,7 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
 import type { SxProps, Theme } from '@mui/material/styles';
+import { BRAND } from '../../config/brandColors';
 
 interface VidyaHiveLogoProps {
   size?: 'small' | 'medium' | 'large';
@@ -17,10 +18,10 @@ const SIZES = {
 } as const;
 
 // Brand colours
-const BLUE = '#0B5FB0';
-const BLUE_DARK = '#08487F';
-const GOLD = '#CA8A04'; // readable gold for wordmark on light surfaces
-const GOLD_BRIGHT = '#F0C24B'; // vivid gold for the mark on the blue hexagon
+const BLUE = BRAND.blue;
+const BLUE_DARK = BRAND.blueDark;
+const GOLD = BRAND.gold; // readable gold for wordmark on light surfaces
+const GOLD_BRIGHT = BRAND.goldBright; // vivid gold for the mark on the blue hexagon
 const SLATE = '#0F172A';
 
 // Pointy-top hexagon — reads as a honeycomb cell. Rounded corners are faked by

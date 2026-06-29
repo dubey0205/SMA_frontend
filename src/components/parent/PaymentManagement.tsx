@@ -182,7 +182,7 @@ const PaymentManagement: React.FC = () => {
         ];
         
         setChildrenPayments(mockData);
-      } catch (err) {
+      } catch {
         setError('Failed to load payment information');
       } finally {
         setLoading(false);
@@ -347,7 +347,7 @@ const PaymentManagement: React.FC = () => {
                         <Chip
                           icon={getStatusIcon(fee.status)}
                           label={fee.status.charAt(0).toUpperCase() + fee.status.slice(1)}
-                          color={getStatusColor(fee.status) as any}
+                          color={getStatusColor(fee.status)}
                           size="small"
                         />
                       </TableCell>

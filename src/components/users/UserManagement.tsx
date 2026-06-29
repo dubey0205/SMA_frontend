@@ -41,6 +41,7 @@ import {
   CalendarToday,
 } from '@mui/icons-material';
 import { UserRole } from '../../types';
+import TabPanel from '../common/TabPanel';
 
 interface User {
   id: string;
@@ -51,28 +52,6 @@ interface User {
   phone?: string;
   isActive: boolean;
   createdAt: string;
-}
-
-interface TabPanelProps {
-  children?: React.ReactNode;
-  index: number;
-  value: number;
-}
-
-function TabPanel(props: TabPanelProps) {
-  const { children, value, index, ...other } = props;
-
-  return (
-    <div
-      role="tabpanel"
-      hidden={value !== index}
-      id={`user-tabpanel-${index}`}
-      aria-labelledby={`user-tab-${index}`}
-      {...other}
-    >
-      {value === index && <Box sx={{ p: 3 }}>{children}</Box>}
-    </div>
-  );
 }
 
 // Helper functions
@@ -291,16 +270,16 @@ const UserManagement: React.FC = () => {
           </Box>
 
           {/* Tab Panels */}
-          <TabPanel value={tabValue} index={0}>
+          <TabPanel value={tabValue} index={0} pt={3}>
             <UserTable users={filteredUsers} onEdit={handleEditUser} onDelete={handleDeleteUser} />
           </TabPanel>
-          <TabPanel value={tabValue} index={1}>
+          <TabPanel value={tabValue} index={1} pt={3}>
             <UserTable users={getUsersByRole(UserRole.TEACHER)} onEdit={handleEditUser} onDelete={handleDeleteUser} />
           </TabPanel>
-          <TabPanel value={tabValue} index={2}>
+          <TabPanel value={tabValue} index={2} pt={3}>
             <UserTable users={getUsersByRole(UserRole.STUDENT)} onEdit={handleEditUser} onDelete={handleDeleteUser} />
           </TabPanel>
-          <TabPanel value={tabValue} index={3}>
+          <TabPanel value={tabValue} index={3} pt={3}>
             <UserTable users={getUsersByRole(UserRole.PARENT)} onEdit={handleEditUser} onDelete={handleDeleteUser} />
           </TabPanel>
         </CardContent>

@@ -577,6 +577,7 @@ const ClassList: React.FC = () => {
                       <IconButton
                         onClick={(e) => handleMenuClick(e, cls)}
                         size="small"
+                        aria-label={`Actions for ${cls.name}`}
                       >
                         <MoreVert />
                       </IconButton>
