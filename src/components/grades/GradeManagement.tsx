@@ -125,7 +125,7 @@ const GradeManagement: React.FC = () => {
     },
   ];
 
-  const grades: Grade[] = [
+  const [grades, setGrades] = useState<Grade[]>([
     {
       id: '1',
       studentId: '1',
@@ -211,7 +211,7 @@ const GradeManagement: React.FC = () => {
       score: 82,
       date: '2026-01-08',
     },
-  ];
+  ]);
 
   const filteredGrades = grades.filter(grade => {
     // If user is a student, only show their own grades
@@ -247,20 +247,70 @@ const GradeManagement: React.FC = () => {
     }
   };
 
+  // Derive a letter grade from a percentage (used when saving).
+  const letterFromPercentage = (pct: number): string => {
+    if (pct >= 90) return 'A+';
+    if (pct >= 85) return 'A';
+    if (pct >= 80) return 'A-';
+    if (pct >= 75) return 'B+';
+    if (pct >= 70) return 'B';
+    if (pct >= 60) return 'C';
+    return 'F';
+  };
+
   const handleAddGrade = () => {
-    setEditingGrade(null);
+    // Seed an empty, editable draft so the Add dialog fields work.
+    setEditingGrade({
+      id: '',
+      studentId: '',
+      studentName: '',
+      subject: '',
+      assignment: '',
+      grade: '',
+      percentage: 0,
+      maxScore: 100,
+      score: 0,
+      date: new Date().toISOString().slice(0, 10),
+    });
     setOpenDialog(true);
   };
 
   const handleEditGrade = (grade: Grade) => {
-    setEditingGrade(grade);
+    setEditingGrade({ ...grade });
     setOpenDialog(true);
   };
 
-  const handleSaveGrade = (_gradeData: Partial<Grade>) => {
-    // Persisted in-memory for the demo.
+  // A draft is valid once a student, subject and a score within [0, maxScore] are set.
+  const isGradeValid = (g: Grade | null): g is Grade =>
+    !!g && !!g.studentId && !!g.subject && g.maxScore > 0 && g.score >= 0 && g.score <= g.maxScore;
+
+  const handleSaveGrade = (gradeData: Grade | null) => {
+    if (!isGradeValid(gradeData)) {
+      setSnackbar({ open: true, message: 'Please fill student, subject and a valid score.', severity: 'error' });
+      return;
+    }
+    const percentage = Math.round((gradeData.score / gradeData.maxScore) * 100);
+    const studentName =
+      students.find((s) => s.id === gradeData.studentId)
+        ? `${students.find((s) => s.id === gradeData.studentId)!.firstName} ${students.find((s) => s.id === gradeData.studentId)!.lastName}`
+        : gradeData.studentName;
+    const resolved: Grade = {
+      ...gradeData,
+      studentName,
+      percentage,
+      grade: letterFromPercentage(percentage),
+    };
+
+    setGrades((prev) => {
+      const exists = resolved.id && prev.some((g) => g.id === resolved.id);
+      if (exists) {
+        return prev.map((g) => (g.id === resolved.id ? resolved : g));
+      }
+      return [{ ...resolved, id: `grade-${Date.now()}` }, ...prev];
+    });
     setSnackbar({ open: true, message: 'Grade saved successfully', severity: 'success' });
     setOpenDialog(false);
+    setEditingGrade(null);
   };
 
   const handleDialogClose = () => {
@@ -480,7 +530,7 @@ const GradeManagement: React.FC = () => {
       {/* Add/Edit Grade Dialog */}
       <Dialog open={openDialog} onClose={handleDialogClose} maxWidth="sm" fullWidth>
         <DialogTitle>
-          {editingGrade ? 'Edit Grade' : 'Add New Grade'}
+          {editingGrade?.id ? 'Edit Grade' : 'Add New Grade'}
         </DialogTitle>
         <DialogContent>
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mt: 2 }}>
@@ -547,7 +597,8 @@ const GradeManagement: React.FC = () => {
           <Button
             variant="contained"
             startIcon={<Save />}
-            onClick={() => handleSaveGrade(editingGrade || {})}
+            disabled={!isGradeValid(editingGrade)}
+            onClick={() => handleSaveGrade(editingGrade)}
           >
             Save
           </Button>

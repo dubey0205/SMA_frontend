@@ -65,7 +65,8 @@ interface AttendanceSummary {
 
 const AttendanceView: React.FC = () => {
   const [selectedChild, setSelectedChild] = useState('all');
-  const [selectedMonth, setSelectedMonth] = useState(new Date().toISOString().slice(0, 7));
+  // Default to the month the mock records live in so the table isn't empty on load.
+  const [selectedMonth, setSelectedMonth] = useState('2026-01');
   const [openDetailDialog, setOpenDetailDialog] = useState(false);
   const [selectedRecord, setSelectedRecord] = useState<ChildAttendance | null>(null);
 
@@ -257,9 +258,9 @@ const AttendanceView: React.FC = () => {
                 label="Select Month"
                 onChange={(e) => setSelectedMonth(e.target.value)}
               >
-                <MenuItem value="2024-01">January 2024</MenuItem>
-                <MenuItem value="2024-02">February 2024</MenuItem>
-                <MenuItem value="2024-03">March 2024</MenuItem>
+                <MenuItem value="2026-01">January 2026</MenuItem>
+                <MenuItem value="2025-12">December 2025</MenuItem>
+                <MenuItem value="2025-11">November 2025</MenuItem>
               </Select>
             </FormControl>
           </Box>

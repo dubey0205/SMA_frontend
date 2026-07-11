@@ -43,6 +43,8 @@ import VidyaHiveLogo from '../common/VidyaHiveLogo';
 import PasswordRequirements from '../common/PasswordRequirements';
 import { isPasswordValid } from '../../utils/validation';
 import { theme } from '../../theme/theme';
+import { useAuth } from '../../contexts/AuthContext';
+import { UserRole } from '../../types';
 import { BRAND } from '../../config/brandColors';
 
 const NAVY = BRAND.navy;
@@ -102,6 +104,7 @@ const OnboardingFormInner: React.FC = () => {
   const [demoRequestSuccess, setDemoRequestSuccess] = useState(false);
   const [verified, setVerified] = useState(false);
   const navigate = useNavigate();
+  const { register } = useAuth();
 
   const schoolCodeForm = useForm<SchoolCodeData>({ resolver: yupResolver(schoolCodeSchema) });
   const schoolForm = useForm<SchoolData>({ resolver: yupResolver(schoolSchema) });
@@ -137,6 +140,21 @@ const OnboardingFormInner: React.FC = () => {
     try {
       await new Promise((resolve) => setTimeout(resolve, 1500));
       if (data.otp === '123456') {
+        // Create the school-admin account so the credentials just entered can
+        // actually be used to log in (previously the wizard discarded them).
+        const admin = adminForm.getValues();
+        const result = await register({
+          email: admin.email,
+          password: admin.password,
+          firstName: admin.firstName,
+          lastName: admin.lastName,
+          role: UserRole.ADMIN,
+          phone: admin.phone,
+        });
+        if (!result.success) {
+          setError(result.error || 'Could not create your account. Please try again.');
+          return;
+        }
         setOtpDialogOpen(false);
         otpForm.reset();
         setVerified(true); // mark verification complete
@@ -268,10 +286,10 @@ const OnboardingFormInner: React.FC = () => {
       <CheckCircle sx={{ fontSize: 72, color: 'success.main', mb: 2 }} />
       <Typography variant="h4" gutterBottom>Setup complete!</Typography>
       <Typography variant="body1" sx={{ mb: 4, maxWidth: 420, mx: 'auto' }}>
-        Your school has been registered successfully. Log in to access your dashboard.
+        Your school has been registered and your admin account is ready. You're signed in — head to your dashboard to get started.
       </Typography>
-      <Button variant="contained" size="large" onClick={() => navigate('/login')} endIcon={<ArrowForward />}>
-        Go to Login
+      <Button variant="contained" size="large" onClick={() => navigate('/dashboard')} endIcon={<ArrowForward />}>
+        Go to Dashboard
       </Button>
     </Box>
   );

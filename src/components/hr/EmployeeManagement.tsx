@@ -228,6 +228,9 @@ const EmployeeManagement: React.FC = () => {
 
   // Documents state
   const [documents, setDocuments] = useState<DocumentRow[]>(initialDocuments);
+  const [uploadOpen, setUploadOpen] = useState(false);
+  const emptyUpload = { employee: '', document: '', type: 'General', fileName: '' };
+  const [uploadForm, setUploadForm] = useState(emptyUpload);
 
   const handleTabChange = (_event: React.SyntheticEvent, newValue: number) => {
     setTabValue(newValue);
@@ -308,15 +311,36 @@ const EmployeeManagement: React.FC = () => {
   };
 
   // ---- Documents ----
-  const handleUploadDocument = () => {
+  const handleOpenUpload = () => {
+    setUploadForm(emptyUpload);
+    setUploadOpen(true);
+  };
+
+  const handleUploadFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    // Prefill the document title from the file name if the user hasn't typed one.
+    setUploadForm((prev) => ({
+      ...prev,
+      fileName: file.name,
+      document: prev.document || file.name.replace(/\.[^.]+$/, ''),
+    }));
+  };
+
+  const handleUploadSubmit = () => {
+    if (!uploadForm.employee || !uploadForm.document.trim() || !uploadForm.fileName) {
+      toast.error('Select an employee, choose a file and give the document a name.');
+      return;
+    }
     const newDoc: DocumentRow = {
       id: Date.now().toString(),
-      employee: 'New Employee',
-      document: 'Uploaded Document',
-      type: 'General',
+      employee: uploadForm.employee,
+      document: uploadForm.document.trim(),
+      type: uploadForm.type,
       uploadedOn: new Date().toISOString().split('T')[0],
     };
-    setDocuments((prev) => [...prev, newDoc]);
+    setDocuments((prev) => [newDoc, ...prev]);
+    setUploadOpen(false);
     toast.success('Document uploaded successfully');
   };
 
@@ -663,7 +687,7 @@ const EmployeeManagement: React.FC = () => {
               <Typography variant="h6" fontWeight="bold">
                 Employee Documents
               </Typography>
-              <Button variant="contained" startIcon={<Upload />} onClick={handleUploadDocument}>
+              <Button variant="contained" startIcon={<Upload />} onClick={handleOpenUpload}>
                 Upload Document
               </Button>
             </Box>
@@ -698,6 +722,53 @@ const EmployeeManagement: React.FC = () => {
           </TabPanel>
         </CardContent>
       </Card>
+
+      {/* Upload Document Dialog */}
+      <Dialog open={uploadOpen} onClose={() => setUploadOpen(false)} maxWidth="sm" fullWidth>
+        <DialogTitle>Upload Employee Document</DialogTitle>
+        <DialogContent dividers>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, pt: 1 }}>
+            <FormControl fullWidth>
+              <InputLabel>Employee</InputLabel>
+              <Select
+                label="Employee"
+                value={uploadForm.employee}
+                onChange={(e) => setUploadForm((prev) => ({ ...prev, employee: e.target.value }))}
+              >
+                {employees.map((emp) => (
+                  <MenuItem key={emp.id} value={emp.name}>{emp.name}</MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+            <TextField
+              fullWidth
+              label="Document Name"
+              value={uploadForm.document}
+              onChange={(e) => setUploadForm((prev) => ({ ...prev, document: e.target.value }))}
+            />
+            <FormControl fullWidth>
+              <InputLabel>Type</InputLabel>
+              <Select
+                label="Type"
+                value={uploadForm.type}
+                onChange={(e) => setUploadForm((prev) => ({ ...prev, type: e.target.value }))}
+              >
+                {['General', 'ID Proof', 'Contract', 'Certificate', 'Payslip', 'Offer Letter'].map((t) => (
+                  <MenuItem key={t} value={t}>{t}</MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+            <Button component="label" variant="outlined" startIcon={<Upload />}>
+              {uploadForm.fileName || 'Choose file'}
+              <input type="file" hidden onChange={handleUploadFile} />
+            </Button>
+          </Box>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setUploadOpen(false)}>Cancel</Button>
+          <Button variant="contained" onClick={handleUploadSubmit}>Upload</Button>
+        </DialogActions>
+      </Dialog>
 
       {/* Add/Edit Employee Dialog */}
       <Dialog open={dialogOpen} onClose={() => setDialogOpen(false)} maxWidth="sm" fullWidth>

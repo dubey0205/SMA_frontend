@@ -33,6 +33,7 @@ import {
   Save,
   History,
 } from '@mui/icons-material';
+import toast from 'react-hot-toast';
 import { useAuth } from '../../contexts/AuthContext';
 import { UserRole } from '../../types';
 import type { Student } from '../../types';
@@ -45,6 +46,9 @@ const AttendanceManagement: React.FC = () => {
   const [attendanceData, setAttendanceData] = useState<Record<string, AttendanceStatus>>({});
   const [openHistoryDialog, setOpenHistoryDialog] = useState(false);
   const [saving, setSaving] = useState(false);
+  // Saved snapshots keyed by "class|date" so marked attendance survives saving
+  // and the "last saved" state is visible (in-memory store for the demo).
+  const [savedAttendance, setSavedAttendance] = useState<Record<string, Record<string, AttendanceStatus>>>({});
 
   // Check if current user is a student
   const isStudent = user?.role === UserRole.STUDENT;
@@ -243,13 +247,23 @@ const AttendanceManagement: React.FC = () => {
   };
 
   const handleSaveAttendance = async () => {
+    const markedCount = Object.keys(attendanceData).length;
     setSaving(true);
     // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 1000));
+    // Persist the snapshot (keyed by class + date) instead of discarding it, and
+    // keep the marks on screen so the save clearly succeeded.
+    setSavedAttendance(prev => ({
+      ...prev,
+      [`${selectedClass}|${selectedDate}`]: { ...attendanceData },
+    }));
     setSaving(false);
-    // Reset attendance data
-    setAttendanceData({});
+    toast.success(`Attendance saved for ${markedCount} student${markedCount === 1 ? '' : 's'} on ${selectedDate}.`);
   };
+
+  const isCurrentSheetSaved =
+    Object.keys(attendanceData).length > 0 &&
+    JSON.stringify(savedAttendance[`${selectedClass}|${selectedDate}`] ?? {}) === JSON.stringify(attendanceData);
 
   const getAttendanceColor = (status: AttendanceStatus) => {
     switch (status) {
@@ -540,17 +554,23 @@ const AttendanceManagement: React.FC = () => {
 
           {/* Save Button - Only for teachers */}
           {!isStudent && (
-            <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+            <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1 }}>
               <Button
                 variant="contained"
                 size="large"
-                startIcon={<Save />}
+                startIcon={isCurrentSheetSaved ? <CheckCircle /> : <Save />}
+                color={isCurrentSheetSaved ? 'success' : 'primary'}
                 onClick={handleSaveAttendance}
                 disabled={saving || Object.keys(attendanceData).length === 0}
                 sx={{ px: 4, py: 1.5 }}
               >
-                {saving ? 'Saving...' : 'Save Attendance'}
+                {saving ? 'Saving...' : isCurrentSheetSaved ? 'Saved ✓ — Save Again' : 'Save Attendance'}
               </Button>
+              {isCurrentSheetSaved && (
+                <Typography variant="caption" color="success.main">
+                  Attendance recorded for {selectedDate}.
+                </Typography>
+              )}
             </Box>
           )}
         </>

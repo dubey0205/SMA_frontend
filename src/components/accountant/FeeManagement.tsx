@@ -38,6 +38,8 @@ import { toast } from 'react-hot-toast';
 import TabPanel from '../common/TabPanel';
 import { BRAND } from '../../config/brandColors';
 import { formatDate, formatINR } from '../../utils/format';
+import { useFees } from '../../contexts/FeeContext';
+import type { FeeStatus } from '../../contexts/FeeContext';
 
 // ----- Palette -----
 const COLORS = {
@@ -47,29 +49,6 @@ const COLORS = {
   green: BRAND.green,
   red: BRAND.red,
 };
-
-type FeeStatus = 'pending' | 'paid' | 'overdue';
-
-interface FeeRecord {
-  id: string;
-  student: string;
-  className: string;
-  section: string;
-  feeType: string;
-  amountDue: number;
-  dueDate: string;
-  status: FeeStatus;
-  parentContact: string;
-}
-
-interface PaymentRecord {
-  id: string;
-  receiptNo: string;
-  student: string;
-  amount: number;
-  method: string;
-  date: string;
-}
 
 const statusColor = (status: FeeStatus): 'success' | 'warning' | 'error' => {
   switch (status) {
@@ -83,24 +62,6 @@ const statusColor = (status: FeeStatus): 'success' | 'warning' | 'error' => {
       return 'warning';
   }
 };
-
-const initialFees: FeeRecord[] = [
-  { id: '1', student: 'Emma Johnson', className: 'Grade 10', section: 'A', feeType: 'Tuition', amountDue: 1500, dueDate: '2026-07-05', status: 'pending', parentContact: '+91 98765 43210' },
-  { id: '2', student: 'Liam Smith', className: 'Grade 9', section: 'B', feeType: 'Transport', amountDue: 400, dueDate: '2026-06-10', status: 'overdue', parentContact: '+91 91234 56780' },
-  { id: '3', student: 'Olivia Brown', className: 'Grade 11', section: 'A', feeType: 'Lab', amountDue: 600, dueDate: '2026-07-12', status: 'pending', parentContact: '+91 87654 32109' },
-  { id: '4', student: 'Noah Davis', className: 'Grade 8', section: 'C', feeType: 'Library', amountDue: 200, dueDate: '2026-06-01', status: 'paid', parentContact: '+91 76543 21098' },
-  { id: '5', student: 'Ava Wilson', className: 'Grade 12', section: 'A', feeType: 'Tuition', amountDue: 2000, dueDate: '2026-07-15', status: 'pending', parentContact: '+91 99887 76655' },
-  { id: '6', student: 'Sophia Miller', className: 'Grade 7', section: 'B', feeType: 'Misc', amountDue: 150, dueDate: '2026-06-08', status: 'overdue', parentContact: '+91 70123 45678' },
-  { id: '7', student: 'Mason Garcia', className: 'Grade 10', section: 'B', feeType: 'Tuition', amountDue: 1500, dueDate: '2026-05-30', status: 'paid', parentContact: '+91 88990 11223' },
-];
-
-const recentPayments: PaymentRecord[] = [
-  { id: '1', receiptNo: 'RCPT-1001', student: 'Noah Davis', amount: 200, method: 'Card', date: '2026-06-01' },
-  { id: '2', receiptNo: 'RCPT-1002', student: 'Mason Garcia', amount: 1500, method: 'Bank Transfer', date: '2026-05-30' },
-  { id: '3', receiptNo: 'RCPT-1003', student: 'Ava Wilson', amount: 2000, method: 'UPI', date: '2026-05-28' },
-  { id: '4', receiptNo: 'RCPT-1004', student: 'Emma Johnson', amount: 1500, method: 'Cash', date: '2026-05-25' },
-  { id: '5', receiptNo: 'RCPT-1005', student: 'Liam Smith', amount: 400, method: 'Card', date: '2026-05-22' },
-];
 
 interface ClassMonthCollection {
   className: string;
@@ -187,8 +148,8 @@ const isInPeriod = (dueDate: string, period: string): boolean => {
 };
 
 const FeeManagement: React.FC = () => {
+  const { fees, payments, payFee } = useFees();
   const [tabValue, setTabValue] = useState(0);
-  const [fees, setFees] = useState<FeeRecord[]>(initialFees);
   const [filterClass, setFilterClass] = useState('All Classes');
   const [filterSection, setFilterSection] = useState('All Sections');
   const [filterStatus, setFilterStatus] = useState<'all' | FeeStatus>('all');
@@ -215,8 +176,10 @@ const FeeManagement: React.FC = () => {
   );
 
   const handleMarkAsPaid = (id: string) => {
-    setFees((prev) => prev.map((fee) => (fee.id === id ? { ...fee, status: 'paid' } : fee)));
-    toast.success('Fee marked as paid');
+    const receipt = payFee(id, { method: 'Cash' });
+    if (receipt) {
+      toast.success(`Payment recorded · Receipt ${receipt.receiptNo}`);
+    }
   };
 
   // ----- Pending Fees report (respects the active filters) -----
@@ -224,11 +187,11 @@ const FeeManagement: React.FC = () => {
     filteredFees
       .filter((f) => f.status !== 'paid')
       .map((f) => ({
-        'Student Name': f.student,
+        'Student Name': f.studentName,
         Class: f.className,
         Section: f.section,
         'Fee Type': f.feeType,
-        'Amount Due': f.amountDue,
+        'Amount Due': f.amount,
         'Due Date': f.dueDate,
         'Parent Contact': f.parentContact,
       }));
@@ -267,11 +230,11 @@ const FeeManagement: React.FC = () => {
 
   const handleExportReport = async () => {
     const rows = fees.map((f) => ({
-      Student: f.student,
+      Student: f.studentName,
       Class: f.className,
       Section: f.section,
       'Fee Type': f.feeType,
-      'Amount Due': f.amountDue,
+      'Amount Due': f.amount,
       'Due Date': f.dueDate,
       Status: f.status,
       'Parent Contact': f.parentContact,
@@ -424,13 +387,13 @@ const FeeManagement: React.FC = () => {
                       <TableRow key={fee.id} hover>
                         <TableCell>
                           <Typography variant="subtitle2" fontWeight={600}>
-                            {fee.student}
+                            {fee.studentName}
                           </Typography>
                         </TableCell>
                         <TableCell>{fee.className}</TableCell>
                         <TableCell>{fee.section}</TableCell>
                         <TableCell>{fee.feeType}</TableCell>
-                        <TableCell align="right">{formatINR(fee.amountDue)}</TableCell>
+                        <TableCell align="right">{formatINR(fee.amount)}</TableCell>
                         <TableCell>{formatDate(fee.dueDate)}</TableCell>
                         <TableCell>
                           <Chip label={fee.status} color={statusColor(fee.status)} size="small" />
@@ -457,7 +420,7 @@ const FeeManagement: React.FC = () => {
 
           {/* ----- Payments ----- */}
           <TabPanel value={tabValue} index={1}>
-            {recentPayments.length === 0 ? (
+            {payments.length === 0 ? (
               <Alert severity="info">No payments recorded yet.</Alert>
             ) : (
               <TableContainer component={Paper} sx={{ width: '100%', overflowX: 'auto' }}>
@@ -472,14 +435,14 @@ const FeeManagement: React.FC = () => {
                     </TableRow>
                   </TableHead>
                   <TableBody>
-                    {recentPayments.map((payment) => (
+                    {payments.map((payment) => (
                       <TableRow key={payment.id} hover>
                         <TableCell>
                           <Typography variant="subtitle2" fontWeight={600}>
                             {payment.receiptNo}
                           </Typography>
                         </TableCell>
-                        <TableCell>{payment.student}</TableCell>
+                        <TableCell>{payment.studentName}</TableCell>
                         <TableCell align="right">{formatINR(payment.amount)}</TableCell>
                         <TableCell>{payment.method}</TableCell>
                         <TableCell>{formatDate(payment.date)}</TableCell>

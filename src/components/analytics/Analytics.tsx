@@ -94,7 +94,7 @@ const attendanceTrend = [
   { month: 'Jun', present: 94.2 },
 ];
 
-// Fee collection by month (USD)
+// Fee collection by month (INR)
 const feeCollection = [
   { month: 'Jan', collected: 42000 },
   { month: 'Feb', collected: 47500 },
@@ -342,7 +342,7 @@ const Analytics: React.FC = () => {
               Fee Collection by Month
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-              Collected revenue (USD)
+              Collected revenue (INR)
             </Typography>
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={feeCollection} margin={{ top: 8, right: 16, left: -8, bottom: 0 }}>

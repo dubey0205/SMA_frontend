@@ -197,12 +197,27 @@ const AssignmentManagement: React.FC = () => {
   };
 
   const handleAddAssignment = () => {
-    setEditingAssignment(null);
+    // Seed an empty, editable draft (id === '' marks it as "new") so the
+    // create-dialog fields are usable — binding to null made them no-ops.
+    setEditingAssignment({
+      id: '',
+      title: '',
+      description: '',
+      subject: '',
+      classId: '',
+      className: '',
+      dueDate: '',
+      maxScore: 100,
+      totalStudents: 0,
+      submittedCount: 0,
+      status: 'draft',
+      createdAt: new Date().toISOString(),
+    });
     setOpenDialog(true);
   };
 
   const handleEditAssignment = (assignment: Assignment) => {
-    setEditingAssignment(assignment);
+    setEditingAssignment({ ...assignment });
     setOpenDialog(true);
   };
 
@@ -213,35 +228,41 @@ const AssignmentManagement: React.FC = () => {
   };
 
   const handleSaveAssignment = (assignmentData: Partial<Assignment>) => {
-    // Simulate saving assignment
-    if (editingAssignment) {
-      setAssignmentsData(prev => 
-        prev.map(assignment => 
-          assignment.id === editingAssignment.id 
-            ? { ...assignment, ...assignmentData }
+    if (!assignmentData.title?.trim() || !assignmentData.classId) {
+      setSnackbar({ open: true, message: 'Please enter a title and select a class.', severity: 'error' });
+      return;
+    }
+    const className = classes.find(c => c.id === assignmentData.classId)?.name || assignmentData.className || '';
+    // An existing id that's present in the list means update; otherwise create.
+    const isExisting = !!assignmentData.id && assignmentsData.some(a => a.id === assignmentData.id);
+    if (isExisting) {
+      setAssignmentsData(prev =>
+        prev.map(assignment =>
+          assignment.id === assignmentData.id
+            ? { ...assignment, ...assignmentData, className }
             : assignment
         )
       );
     } else {
-      // Add new assignment
       const newAssignment: Assignment = {
         id: Date.now().toString(),
         title: assignmentData.title || '',
         description: assignmentData.description || '',
         subject: assignmentData.subject || '',
         classId: assignmentData.classId || '',
-        className: classes.find(c => c.id === assignmentData.classId)?.name || '',
+        className,
         dueDate: assignmentData.dueDate || '',
         maxScore: assignmentData.maxScore || 0,
-        totalStudents: 0,
+        totalStudents: assignmentData.totalStudents || 0,
         submittedCount: 0,
         status: assignmentData.status || 'draft',
         createdAt: new Date().toISOString(),
       };
-      setAssignmentsData(prev => [...prev, newAssignment]);
+      setAssignmentsData(prev => [newAssignment, ...prev]);
     }
     setSnackbar({ open: true, message: 'Assignment saved successfully', severity: 'success' });
     setOpenDialog(false);
+    setEditingAssignment(null);
   };
 
   const handleDialogClose = () => {
@@ -570,7 +591,7 @@ const AssignmentManagement: React.FC = () => {
       {/* Add/Edit Assignment Dialog */}
       <Dialog open={openDialog} onClose={handleDialogClose} maxWidth="md" fullWidth>
         <DialogTitle>
-          {editingAssignment ? 'Edit Assignment' : 'Create New Assignment'}
+          {editingAssignment?.id ? 'Edit Assignment' : 'Create New Assignment'}
         </DialogTitle>
         <DialogContent>
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mt: 2 }}>

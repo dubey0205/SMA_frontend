@@ -7,6 +7,7 @@ import { QuickActionsProvider } from './contexts/QuickActionsContext';
 import { MockTestProvider } from './contexts/MockTestContext';
 import { NotificationProvider } from './contexts/NotificationContext';
 import { AdminNavProvider } from './contexts/AdminNavContext';
+import { FeeProvider } from './contexts/FeeContext';
 import { UserRole } from './types';
 import Layout from './components/layout/Layout';
 import ErrorBoundary from './components/common/ErrorBoundary';
@@ -450,7 +451,9 @@ const App: React.FC = () => {
               <AdminNavProvider>
                 <MockTestProvider>
                   <NotificationProvider>
-                    <AppContent />
+                    <FeeProvider>
+                      <AppContent />
+                    </FeeProvider>
                   </NotificationProvider>
                 </MockTestProvider>
               </AdminNavProvider>

@@ -37,6 +37,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from 'recharts';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { BRAND } from '../../config/brandColors';
 import { formatINR } from '../../utils/format';
@@ -119,6 +120,7 @@ const statusColor = (status: LeaveRequestRow['status']) => {
 
 const HRDashboard: React.FC = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const greetingName = user ? `${user.firstName} ${user.lastName}` : 'there';
 
   return (
@@ -259,7 +261,7 @@ const HRDashboard: React.FC = () => {
               <Typography variant="h6" fontWeight="bold">
                 Recent Leave Requests
               </Typography>
-              <Button variant="outlined" size="small">
+              <Button variant="outlined" size="small" onClick={() => navigate('/hr/employees')}>
                 View All
               </Button>
             </Box>

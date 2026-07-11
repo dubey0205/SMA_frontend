@@ -506,7 +506,7 @@ const LibraryManagement: React.FC = () => {
                         <TableCell>{fine.student}</TableCell>
                         <TableCell>{fine.book}</TableCell>
                         <TableCell align="center">{fine.daysOverdue}</TableCell>
-                        <TableCell align="right">${fine.amount.toFixed(2)}</TableCell>
+                        <TableCell align="right">₹{fine.amount.toFixed(2)}</TableCell>
                         <TableCell>
                           <Chip
                             label={fine.status}

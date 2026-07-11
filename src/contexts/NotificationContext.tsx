@@ -56,10 +56,68 @@ export const estimateAudience = (input: Pick<NotificationInput, 'audience' | 'cl
 
 const STORAGE_KEY = 'vidyahive_notifications';
 
+// Map an app role to the audience group it belongs to (for the recipient feed).
+// Management roles (admin/principal/accountant/librarian) see everything.
+const roleAudience: Record<string, AudienceGroup | 'ALL'> = {
+  student: 'Students',
+  parent: 'Parents',
+  teacher: 'Teachers',
+  admin: 'ALL',
+  principal: 'ALL',
+  accountant: 'ALL',
+  librarian: 'ALL',
+};
+
+// Seed announcements so the bell + Notifications page + dashboard feeds are
+// never empty during a demo, and reconcile (all read the same store).
+const seedNotifications: AppNotification[] = [
+  {
+    id: 'ntf-seed-1',
+    title: 'Parent–Teacher Meeting',
+    description: 'PTM for Grades 6–10 this Saturday, 10:00 AM in the main hall.',
+    type: 'PTM',
+    priority: 'high',
+    audience: ['Parents', 'Teachers'],
+    classes: [],
+    teacherInvolved: true,
+    teacherIds: [],
+    createdAt: '2026-07-09T09:00:00.000Z',
+    stats: { recipients: 320, students: 0, parents: 240, teachers: 80, sent: 320, delivered: 307, read: 215, failed: 13 },
+  },
+  {
+    id: 'ntf-seed-2',
+    title: 'Mid-term Exam Schedule Released',
+    description: 'Mid-term examinations begin 21 July. Check the timetable for details.',
+    type: 'Exam',
+    priority: 'high',
+    audience: ['Students', 'Parents'],
+    classes: [],
+    teacherInvolved: false,
+    teacherIds: [],
+    createdAt: '2026-07-08T11:30:00.000Z',
+    stats: { recipients: 500, students: 266, parents: 266, teachers: 0, sent: 532, delivered: 511, read: 358, failed: 21 },
+  },
+  {
+    id: 'ntf-seed-3',
+    title: 'Independence Day Holiday',
+    description: 'The school will remain closed on 15 August for Independence Day.',
+    type: 'Holiday',
+    priority: 'normal',
+    audience: ['Students', 'Parents', 'Teachers'],
+    classes: [],
+    teacherInvolved: false,
+    teacherIds: [],
+    createdAt: '2026-07-05T08:00:00.000Z',
+    stats: { recipients: 621, students: 266, parents: 266, teachers: 89, sent: 621, delivered: 596, read: 417, failed: 25 },
+  },
+];
+
 const NotificationContext = createContext<{
   notifications: AppNotification[];
   publish: (input: NotificationInput) => AppNotification;
   remove: (id: string) => void;
+  /** Notifications visible to a given role (audience-filtered; management sees all). */
+  feedFor: (role: string) => AppNotification[];
 } | undefined>(undefined);
 
 export const useNotifications = () => {
@@ -73,7 +131,7 @@ const load = (): AppNotification[] => {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) return JSON.parse(raw) as AppNotification[];
   } catch { /* ignore */ }
-  return [];
+  return seedNotifications;
 };
 
 export const NotificationProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
@@ -104,7 +162,13 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({ childr
     setNotifications((prev) => prev.filter((n) => n.id !== id));
   }, []);
 
-  const value = useMemo(() => ({ notifications, publish, remove }), [notifications, publish, remove]);
+  const feedFor = useCallback((role: string): AppNotification[] => {
+    const group = roleAudience[role] ?? 'ALL';
+    if (group === 'ALL') return notifications;
+    return notifications.filter((n) => n.audience.includes(group));
+  }, [notifications]);
+
+  const value = useMemo(() => ({ notifications, publish, remove, feedFor }), [notifications, publish, remove, feedFor]);
 
   return (
     <NotificationContext.Provider value={value}>

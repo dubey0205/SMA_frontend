@@ -41,6 +41,7 @@ import {
 } from 'recharts';
 import { useAuth } from '../../contexts/AuthContext';
 import { BRAND } from '../../config/brandColors';
+import { SCHOOL_STATS } from '../../config/demoSchool';
 
 // ----- Palette -----
 const PALETTE = {
@@ -55,21 +56,21 @@ const PALETTE = {
 const kpiCards = [
   {
     title: 'Total Students',
-    value: '1,234',
+    value: SCHOOL_STATS.students.toLocaleString(),
     change: '+12%',
     icon: <People />,
     color: PALETTE.primary,
   },
   {
     title: 'Total Teachers',
-    value: '89',
+    value: SCHOOL_STATS.teachers.toLocaleString(),
     change: '+5%',
     icon: <School />,
     color: PALETTE.navy,
   },
   {
     title: 'Avg Attendance',
-    value: '94.2%',
+    value: `${SCHOOL_STATS.attendanceRate}%`,
     change: '+2.1%',
     icon: <EventAvailable />,
     color: PALETTE.green,
@@ -92,22 +93,24 @@ const academicTrend = [
   { term: 'Final', average: 89, attendance: 95 },
 ];
 
+// Both breakdowns sum to SCHOOL_STATS.students (1,248) so the headline and the
+// two charts reconcile.
 const gradeDistribution = [
   { name: 'A+', value: 312, color: PALETTE.green },
-  { name: 'A', value: 431, color: PALETTE.primary },
+  { name: 'A', value: 445, color: PALETTE.primary },
   { name: 'B+', value: 248, color: '#3B82F6' },
   { name: 'B', value: 180, color: PALETTE.gold },
   { name: 'C', value: 63, color: PALETTE.grey },
 ];
 
 const enrollmentByGrade = [
-  { grade: 'Grade 6', students: 196 },
-  { grade: 'Grade 7', students: 184 },
-  { grade: 'Grade 8', students: 178 },
-  { grade: 'Grade 9', students: 172 },
-  { grade: 'Grade 10', students: 168 },
-  { grade: 'Grade 11', students: 88 },
-  { grade: 'Grade 12', students: 48 },
+  { grade: 'Grade 6', students: 210 },
+  { grade: 'Grade 7', students: 200 },
+  { grade: 'Grade 8', students: 192 },
+  { grade: 'Grade 9', students: 186 },
+  { grade: 'Grade 10', students: 180 },
+  { grade: 'Grade 11', students: 152 },
+  { grade: 'Grade 12', students: 128 },
 ];
 
 interface StaffRow {

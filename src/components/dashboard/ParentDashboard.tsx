@@ -40,6 +40,7 @@ import {
 } from 'recharts';
 import { useNavigate } from 'react-router-dom';
 import { formatINR } from '../../utils/format';
+import AnnouncementsCard from '../common/AnnouncementsCard';
 
 const ParentDashboard: React.FC = () => {
   const navigate = useNavigate();
@@ -68,14 +69,29 @@ const ParentDashboard: React.FC = () => {
     },
   ];
 
-  const academicPerformance = [
-    { month: 'Jan', gpa: 3.7, attendance: 92 },
-    { month: 'Feb', gpa: 3.8, attendance: 89 },
-    { month: 'Mar', gpa: 3.6, attendance: 94 },
-    { month: 'Apr', gpa: 3.9, attendance: 91 },
-    { month: 'May', gpa: 3.8, attendance: 93 },
-    { month: 'Jun', gpa: 3.8, attendance: 94 },
-  ];
+  const activeChild = children.find((c) => c.id === selectedChild) ?? children[0];
+
+  // Per-child datasets so switching the selected child actually changes the
+  // charts and grades below (previously the selection only moved a highlight).
+  const performanceByChild: Record<string, Array<{ month: string; gpa: number; attendance: number }>> = {
+    '1': [
+      { month: 'Jan', gpa: 3.7, attendance: 92 },
+      { month: 'Feb', gpa: 3.8, attendance: 89 },
+      { month: 'Mar', gpa: 3.6, attendance: 94 },
+      { month: 'Apr', gpa: 3.9, attendance: 91 },
+      { month: 'May', gpa: 3.8, attendance: 93 },
+      { month: 'Jun', gpa: 3.8, attendance: 94 },
+    ],
+    '2': [
+      { month: 'Jan', gpa: 3.5, attendance: 88 },
+      { month: 'Feb', gpa: 3.6, attendance: 90 },
+      { month: 'Mar', gpa: 3.5, attendance: 87 },
+      { month: 'Apr', gpa: 3.7, attendance: 92 },
+      { month: 'May', gpa: 3.6, attendance: 91 },
+      { month: 'Jun', gpa: 3.6, attendance: 91 },
+    ],
+  };
+  const academicPerformance = performanceByChild[selectedChild] ?? performanceByChild['1'];
 
   const feePayments = [
     { month: 'Jan', paid: 500, pending: 0 },
@@ -86,12 +102,21 @@ const ParentDashboard: React.FC = () => {
     { month: 'Jun', paid: 500, pending: 100 },
   ];
 
-  const recentGrades = [
-    { subject: 'Mathematics', grade: 'A+', percentage: 95, date: '2 days ago' },
-    { subject: 'Physics', grade: 'A', percentage: 88, date: '1 week ago' },
-    { subject: 'Chemistry', grade: 'B+', percentage: 82, date: '1 week ago' },
-    { subject: 'English', grade: 'A-', percentage: 87, date: '2 weeks ago' },
-  ];
+  const gradesByChild: Record<string, Array<{ subject: string; grade: string; percentage: number; date: string }>> = {
+    '1': [
+      { subject: 'Mathematics', grade: 'A+', percentage: 95, date: '2 days ago' },
+      { subject: 'Physics', grade: 'A', percentage: 88, date: '1 week ago' },
+      { subject: 'Chemistry', grade: 'B+', percentage: 82, date: '1 week ago' },
+      { subject: 'English', grade: 'A-', percentage: 87, date: '2 weeks ago' },
+    ],
+    '2': [
+      { subject: 'Mathematics', grade: 'B+', percentage: 84, date: '3 days ago' },
+      { subject: 'Science', grade: 'A-', percentage: 86, date: '1 week ago' },
+      { subject: 'Social Studies', grade: 'B', percentage: 79, date: '1 week ago' },
+      { subject: 'English', grade: 'A', percentage: 89, date: '2 weeks ago' },
+    ],
+  };
+  const recentGrades = gradesByChild[selectedChild] ?? gradesByChild['1'];
 
   const upcomingExams = [
     {
@@ -145,14 +170,14 @@ const ParentDashboard: React.FC = () => {
       color: '#3b82f6',
     },
     {
-      title: 'Average GPA',
-      value: '3.7',
+      title: `GPA · ${activeChild.name.split(' ')[0]}`,
+      value: activeChild.gpa.toFixed(1),
       icon: <Grade />,
       color: '#10b981',
     },
     {
-      title: 'Average Attendance',
-      value: '92.5%',
+      title: `Attendance · ${activeChild.name.split(' ')[0]}`,
+      value: `${activeChild.attendance}%`,
       icon: <Assessment />,
       color: '#3B82F6',
     },
@@ -495,6 +520,10 @@ const ParentDashboard: React.FC = () => {
       >
         View Academic Progress
       </Button>
+
+      <Box sx={{ mt: 3 }}>
+        <AnnouncementsCard />
+      </Box>
     </Box>
   );
 };

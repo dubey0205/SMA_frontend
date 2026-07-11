@@ -1,4 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
+import toast from 'react-hot-toast';
+import { useAuth } from '../../contexts/AuthContext';
+import { useFees } from '../../contexts/FeeContext';
+import type { FeeRecord } from '../../contexts/FeeContext';
+import { formatINR } from '../../utils/format';
 import {
   Box,
   Card,
@@ -32,165 +37,64 @@ import {
   Schedule,
 } from '@mui/icons-material';
 
-interface Fee {
-  id: string;
-  studentId: string;
-  type: string;
-  amount: number;
-  dueDate: string;
-  status: string;
-  description: string;
-  academicYear: string;
-}
-
-interface PaymentType {
-  id: string;
-  feeId: string;
-  studentId: string;
-  amount: number;
-  paymentMethod: string;
-  transactionId: string;
-  paymentDate: string;
-  receiptNumber: string;
-  status: string;
-}
-
-interface ChildPayment {
+// A child's fees + totals, all DERIVED from the shared FeeContext so the numbers
+// can never drift (this also removes the earlier "paying one child updated all
+// children" class of bug — totals are computed, never hand-mutated).
+interface ChildGroup {
   childId: string;
   childName: string;
+  className: string;
   totalFees: number;
   paidAmount: number;
   pendingAmount: number;
   overdueAmount: number;
-  fees: Fee[];
-  payments: PaymentType[];
+  fees: FeeRecord[];
 }
 
 const PaymentManagement: React.FC = () => {
-  const [childrenPayments, setChildrenPayments] = useState<ChildPayment[]>([]);
+  const { user } = useAuth();
+  const { feesForParent, payFee } = useFees();
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [error] = useState<string | null>(null);
   const [paymentDialogOpen, setPaymentDialogOpen] = useState(false);
-  const [selectedFee, setSelectedFee] = useState<Fee | null>(null);
+  const [selectedFee, setSelectedFee] = useState<FeeRecord | null>(null);
   const [paymentAmount, setPaymentAmount] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState('card');
+  const [paymentMethod, setPaymentMethod] = useState('Card');
 
+  // Brief loading shimmer for realism; the data itself is derived, not fetched.
   useEffect(() => {
-    const fetchPaymentData = async () => {
-      try {
-        setLoading(true);
-        await new Promise(resolve => setTimeout(resolve, 1000));
-        
-        // Mock payment data
-        const mockData: ChildPayment[] = [
-          {
-            childId: '1',
-            childName: 'Emma Johnson',
-            totalFees: 5000,
-            paidAmount: 3500,
-            pendingAmount: 1000,
-            overdueAmount: 500,
-            fees: [
-              {
-                id: '1',
-                studentId: '1',
-                type: 'tuition',
-                amount: 3000,
-                dueDate: '2026-01-15',
-                status: 'paid',
-                description: 'Tuition Fee - Semester 1',
-                academicYear: '2024-2025',
-              },
-              {
-                id: '2',
-                studentId: '1',
-                type: 'transport',
-                amount: 1000,
-                dueDate: '2026-01-10',
-                status: 'pending',
-                description: 'Transport Fee - January',
-                academicYear: '2024-2025',
-              },
-              {
-                id: '3',
-                studentId: '1',
-                type: 'library',
-                amount: 500,
-                dueDate: '2023-12-20',
-                status: 'overdue',
-                description: 'Library Fee - December',
-                academicYear: '2024-2025',
-              },
-            ],
-            payments: [
-              {
-                id: '1',
-                feeId: '1',
-                studentId: '1',
-                amount: 3000,
-                paymentMethod: 'card',
-                transactionId: 'TXN001',
-                paymentDate: '2026-01-10',
-                receiptNumber: 'RCP001',
-                status: 'completed',
-              },
-            ],
-          },
-          {
-            childId: '2',
-            childName: 'Michael Johnson',
-            totalFees: 4000,
-            paidAmount: 2500,
-            pendingAmount: 1000,
-            overdueAmount: 500,
-            fees: [
-              {
-                id: '4',
-                studentId: '2',
-                type: 'tuition',
-                amount: 2500,
-                dueDate: '2026-01-15',
-                status: 'paid',
-                description: 'Tuition Fee - Semester 1',
-                academicYear: '2024-2025',
-              },
-              {
-                id: '5',
-                studentId: '2',
-                type: 'laboratory',
-                amount: 1000,
-                dueDate: '2026-01-20',
-                status: 'pending',
-                description: 'Laboratory Fee - January',
-                academicYear: '2024-2025',
-              },
-            ],
-            payments: [
-              {
-                id: '2',
-                feeId: '4',
-                studentId: '2',
-                amount: 2500,
-                paymentMethod: 'bank_transfer',
-                transactionId: 'TXN002',
-                paymentDate: '2026-01-12',
-                receiptNumber: 'RCP002',
-                status: 'completed',
-              },
-            ],
-          },
-        ];
-        
-        setChildrenPayments(mockData);
-      } catch {
-        setError('Failed to load payment information');
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchPaymentData();
+    const t = setTimeout(() => setLoading(false), 500);
+    return () => clearTimeout(t);
   }, []);
+
+  // Group this parent's fees (from the shared store) into per-child cards with
+  // fully derived totals — recomputes automatically whenever a fee is paid.
+  const childrenPayments = useMemo<ChildGroup[]>(() => {
+    const myFees = feesForParent(user?.id ?? '');
+    const byChild = new Map<string, ChildGroup>();
+    for (const fee of myFees) {
+      let group = byChild.get(fee.studentId);
+      if (!group) {
+        group = {
+          childId: fee.studentId,
+          childName: fee.studentName,
+          className: `${fee.className} · ${fee.section}`,
+          totalFees: 0,
+          paidAmount: 0,
+          pendingAmount: 0,
+          overdueAmount: 0,
+          fees: [],
+        };
+        byChild.set(fee.studentId, group);
+      }
+      group.fees.push(fee);
+      group.totalFees += fee.amount;
+      if (fee.status === 'paid') group.paidAmount += fee.amount;
+      else if (fee.status === 'overdue') group.overdueAmount += fee.amount;
+      else group.pendingAmount += fee.amount;
+    }
+    return Array.from(byChild.values());
+  }, [feesForParent, user?.id]);
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -218,38 +122,37 @@ const PaymentManagement: React.FC = () => {
     }
   };
 
-  const handlePayment = (fee: Fee) => {
+  const handlePayment = (fee: FeeRecord) => {
     setSelectedFee(fee);
     setPaymentAmount(fee.amount.toString());
+    setPaymentMethod('Card');
     setPaymentDialogOpen(true);
   };
 
+  const [processing, setProcessing] = useState(false);
+
   const handlePaymentSubmit = async () => {
     if (!selectedFee || !paymentAmount) return;
-    
+    setProcessing(true);
     try {
       // Simulate payment processing
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      // Update the fee status
-      setChildrenPayments(prev => 
-        prev.map(child => ({
-          ...child,
-          fees: child.fees.map(fee => 
-            fee.id === selectedFee.id 
-              ? { ...fee, status: 'paid' }
-              : fee
-          ),
-          paidAmount: child.paidAmount + parseFloat(paymentAmount),
-          pendingAmount: Math.max(0, child.pendingAmount - parseFloat(paymentAmount)),
-        }))
-      );
-      
+      await new Promise(resolve => setTimeout(resolve, 1200));
+      // Record through the shared store — flips the fee to paid AND creates a
+      // receipt the accountant sees. Child totals recompute from the new state.
+      const receipt = payFee(selectedFee.id, { amount: parseFloat(paymentAmount), method: paymentMethod });
       setPaymentDialogOpen(false);
       setSelectedFee(null);
       setPaymentAmount('');
-    } catch (error) {
-      console.error('Payment failed:', error);
+      if (receipt) {
+        toast.success(`Payment successful · Receipt ${receipt.receiptNo}`);
+      } else {
+        toast.success('Payment recorded.');
+      }
+    } catch (err) {
+      console.error('Payment failed:', err);
+      toast.error('Payment failed. Please try again.');
+    } finally {
+      setProcessing(false);
     }
   };
 
@@ -280,30 +183,39 @@ const PaymentManagement: React.FC = () => {
         </Typography>
       </Box>
 
+      {childrenPayments.length === 0 && (
+        <Alert severity="info">No fee records found for your account yet.</Alert>
+      )}
+
       {childrenPayments.map((childPayment) => (
         <Card key={childPayment.childId} sx={{ mb: 3 }}>
           <CardContent>
-            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
-              <Typography variant="h6" fontWeight="bold">
-                {childPayment.childName}
-              </Typography>
-              <Box sx={{ display: 'flex', gap: 1 }}>
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3, flexWrap: 'wrap', gap: 1 }}>
+              <Box>
+                <Typography variant="h6" fontWeight="bold">
+                  {childPayment.childName}
+                </Typography>
+                <Typography variant="caption" color="text.secondary">
+                  {childPayment.className}
+                </Typography>
+              </Box>
+              <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
                 <Chip
                   icon={<TrendingUp />}
-                  label={`Paid: ₹${childPayment.paidAmount}`}
+                  label={`Paid: ${formatINR(childPayment.paidAmount)}`}
                   color="success"
                   variant="outlined"
                 />
                 <Chip
                   icon={<Schedule />}
-                  label={`Pending: ₹${childPayment.pendingAmount}`}
+                  label={`Pending: ${formatINR(childPayment.pendingAmount)}`}
                   color="warning"
                   variant="outlined"
                 />
                 {childPayment.overdueAmount > 0 && (
                   <Chip
                     icon={<Warning />}
-                    label={`Overdue: ₹${childPayment.overdueAmount}`}
+                    label={`Overdue: ${formatINR(childPayment.overdueAmount)}`}
                     color="error"
                     variant="outlined"
                   />
@@ -330,12 +242,12 @@ const PaymentManagement: React.FC = () => {
                           {fee.description}
                         </Typography>
                         <Typography variant="caption" color="text.secondary">
-                          {fee.type.charAt(0).toUpperCase() + fee.type.slice(1)} Fee
+                          {fee.feeType} Fee
                         </Typography>
                       </TableCell>
                       <TableCell align="right">
                         <Typography variant="body2" fontWeight="bold">
-                          ${fee.amount}
+                          {formatINR(fee.amount)}
                         </Typography>
                       </TableCell>
                       <TableCell align="center">
@@ -358,7 +270,6 @@ const PaymentManagement: React.FC = () => {
                             size="small"
                             startIcon={<Payment />}
                             onClick={() => handlePayment(fee)}
-                            disabled={fee.status === 'paid'}
                           >
                             Pay Now
                           </Button>
@@ -388,12 +299,12 @@ const PaymentManagement: React.FC = () => {
                 <strong>Fee:</strong> {selectedFee.description}
               </Typography>
               <Typography variant="body1" gutterBottom>
-                <strong>Amount:</strong> ${selectedFee.amount}
+                <strong>Amount:</strong> {formatINR(selectedFee.amount)}
               </Typography>
               <Typography variant="body1" gutterBottom>
                 <strong>Due Date:</strong> {new Date(selectedFee.dueDate).toLocaleDateString()}
               </Typography>
-              
+
               <TextField
                 fullWidth
                 label="Payment Amount"
@@ -402,10 +313,10 @@ const PaymentManagement: React.FC = () => {
                 onChange={(e) => setPaymentAmount(e.target.value)}
                 sx={{ mt: 2 }}
                 InputProps={{
-                  startAdornment: '$',
+                  startAdornment: '₹',
                 }}
               />
-              
+
               <TextField
                 fullWidth
                 select
@@ -414,22 +325,22 @@ const PaymentManagement: React.FC = () => {
                 onChange={(e) => setPaymentMethod(e.target.value)}
                 sx={{ mt: 2 }}
               >
-                <MenuItem value="card">
+                <MenuItem value="Card">
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                    <CreditCard />
+                    <CreditCard fontSize="small" />
                     Credit/Debit Card
                   </Box>
                 </MenuItem>
-                <MenuItem value="bank_transfer">
+                <MenuItem value="Bank Transfer">
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                    <AccountBalance />
+                    <AccountBalance fontSize="small" />
                     Bank Transfer
                   </Box>
                 </MenuItem>
-                <MenuItem value="online">
+                <MenuItem value="UPI">
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                    <Payment />
-                    Online Payment
+                    <Payment fontSize="small" />
+                    UPI / Online
                   </Box>
                 </MenuItem>
               </TextField>
@@ -437,13 +348,13 @@ const PaymentManagement: React.FC = () => {
           )}
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setPaymentDialogOpen(false)}>Cancel</Button>
-          <Button 
-            variant="contained" 
+          <Button onClick={() => setPaymentDialogOpen(false)} disabled={processing}>Cancel</Button>
+          <Button
+            variant="contained"
             onClick={handlePaymentSubmit}
-            disabled={!paymentAmount || parseFloat(paymentAmount) <= 0}
+            disabled={processing || !paymentAmount || parseFloat(paymentAmount) <= 0}
           >
-            Process Payment
+            {processing ? 'Processing…' : `Pay ${paymentAmount ? formatINR(parseFloat(paymentAmount)) : ''}`}
           </Button>
         </DialogActions>
       </Dialog>

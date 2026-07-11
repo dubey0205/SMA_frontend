@@ -49,6 +49,7 @@ import {
 import { useNavigate } from 'react-router-dom';
 import { useCertificates } from '../../contexts/CertificateContext';
 import { useAuth } from '../../contexts/AuthContext';
+import AnnouncementsCard from '../common/AnnouncementsCard';
 import { CertificateStatus, type Certificate } from '../../types';
 import { formatDate } from '../../utils/format';
 
@@ -634,6 +635,10 @@ const StudentDashboard: React.FC = () => {
       >
         View My Grades
       </Button>
+
+      <Box sx={{ mt: 3 }}>
+        <AnnouncementsCard />
+      </Box>
     </Box>
   );
 };

@@ -549,8 +549,10 @@ const UserManagement: React.FC = () => {
         </CardContent>
       </Card>
 
-      {/* Add/Edit User Dialog */}
+      {/* Add/Edit User Dialog — `key` forces a fresh mount per user so the
+          form re-seeds from the selected record (the initializer only runs on mount). */}
       <UserDialog
+        key={editingUser?.id ?? 'new'}
         open={openDialog}
         user={editingUser}
         onClose={() => setOpenDialog(false)}

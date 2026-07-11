@@ -22,9 +22,25 @@ import {
 } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
+import { useNotifications } from '../../contexts/NotificationContext';
 import { UserRole } from '../../types';
 import { HEADER_HEIGHT } from '../../theme/theme';
 import VidyaHiveLogo from '../common/VidyaHiveLogo';
+
+// Compact "x ago" label from an ISO timestamp.
+const timeAgo = (iso: string): string => {
+  const diff = Date.now() - new Date(iso).getTime();
+  const mins = Math.round(diff / 60000);
+  if (mins < 1) return 'just now';
+  if (mins < 60) return `${mins}m ago`;
+  const hrs = Math.round(mins / 60);
+  if (hrs < 24) return `${hrs}h ago`;
+  const days = Math.round(hrs / 24);
+  return `${days}d ago`;
+};
+
+// Roles that can open the full Notifications management screen.
+const CAN_VIEW_ALL = [UserRole.ADMIN, UserRole.ACCOUNTANT, UserRole.LIBRARIAN];
 
 interface HeaderProps {
   onSidebarToggle: () => void;
@@ -34,6 +50,7 @@ const Header: React.FC<HeaderProps> = ({ onSidebarToggle }) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [notificationAnchorEl, setNotificationAnchorEl] = useState<null | HTMLElement>(null);
   const { user, logout } = useAuth();
+  const { feedFor } = useNotifications();
   const navigate = useNavigate();
 
   const goTo = (path: string) => {
@@ -53,13 +70,11 @@ const Header: React.FC<HeaderProps> = ({ onSidebarToggle }) => {
     handleMenuClose();
   };
 
-  // Mock notifications
-  const notifications = [
-    { id: '1', title: 'New Assignment Posted', message: 'Mathematics assignment due tomorrow', isRead: false, timestamp: '2 hours ago' },
-    { id: '2', title: 'Fee Payment Reminder', message: 'Monthly fee payment is due', isRead: false, timestamp: '1 day ago' },
-    { id: '3', title: 'Attendance Update', message: 'Your attendance has been marked', isRead: true, timestamp: '2 days ago' },
-  ];
-  const unreadCount = notifications.filter((n) => !n.isRead).length;
+  // Notifications from the shared store, filtered to this role's audience.
+  const feed = user?.role ? feedFor(user.role) : [];
+  const recent = feed.slice(0, 5);
+  const unreadCount = feed.length;
+  const canViewAll = !!user && CAN_VIEW_ALL.includes(user.role);
 
   const roleLabel = user?.role ? user.role.charAt(0).toUpperCase() + user.role.slice(1) : '';
   const initials = `${user?.firstName?.charAt(0) ?? ''}${user?.lastName?.charAt(0) ?? ''}`.toUpperCase();
@@ -113,34 +128,42 @@ const Header: React.FC<HeaderProps> = ({ onSidebarToggle }) => {
             <Typography variant="subtitle1" fontWeight={700}>Notifications</Typography>
           </Box>
           <Divider />
-          {notifications.length === 0 ? (
+          {recent.length === 0 ? (
             <MenuItem disabled>
               <Typography variant="body2">No notifications</Typography>
             </MenuItem>
           ) : (
-            notifications.map((notification) => (
+            recent.map((notification) => (
               <MenuItem
                 key={notification.id}
-                onClick={handleMenuClose}
+                onClick={() => (canViewAll ? goTo('/notifications') : handleMenuClose())}
                 sx={{
                   py: 1.5,
                   px: 2,
                   alignItems: 'flex-start',
                   whiteSpace: 'normal',
                   borderLeft: '3px solid',
-                  borderColor: notification.isRead ? 'transparent' : 'primary.main',
-                  bgcolor: notification.isRead ? 'transparent' : 'action.hover',
+                  borderColor: notification.priority === 'high' ? 'error.main' : 'primary.main',
+                  bgcolor: 'action.hover',
                 }}
               >
                 <Box sx={{ width: '100%' }}>
                   <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 1 }}>
                     <Typography variant="subtitle2">{notification.title}</Typography>
-                    <Typography variant="caption" sx={{ flexShrink: 0 }}>{notification.timestamp}</Typography>
+                    <Typography variant="caption" sx={{ flexShrink: 0 }}>{timeAgo(notification.createdAt)}</Typography>
                   </Box>
-                  <Typography variant="body2" sx={{ mt: 0.25 }}>{notification.message}</Typography>
+                  <Typography variant="body2" sx={{ mt: 0.25 }}>{notification.description}</Typography>
                 </Box>
               </MenuItem>
             ))
+          )}
+          {canViewAll && recent.length > 0 && (
+            <>
+              <Divider />
+              <MenuItem onClick={() => goTo('/notifications')} sx={{ justifyContent: 'center', color: 'primary.main', fontWeight: 600 }}>
+                View all notifications
+              </MenuItem>
+            </>
           )}
         </Menu>
 

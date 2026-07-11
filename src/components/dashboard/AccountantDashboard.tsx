@@ -76,28 +76,31 @@ interface RecentPayment {
   status: 'paid' | 'pending' | 'overdue';
 }
 
+// Figures reconcile with the school-wide annual total in demoSchool.ts
+// (SCHOOL_STATS.feesCollected = ₹22,50,000) so the Accountant and Admin
+// dashboards don't show contradicting collection totals.
 const kpiCards: KpiCard[] = [
-  { title: 'Total Collected', value: '₹2,75,000', icon: <AccountBalanceWallet />, color: COLORS.green },
-  { title: 'Pending', value: '₹42,000', icon: <HourglassEmpty />, color: COLORS.gold },
-  { title: 'Overdue', value: '₹15,000', icon: <WarningAmber />, color: COLORS.red },
-  { title: 'Collected This Month', value: '₹50,000', icon: <CalendarMonth />, color: COLORS.primary },
+  { title: 'Total Collected (YTD)', value: '₹22,50,000', icon: <AccountBalanceWallet />, color: COLORS.green },
+  { title: 'Pending', value: '₹3,20,000', icon: <HourglassEmpty />, color: COLORS.gold },
+  { title: 'Overdue', value: '₹1,20,000', icon: <WarningAmber />, color: COLORS.red },
+  { title: 'Collected This Month', value: '₹3,98,000', icon: <CalendarMonth />, color: COLORS.primary },
 ];
 
 const monthlyCollection: MonthlyPoint[] = [
-  { month: 'Jan', collected: 42000, pending: 8000 },
-  { month: 'Feb', collected: 45000, pending: 7000 },
-  { month: 'Mar', collected: 48000, pending: 9000 },
-  { month: 'Apr', collected: 44000, pending: 6000 },
-  { month: 'May', collected: 46000, pending: 7500 },
-  { month: 'Jun', collected: 50000, pending: 4500 },
+  { month: 'Jan', collected: 340000, pending: 60000 },
+  { month: 'Feb', collected: 360000, pending: 55000 },
+  { month: 'Mar', collected: 385000, pending: 70000 },
+  { month: 'Apr', collected: 355000, pending: 50000 },
+  { month: 'May', collected: 372000, pending: 58000 },
+  { month: 'Jun', collected: 398000, pending: 45000 },
 ];
 
 const feeTypeDistribution: FeeTypeSlice[] = [
-  { name: 'Tuition', value: 180000, color: COLORS.primary },
-  { name: 'Transport', value: 45000, color: COLORS.navy },
-  { name: 'Library', value: 18000, color: COLORS.gold },
-  { name: 'Lab', value: 22000, color: COLORS.green },
-  { name: 'Misc', value: 10000, color: COLORS.red },
+  { name: 'Tuition', value: 1500000, color: COLORS.primary },
+  { name: 'Transport', value: 360000, color: COLORS.navy },
+  { name: 'Library', value: 150000, color: COLORS.gold },
+  { name: 'Lab', value: 180000, color: COLORS.green },
+  { name: 'Misc', value: 60000, color: COLORS.red },
 ];
 
 const recentPayments: RecentPayment[] = [

@@ -35,6 +35,7 @@ import {
 } from 'recharts';
 import { useNavigate } from 'react-router-dom';
 import TeacherCertificates from '../teachers/TeacherCertificates';
+import AnnouncementsCard from '../common/AnnouncementsCard';
 
 const TeacherDashboard: React.FC = () => {
   const navigate = useNavigate();
@@ -68,12 +69,31 @@ const TeacherDashboard: React.FC = () => {
     },
   ];
 
-  const recentAttendance = [
-    { student: 'Emma Johnson', status: 'present', time: '9:00 AM' },
-    { student: 'Mike Smith', status: 'late', time: '9:05 AM' },
-    { student: 'Sarah Wilson', status: 'present', time: '9:00 AM' },
-    { student: 'John Davis', status: 'absent', time: '-' },
-  ];
+  const activeClass = classes.find((c) => c.id === selectedClass) ?? classes[0];
+
+  // Per-class datasets so picking a class actually updates the attendance list
+  // and the performance chart (previously the pick only moved a highlight).
+  const attendanceByClass: Record<string, Array<{ student: string; status: string; time: string }>> = {
+    '1': [
+      { student: 'Emma Johnson', status: 'present', time: '9:00 AM' },
+      { student: 'Mike Smith', status: 'late', time: '9:05 AM' },
+      { student: 'Sarah Wilson', status: 'present', time: '9:00 AM' },
+      { student: 'John Davis', status: 'absent', time: '-' },
+    ],
+    '2': [
+      { student: 'Aditya Rao', status: 'present', time: '10:00 AM' },
+      { student: 'Neha Kapoor', status: 'present', time: '10:00 AM' },
+      { student: 'Rohan Mehta', status: 'absent', time: '-' },
+      { student: 'Priya Nair', status: 'late', time: '10:07 AM' },
+    ],
+    '3': [
+      { student: 'Isha Verma', status: 'present', time: '4:00 PM' },
+      { student: 'Karan Shah', status: 'present', time: '4:00 PM' },
+      { student: 'Ananya Das', status: 'present', time: '4:00 PM' },
+      { student: 'Vivek Iyer', status: 'late', time: '4:06 PM' },
+    ],
+  };
+  const recentAttendance = attendanceByClass[selectedClass] ?? attendanceByClass['1'];
 
   const upcomingAssignments = [
     {
@@ -94,14 +114,33 @@ const TeacherDashboard: React.FC = () => {
     },
   ];
 
-  const studentPerformance = [
-    { month: 'Jan', average: 85, attendance: 92 },
-    { month: 'Feb', average: 87, attendance: 89 },
-    { month: 'Mar', average: 83, attendance: 94 },
-    { month: 'Apr', average: 89, attendance: 91 },
-    { month: 'May', average: 86, attendance: 93 },
-    { month: 'Jun', average: 88, attendance: 95 },
-  ];
+  const performanceByClass: Record<string, Array<{ month: string; average: number; attendance: number }>> = {
+    '1': [
+      { month: 'Jan', average: 85, attendance: 92 },
+      { month: 'Feb', average: 87, attendance: 89 },
+      { month: 'Mar', average: 83, attendance: 94 },
+      { month: 'Apr', average: 89, attendance: 91 },
+      { month: 'May', average: 86, attendance: 93 },
+      { month: 'Jun', average: 88, attendance: 94 },
+    ],
+    '2': [
+      { month: 'Jan', average: 78, attendance: 86 },
+      { month: 'Feb', average: 80, attendance: 88 },
+      { month: 'Mar', average: 79, attendance: 85 },
+      { month: 'Apr', average: 82, attendance: 90 },
+      { month: 'May', average: 81, attendance: 88 },
+      { month: 'Jun', average: 83, attendance: 89 },
+    ],
+    '3': [
+      { month: 'Jan', average: 90, attendance: 95 },
+      { month: 'Feb', average: 91, attendance: 96 },
+      { month: 'Mar', average: 89, attendance: 94 },
+      { month: 'Apr', average: 92, attendance: 97 },
+      { month: 'May', average: 91, attendance: 95 },
+      { month: 'Jun', average: 93, attendance: 96 },
+    ],
+  };
+  const studentPerformance = performanceByClass[selectedClass] ?? performanceByClass['1'];
 
   const quickStats = [
     {
@@ -111,14 +150,14 @@ const TeacherDashboard: React.FC = () => {
       color: '#3b82f6',
     },
     {
-      title: 'Total Students',
-      value: '156',
+      title: `Students · ${activeClass.name}`,
+      value: activeClass.students.toString(),
       icon: <People />,
       color: '#10b981',
     },
     {
-      title: 'Average Attendance',
-      value: '92.5%',
+      title: `Attendance · ${activeClass.name}`,
+      value: `${activeClass.attendance}%`,
       icon: <Assessment />,
       color: '#3B82F6',
     },
@@ -272,7 +311,7 @@ const TeacherDashboard: React.FC = () => {
                   </ListItem>
                 ))}
               </List>
-              <Button variant="outlined" fullWidth sx={{ mt: 2 }}>
+              <Button variant="outlined" fullWidth sx={{ mt: 2 }} onClick={() => navigate('/attendance')}>
                 Mark Attendance
               </Button>
             </CardContent>
@@ -422,6 +461,9 @@ const TeacherDashboard: React.FC = () => {
             </CardContent>
           </Card>
         </Box>
+      </Box>
+      <Box sx={{ mt: 3 }}>
+        <AnnouncementsCard />
       </Box>
       <TeacherCertificates />
     </Box>

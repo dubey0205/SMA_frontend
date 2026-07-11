@@ -43,6 +43,7 @@ const LoginForm: React.FC = () => {
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm<LoginFormData>({
     resolver: yupResolver(schema),
@@ -51,6 +52,27 @@ const LoginForm: React.FC = () => {
   const onSubmit = async (data: LoginFormData) => {
     setError('');
     const result = await login(data.email, data.password);
+    if (!result.success) {
+      setError(result.error || 'Invalid email or password');
+    }
+  };
+
+  // Demo accounts: one click fills the form and signs in (password is never shown).
+  const demoAccounts: Array<{ role: string; email: string }> = [
+    { role: 'Admin', email: 'admin@school.com' },
+    { role: 'Principal', email: 'principal@school.com' },
+    { role: 'Teacher', email: 'teacher@school.com' },
+    { role: 'Accountant', email: 'accountant@school.com' },
+    { role: 'Librarian', email: 'librarian@school.com' },
+    { role: 'Parent', email: 'parent@school.com' },
+    { role: 'Student', email: 'student@school.com' },
+  ];
+
+  const quickLogin = async (email: string) => {
+    setError('');
+    setValue('email', email);
+    setValue('password', 'password');
+    const result = await login(email, 'password');
     if (!result.success) {
       setError(result.error || 'Invalid email or password');
     }
@@ -313,35 +335,34 @@ const LoginForm: React.FC = () => {
             border: '1px solid rgba(0, 65, 112, 0.1)',
             boxShadow: '0 4px 15px rgba(0, 0, 0, 0.05)',
           }}>
-            <Typography 
-              variant="body2" 
-              color="text.secondary" 
+            <Typography
+              variant="body2"
+              color="text.secondary"
               textAlign="center"
-              sx={{ 
+              sx={{
                 fontWeight: 600,
                 color: '#004170',
                 mb: 2,
               }}
             >
-              Demo Accounts:
+              Demo accounts — click a role to sign in
             </Typography>
-            <Box sx={{ 
-              display: 'grid', 
-              gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)' },
+            <Box sx={{
+              display: 'grid',
+              gridTemplateColumns: { xs: '1fr 1fr', sm: 'repeat(2, 1fr)' },
               gap: 1,
             }}>
-              {[
-                'admin@school.com',
-                'principal@school.com',
-                'teacher@school.com',
-                'accountant@school.com',
-                'librarian@school.com',
-                'parent@school.com',
-                'student@school.com',
-              ].map((email) => (
-                <Typography key={email} variant="caption" color="text.secondary" textAlign="center" sx={{ fontFamily: 'monospace' }}>
-                  {email} / password
-                </Typography>
+              {demoAccounts.map((acc) => (
+                <Button
+                  key={acc.email}
+                  size="small"
+                  variant="outlined"
+                  disabled={loading}
+                  onClick={() => quickLogin(acc.email)}
+                  sx={{ justifyContent: 'flex-start', textTransform: 'none' }}
+                >
+                  {acc.role}
+                </Button>
               ))}
             </Box>
           </Box>

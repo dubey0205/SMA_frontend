@@ -501,33 +501,36 @@ const AdminDashboard: React.FC = () => {
                 </PieChart>
               </ResponsiveContainer>
               <Box sx={{ mt: 2 }}>
-                {gradeDistribution.map((grade) => (
-                  <Box
-                    key={grade.name}
-                    sx={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      mb: 1,
-                    }}
-                  >
-                    <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                      <Box
-                        sx={{
-                          width: 12,
-                          height: 12,
-                          borderRadius: '50%',
-                          bgcolor: grade.color,
-                          mr: 1,
-                        }}
-                      />
-                      <Typography variant="body2">{grade.name}</Typography>
+                {(() => {
+                  const gradeTotal = gradeDistribution.reduce((sum, g) => sum + g.value, 0) || 1;
+                  return gradeDistribution.map((grade) => (
+                    <Box
+                      key={grade.name}
+                      sx={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        mb: 1,
+                      }}
+                    >
+                      <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                        <Box
+                          sx={{
+                            width: 12,
+                            height: 12,
+                            borderRadius: '50%',
+                            bgcolor: grade.color,
+                            mr: 1,
+                          }}
+                        />
+                        <Typography variant="body2">{grade.name}</Typography>
+                      </Box>
+                      <Typography variant="body2" fontWeight="bold">
+                        {grade.value.toLocaleString()} ({Math.round((grade.value / gradeTotal) * 100)}%)
+                      </Typography>
                     </Box>
-                    <Typography variant="body2" fontWeight="bold">
-                      {grade.value}%
-                    </Typography>
-                  </Box>
-                ))}
+                  ));
+                })()}
               </Box>
             </CardContent>
           </Card>
