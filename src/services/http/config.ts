@@ -7,7 +7,8 @@
  * that same service through real HTTP — with no change to the calling screen.
  */
 export const apiConfig = {
-  baseUrl: import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:5000/api',
+  // The backend is versioned; all routers mount under /api/v1.
+  baseUrl: import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:5000/api/v1',
   /** Default to mock unless explicitly disabled. */
   useMock: (import.meta.env.VITE_USE_MOCK ?? 'true') !== 'false',
   /** Simulated latency (ms) so mock flows feel like the network during demos. */

@@ -37,6 +37,7 @@ import {
   Quiz,
   NotificationsActive,
   Tune,
+  HowToReg,
 } from '@mui/icons-material';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
@@ -96,6 +97,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle, variant = 'persistent
     if (user?.role === UserRole.PRINCIPAL) {
       return [
         ...baseItems,
+        { title: 'Admission', path: '/admission', icon: <HowToReg /> },
         { title: 'Analytics', path: '/analytics', icon: <Analytics /> },
         { title: 'Students', path: '/students', icon: <Person /> },
         { title: 'Teachers', path: '/teachers', icon: <School /> },

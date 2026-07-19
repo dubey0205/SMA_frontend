@@ -31,6 +31,7 @@ const MockTestManagement = lazy(() => import('./components/mocktest/MockTestMana
 const StudentMockTests = lazy(() => import('./components/mocktest/StudentMockTests'));
 const NotificationManagement = lazy(() => import('./components/notifications/NotificationManagement'));
 const StudentList = lazy(() => import('./components/students/StudentList'));
+const AdmissionWorkflow = lazy(() => import('./components/admission/AdmissionWorkflow'));
 const TeacherList = lazy(() => import('./components/teachers/TeacherList'));
 const Analytics = lazy(() => import('./components/analytics/Analytics'));
 const Settings = lazy(() => import('./components/settings/Settings'));
@@ -316,6 +317,18 @@ const AppContent: React.FC = () => {
             <ProtectedRoute roles={[UserRole.ADMIN]}>
               <Layout>
                 <ScheduleManagement />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Admission workflow (Workflow 1) — backend-driven */}
+        <Route
+          path="/admission"
+          element={
+            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.PRINCIPAL]}>
+              <Layout>
+                <AdmissionWorkflow />
               </Layout>
             </ProtectedRoute>
           }

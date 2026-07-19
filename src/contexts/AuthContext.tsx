@@ -2,6 +2,8 @@ import React, { createContext, useContext, useState, useEffect, useCallback, use
 import type { User } from '../types/index';
 import { UserRole } from '../types/index';
 import { roleHasPermission } from '../config/permissions';
+import { apiClient } from '../services/http/apiClient';
+import { authToken } from '../services/http/authToken';
 import type { ReactNode } from 'react';
 
 interface AuthContextType {
@@ -113,6 +115,51 @@ const mockUsers: User[] = [
   },
 ];
 
+/**
+ * Map a backend role to the role this UI already uses.
+ * FD-001 renamed the platform role `parent` → `guardian`; the frontend still
+ * uses PARENT everywhere, so we translate at this boundary and leave every
+ * screen untouched (the frontend role migration is a separate, pending change).
+ */
+const backendRoleToUiRole = (role: string): UserRole => {
+  if (role === 'guardian') return UserRole.PARENT;
+  return (Object.values(UserRole) as string[]).includes(role) ? (role as UserRole) : UserRole.STUDENT;
+};
+
+/**
+ * Attempt a real backend sign-in. Returns the signed-in user on success, or
+ * null so the caller can fall back to the existing mock sign-in.
+ */
+async function tryBackendLogin(email: string, password: string): Promise<User | null> {
+  try {
+    const res = await apiClient.post<{ token: string; user: BackendUser }>('/auth/login', { email, password });
+    const { token, user } = res.data;
+    authToken.set(token);
+    return {
+      id: user.id,
+      email: user.email,
+      firstName: user.firstName,
+      lastName: user.lastName,
+      role: backendRoleToUiRole(user.role),
+      isActive: true,
+      createdAt: new Date().toISOString(),
+      lastLogin: new Date().toISOString(),
+    };
+  } catch {
+    // Unknown account, wrong password, or backend unavailable → use mock auth.
+    authToken.clear();
+    return null;
+  }
+}
+
+interface BackendUser {
+  id: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  role: string;
+}
+
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
@@ -142,16 +189,32 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     initializeAuth();
   }, []);
 
-  // Enhanced login with better error handling
+  // Enhanced login with better error handling.
+  //
+  // Admission integration: sign-in additionally obtains a REAL backend session
+  // token so authenticated admission calls work. Crucially, the signed-in user
+  // identity still comes from the existing mock user whenever one matches, so
+  // every other (still mocked) feature — which keys off these ids — behaves
+  // byte-for-byte as before. Only accounts the mock set does not have (e.g. the
+  // backend's guardian account) fall back to the backend's own profile.
   const login = useCallback(async (email: string, password: string): Promise<{ success: boolean; error?: string }> => {
     setLoading(true);
     try {
+      const backendUser = await tryBackendLogin(email, password);
+
       // Simulate API call delay
       await new Promise(resolve => setTimeout(resolve, 1000));
-      
+
       const foundUser = mockUsers.find(u => u.email === email);
-      
+
       if (!foundUser) {
+        // Not a mock account — accept it only if the backend authenticated it.
+        if (backendUser) {
+          setUser(backendUser);
+          localStorage.setItem('user', JSON.stringify(backendUser));
+          localStorage.setItem('authToken', 'backend');
+          return { success: true };
+        }
         return { success: false, error: 'User not found' };
       }
       
@@ -188,6 +251,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   // Enhanced logout
   const logout = useCallback(() => {
     setUser(null);
+    authToken.clear();
     localStorage.removeItem('user');
     localStorage.removeItem('authToken');
     localStorage.removeItem('userRole');

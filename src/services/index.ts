@@ -12,3 +12,17 @@ export { studentService } from './students.service';
 export type { StudentDTO } from './students.service';
 export type { ApiEnvelope, ListQuery, Pagination, ResponseMeta } from './http/types';
 export { apiConfig } from './http/config';
+
+// Admission (Workflow 1) — served by the real backend, not mocks.
+export { admissionService } from './admission.service';
+export type {
+  AdmissionState, AdmissionStatus, AdmissionTimeline, TimelineEntry,
+  CreateEnquiryInput, EnquiryCreated, OfferGenerated, OfferAccepted,
+  AdmissionCompleted, PaymentInput, GuardianRelationship,
+} from './admission.service';
+export { admissionErrorMessage, fieldErrors, ApiError } from './admission.errors';
+
+// Attention dashboard — backend-computed, frontend only renders.
+export { attentionService } from './attention.service';
+export type { AttentionView, AttentionCard, AttentionItem, AttentionActivity, Urgency } from './attention.service';
+export { authToken } from './http/authToken';

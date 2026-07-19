@@ -1,5 +1,6 @@
 import { apiConfig } from './config';
 import type { ApiEnvelope } from './types';
+import { authToken } from './authToken';
 import { DEMO_TENANT, tenantHeaders, type TenantContext } from '../../shared/types/tenant';
 
 /**
@@ -12,11 +13,14 @@ import { DEMO_TENANT, tenantHeaders, type TenantContext } from '../../shared/typ
 export class ApiError extends Error {
   code?: string;
   status: number;
-  constructor(message: string, status: number, code?: string) {
+  /** Per-field validation messages, when the backend supplies them. */
+  details?: Record<string, string[]>;
+  constructor(message: string, status: number, code?: string, details?: Record<string, string[]>) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
     this.code = code;
+    this.details = details;
   }
 }
 
@@ -33,18 +37,37 @@ async function request<T>(
     }
   }
 
-  const res = await fetch(url.toString(), {
-    method,
-    headers: {
-      'Content-Type': 'application/json',
-      ...tenantHeaders(tenant),
-    },
-    body: opts.body ? JSON.stringify(opts.body) : undefined,
-  });
+  const token = authToken.get();
+  let res: Response;
+  try {
+    res = await fetch(url.toString(), {
+      method,
+      headers: {
+        'Content-Type': 'application/json',
+        ...tenantHeaders(tenant),
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+    });
+  } catch {
+    // Network/CORS failure — the server is unreachable.
+    throw new ApiError('Cannot reach the server. Please check your connection.', 0, 'NETWORK_ERROR');
+  }
 
-  const envelope = (await res.json()) as ApiEnvelope<T>;
+  let envelope: ApiEnvelope<T>;
+  try {
+    envelope = (await res.json()) as ApiEnvelope<T>;
+  } catch {
+    throw new ApiError('The server returned an unreadable response.', res.status, 'BAD_RESPONSE');
+  }
+
   if (!res.ok || !envelope.success) {
-    throw new ApiError(envelope.message || 'Request failed', res.status, envelope.meta?.code);
+    throw new ApiError(
+      envelope.message || 'Request failed',
+      res.status,
+      envelope.meta?.code as string | undefined,
+      envelope.meta?.details as Record<string, string[]> | undefined,
+    );
   }
   return envelope;
 }

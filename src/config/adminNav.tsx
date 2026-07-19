@@ -14,6 +14,7 @@ import {
   NotificationsActive,
   Security,
   Settings,
+  HowToReg,
 } from '@mui/icons-material';
 
 export interface AdminNavChild {
@@ -36,6 +37,7 @@ export interface AdminNavEntry {
  * from the "Customize menu" dialog. Dashboard is always shown separately.
  */
 export const ADMIN_NAV_CATALOG: AdminNavEntry[] = [
+  { id: 'admission', title: 'Admission', path: '/admission', icon: <HowToReg /> },
   {
     id: 'users',
     title: 'User Management',
@@ -74,6 +76,6 @@ export const ADMIN_NAV_CATALOG: AdminNavEntry[] = [
 ];
 
 /** Limited starting set so the admin sidebar isn't cluttered. */
-export const ADMIN_NAV_DEFAULT_IDS = ['users', 'analytics', 'settings'];
+export const ADMIN_NAV_DEFAULT_IDS = ['admission', 'users', 'analytics', 'settings'];
 
 export const ADMIN_NAV_STORAGE_KEY = 'vidyahive_admin_nav';

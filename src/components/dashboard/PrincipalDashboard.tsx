@@ -42,6 +42,7 @@ import {
 import { useAuth } from '../../contexts/AuthContext';
 import { BRAND } from '../../config/brandColors';
 import { SCHOOL_STATS } from '../../config/demoSchool';
+import PrincipalAttention from './PrincipalAttention';
 
 // ----- Palette -----
 const PALETTE = {
@@ -171,6 +172,9 @@ const PrincipalDashboard: React.FC = () => {
           Welcome back, {principalName}. Here is the academic and staff overview for your school.
         </Typography>
       </Box>
+
+      {/* Operational attention — live from the admission workflow engine. */}
+      <PrincipalAttention />
 
       {/* KPI Cards */}
       <Box
