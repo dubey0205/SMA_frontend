@@ -38,6 +38,7 @@ import {
   NotificationsActive,
   Tune,
   HowToReg,
+  Insights,
 } from '@mui/icons-material';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
@@ -98,6 +99,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle, variant = 'persistent
       return [
         ...baseItems,
         { title: 'Admission', path: '/admission', icon: <HowToReg /> },
+        { title: 'Student Development', path: '/development', icon: <Insights /> },
         { title: 'Fees', path: '/fees', icon: <Receipt /> },
         { title: 'Analytics', path: '/analytics', icon: <Analytics /> },
         { title: 'Students', path: '/students', icon: <Person /> },
@@ -131,6 +133,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle, variant = 'persistent
         ...baseItems,
         { title: 'Classes', path: '/classes', icon: <Class /> },
         { title: 'Attendance', path: '/attendance', icon: <Assessment /> },
+        { title: 'Student Development', path: '/development', icon: <Insights /> },
         { title: 'Grades', path: '/grades', icon: <Assessment /> },
         { title: 'Students', path: '/students', icon: <People /> },
         { title: 'Assignments', path: '/assignments', icon: <Book /> },

@@ -36,6 +36,13 @@ export type {
   Worklist, ProposeConcessionInput,
 } from './fee.service';
 
+// Student Development (Workflow 4) — growth & support, served by the real backend.
+export { developmentService, STATE_LABEL, INTERVENTION_LABEL } from './development.service';
+export type {
+  CaseState, SupportDimension, InterventionType, ReviewOutcome,
+  DevelopmentCase, NeedsSupport, Worklist as DevWorklist, StudentProfile, GrowthEntry, OpenCaseInput,
+} from './development.service';
+
 // Attention dashboard — backend-computed, frontend only renders.
 export { attentionService } from './attention.service';
 export type { AttentionView, AttentionCard, AttentionItem, AttentionActivity, Urgency } from './attention.service';

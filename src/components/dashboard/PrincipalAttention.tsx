@@ -55,11 +55,19 @@ const CTA_VERB: Record<string, string> = {
   fee_decisions: 'Review & decide',
   fee_follow_ups: 'Open fees',
   fee_reminders_due: 'Open fees',
+  dev_needs_support: 'Review support',
+  dev_awaiting_approval: 'Review & approve',
+  dev_due_review: 'Record review',
+  dev_no_improvement: 'Reshape / escalate',
+  dev_ready_recognition: 'Recognise',
 };
 
 /** Where a card/activity routes, by the workflow that raised it. */
 const routeForSource = (source?: string) =>
-  source === 'attendance' ? '/attendance' : source === 'fees' ? '/fees' : '/admission';
+  source === 'attendance' ? '/attendance'
+    : source === 'fees' ? '/fees'
+      : source === 'development' ? '/development'
+        : '/admission';
 
 /** One line of detail inside a card, plus whether it is time-critical. */
 const describeItem = (card: AttentionCard, item: AttentionItem): { text: string; urgent: boolean } => {
@@ -84,6 +92,13 @@ const describeItem = (card: AttentionCard, item: AttentionItem): { text: string;
     const amount = item.outstanding !== undefined ? formatINR(item.outstanding) : '';
     const note = item.note ? ` · ${item.note}` : '';
     return { text: `${item.applicantName} · ${amount}${note}`, urgent: card.key === 'fee_decisions' || card.key === 'fee_follow_ups' };
+  }
+  // Student development cards (fourth workflow) — support & growth.
+  if (card.source === 'development') {
+    const who = `${item.applicantName}${item.grade ? ` · Class ${item.grade}-${item.section}` : ''}`;
+    const note = item.note ? ` · ${item.note}` : '';
+    const positive = card.key === 'dev_ready_recognition' || card.key === 'dev_recognised';
+    return { text: `${who}${note}`, urgent: !positive && (card.key === 'dev_awaiting_approval' || card.key === 'dev_needs_support' || card.key === 'dev_no_improvement') };
   }
   if (card.key === 'documents_pending_verification') {
     return { text: `${item.applicantName ?? 'Applicant'} — ${(item.pending ?? []).join(', ')}`, urgent: false };

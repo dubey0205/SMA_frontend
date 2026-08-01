@@ -47,6 +47,7 @@ const GradeManagement = lazy(() => import('./components/grades/GradeManagement')
 const AssignmentManagement = lazy(() => import('./components/assignments/AssignmentManagement'));
 const ChildrenManagement = lazy(() => import('./components/parent/ChildrenManagement'));
 const GuardianFees = lazy(() => import('./components/parent/GuardianFees'));
+const StudentDevelopment = lazy(() => import('./components/development/StudentDevelopment'));
 const AcademicProgress = lazy(() => import('./components/parent/AcademicProgress'));
 const Communication = lazy(() => import('./components/parent/Communication'));
 const AttendanceView = lazy(() => import('./components/parent/AttendanceView'));
@@ -374,6 +375,18 @@ const AppContent: React.FC = () => {
             <ProtectedRoute roles={[UserRole.TEACHER, UserRole.STUDENT]}>
               <Layout>
                 <ScheduleManagement />
+              </Layout>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Student Development (Workflow 4) — teacher/principal/admin */}
+        <Route
+          path="/development"
+          element={
+            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.TEACHER, UserRole.PRINCIPAL]}>
+              <Layout>
+                <StudentDevelopment />
               </Layout>
             </ProtectedRoute>
           }
