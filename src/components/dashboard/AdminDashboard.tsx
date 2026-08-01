@@ -84,7 +84,7 @@ const AdminDashboard: React.FC = () => {
   // ----- Global dashboard filters (top-right) -----
   const classOptions = ['All Classes', 'Grade 6', 'Grade 7', 'Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'];
   const sectionOptions = ['All Sections', 'A', 'B', 'C', 'D'];
-  const teacherOptions = ['All Teachers', 'Sarah Johnson', 'Michael Chen', 'Emily Rodriguez', 'David Kim', 'Priya Sharma'];
+  const teacherOptions = ['All Teachers', 'Priya Sharma', 'Rahul Deshpande', 'Meera Krishnan', 'Arjun Reddy', 'Sneha Kulkarni'];
   const periodOptions = [
     { value: 'monthly', label: 'Monthly' },
     { value: 'quarterly', label: 'Quarterly' },
@@ -100,7 +100,7 @@ const AdminDashboard: React.FC = () => {
   // Mock data derived from the active filters (academic reporting periods only).
   const { attendanceData, feeCollectionData, gradeDistribution, statsCards } = useMemo(() => {
     const periodLabels: Record<string, string[]> = {
-      monthly: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+      monthly: ['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
       quarterly: ['Q1', 'Q2', 'Q3', 'Q4'],
       'half-yearly': ['H1', 'H2'],
       annual: ['2022-23', '2023-24', '2024-25'],
@@ -133,18 +133,18 @@ const AdminDashboard: React.FC = () => {
     const totalCollected = fee.reduce((s, d) => s + d.collected, 0);
 
     const grades = [
-      { name: 'A+', value: Math.round(students * 0.25), color: '#10b981' },
-      { name: 'A', value: Math.round(students * 0.35), color: '#1E40AF' },
-      { name: 'B+', value: Math.round(students * 0.20), color: '#3B82F6' },
-      { name: 'B', value: Math.round(students * 0.15), color: '#60A5FA' },
+      { name: 'A+', value: Math.round(students * 0.25), color: BRAND.green },
+      { name: 'A', value: Math.round(students * 0.35), color: BRAND.navy },
+      { name: 'B+', value: Math.round(students * 0.20), color: BRAND.blue },
+      { name: 'B', value: Math.round(students * 0.15), color: BRAND.gold },
       { name: 'C', value: Math.round(students * 0.05), color: BRAND.grey },
     ];
 
     const cards = [
-      { title: 'Total Students', value: students.toLocaleString(), change: '+12%', changeType: 'increase', icon: <People />, color: '#1E40AF' },
-      { title: filterTeacher !== 'All Teachers' ? 'Selected Teacher' : 'Total Teachers', value: teachers.toLocaleString(), change: '+5%', changeType: 'increase', icon: <School />, color: '#3B82F6' },
-      { title: 'Attendance Rate', value: `${avgAttendance}%`, change: '+2.1%', changeType: 'increase', icon: <Assessment />, color: '#60A5FA' },
-      { title: 'Fee Collection', value: formatINR(totalCollected), change: '+8.5%', changeType: 'increase', icon: <Payment />, color: BRAND.grey },
+      { title: 'Total Students', value: students.toLocaleString(), change: '+2.4% vs last term', changeType: 'increase', icon: <People />, color: BRAND.navy },
+      { title: filterTeacher !== 'All Teachers' ? 'Selected Teacher' : 'Total Teachers', value: teachers.toLocaleString(), change: '-1.2% vs last term', changeType: 'decrease', icon: <School />, color: BRAND.blue },
+      { title: 'Attendance Rate', value: `${avgAttendance}%`, change: '+0.8% vs last month', changeType: 'increase', icon: <Assessment />, color: BRAND.gold },
+      { title: 'Fee Collection', value: formatINR(totalCollected), change: '-3.1% vs last month', changeType: 'decrease', icon: <Payment />, color: BRAND.grey },
     ];
 
     return { attendanceData: attendance, feeCollectionData: fee, gradeDistribution: grades, statsCards: cards };
@@ -154,14 +154,14 @@ const AdminDashboard: React.FC = () => {
     {
       id: '1',
       type: 'New Student',
-      description: 'Emma Johnson enrolled in Grade 10',
+      description: 'Vivaan Reddy enrolled in Grade 10',
       timestamp: '2 hours ago',
       status: 'completed',
     },
     {
       id: '2',
       type: 'Fee Payment',
-      description: 'Payment received from Mike Smith',
+      description: 'Payment received from Ishaan Gupta',
       timestamp: '4 hours ago',
       status: 'completed',
     },
@@ -458,14 +458,14 @@ const AdminDashboard: React.FC = () => {
                   <Line
                     type="monotone"
                     dataKey="present"
-                    stroke="#3b82f6"
+                    stroke={BRAND.blue}
                     strokeWidth={3}
                     name="Present"
                   />
                   <Line
                     type="monotone"
                     dataKey="absent"
-                    stroke="#ef4444"
+                    stroke={BRAND.red}
                     strokeWidth={3}
                     name="Absent"
                   />
@@ -555,8 +555,8 @@ const AdminDashboard: React.FC = () => {
                 <XAxis dataKey="month" />
                 <YAxis />
                 <Tooltip />
-                <Bar dataKey="collected" fill="#10b981" name="Collected" />
-                <Bar dataKey="pending" fill="#3B82F6" name="Pending" />
+                <Bar dataKey="collected" fill={BRAND.green} name="Collected" />
+                <Bar dataKey="pending" fill={BRAND.amber} name="Pending" />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>

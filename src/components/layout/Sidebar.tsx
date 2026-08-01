@@ -98,6 +98,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle, variant = 'persistent
       return [
         ...baseItems,
         { title: 'Admission', path: '/admission', icon: <HowToReg /> },
+        { title: 'Fees', path: '/fees', icon: <Receipt /> },
         { title: 'Analytics', path: '/analytics', icon: <Analytics /> },
         { title: 'Students', path: '/students', icon: <Person /> },
         { title: 'Teachers', path: '/teachers', icon: <School /> },
@@ -108,7 +109,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle, variant = 'persistent
     if (user?.role === UserRole.ACCOUNTANT) {
       return [
         ...baseItems,
-        { title: 'Fee Management', path: '/fees', icon: <Receipt /> },
+        { title: 'Fee Relationships', path: '/fees', icon: <Receipt /> },
         { title: 'Students', path: '/students', icon: <Person /> },
         { title: 'Question Papers', path: '/pyq', icon: <MenuBook /> },
         { title: 'Notifications', path: '/notifications', icon: <NotificationsActive /> },

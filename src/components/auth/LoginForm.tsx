@@ -11,12 +11,16 @@ import {
   IconButton,
   Link,
   CircularProgress,
+  Stack,
 } from '@mui/material';
 import {
   Visibility,
   VisibilityOff,
   Email,
   Lock,
+  BoltRounded,
+  AccountTreeRounded,
+  TimelineRounded,
 } from '@mui/icons-material';
 import VidyaHiveLogo from '../common/VidyaHiveLogo';
 import { useForm } from 'react-hook-form';
@@ -34,6 +38,25 @@ interface LoginFormData {
   email: string;
   password: string;
 }
+
+// What the brand panel promises — the product thesis in three lines.
+const VALUE_PROPS = [
+  { icon: <BoltRounded />, title: 'Attention first', body: 'See exactly what needs a decision — before you go looking.' },
+  { icon: <AccountTreeRounded />, title: 'Guided workflows', body: 'Admissions run as one guided flow, never scattered forms.' },
+  { icon: <TimelineRounded />, title: 'Every action, on a timeline', body: 'Nothing happens silently — every step is recorded.' },
+];
+
+// Demo accounts: one click fills the form and signs in (password is never shown).
+// Principal leads — this is who the product is built to serve.
+const demoAccounts: Array<{ role: string; email: string; hint: string }> = [
+  { role: 'Principal', email: 'principal@school.com', hint: 'What needs my attention today' },
+  { role: 'Admin', email: 'admin@school.com', hint: 'Run the school' },
+  { role: 'Teacher', email: 'teacher@school.com', hint: 'Classroom & assessments' },
+  { role: 'Accountant', email: 'accountant@school.com', hint: 'Fees & collections' },
+  { role: 'Librarian', email: 'librarian@school.com', hint: 'Library operations' },
+  { role: 'Parent', email: 'parent@school.com', hint: 'My child at school' },
+  { role: 'Student', email: 'student@school.com', hint: 'My learning' },
+];
 
 const LoginForm: React.FC = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -57,17 +80,6 @@ const LoginForm: React.FC = () => {
     }
   };
 
-  // Demo accounts: one click fills the form and signs in (password is never shown).
-  const demoAccounts: Array<{ role: string; email: string }> = [
-    { role: 'Admin', email: 'admin@school.com' },
-    { role: 'Principal', email: 'principal@school.com' },
-    { role: 'Teacher', email: 'teacher@school.com' },
-    { role: 'Accountant', email: 'accountant@school.com' },
-    { role: 'Librarian', email: 'librarian@school.com' },
-    { role: 'Parent', email: 'parent@school.com' },
-    { role: 'Student', email: 'student@school.com' },
-  ];
-
   const quickLogin = async (email: string) => {
     setError('');
     setValue('email', email);
@@ -79,297 +91,184 @@ const LoginForm: React.FC = () => {
   };
 
   return (
-    <Box
-      sx={{
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        background: 'linear-gradient(135deg, #004170 0%, #0056B3 50%, #0077CC 100%)',
-        backgroundSize: '400% 400%',
-        animation: 'gradientShift 8s ease infinite',
-        p: 2,
-        position: 'relative',
-        '&::before': {
-          content: '""',
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          background: 'radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 0%, transparent 50%)',
-          pointerEvents: 'none',
-        },
-        '@keyframes gradientShift': {
-          '0%': { backgroundPosition: '0% 50%' },
-          '50%': { backgroundPosition: '100% 50%' },
-          '100%': { backgroundPosition: '0% 50%' },
-        },
-      }}
-    >
-      <Card
+    <Box sx={{ minHeight: '100vh', display: 'flex', bgcolor: 'background.default' }}>
+      {/* Brand panel — the product thesis. Hidden on small screens. */}
+      <Box
         sx={{
-          maxWidth: 450,
-          width: '100%',
-          borderRadius: 4,
-          boxShadow: '0 25px 50px rgba(0,0,0,0.15), 0 10px 30px rgba(0,0,0,0.1)',
-          backdropFilter: 'blur(10px)',
-          background: 'rgba(255, 255, 255, 0.95)',
-          border: '1px solid rgba(255, 255, 255, 0.2)',
-          transform: 'translateY(0)',
-          transition: 'all 0.3s ease-in-out',
-          '&:hover': {
-            transform: 'translateY(-5px)',
-            boxShadow: '0 35px 70px rgba(0,0,0,0.2), 0 15px 40px rgba(0,0,0,0.15)',
-          },
+          display: { xs: 'none', md: 'flex' },
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          width: '44%',
+          maxWidth: 560,
+          p: 6,
+          color: '#fff',
+          background: (t) => `linear-gradient(160deg, ${t.palette.primary.dark} 0%, ${t.palette.primary.main} 100%)`,
         }}
       >
-        <CardContent sx={{ p: 5 }}>
-          <Box sx={{ textAlign: 'center', mb: 5 }}>
-            <Box sx={{ display: 'flex', justifyContent: 'center', mb: 3 }}>
-              <VidyaHiveLogo 
-                size="large" 
-                variant="full" 
-                color="primary"
-                sx={{ 
-                  transform: 'scale(1)',
-                  transition: 'transform 0.3s ease-in-out',
-                  '&:hover': {
-                    transform: 'scale(1.05)',
-                  },
-                }}
-              />
-            </Box>
-            <Typography 
-              variant="h3" 
-              component="h1" 
-              gutterBottom 
-              fontWeight="bold"
-              sx={{ 
-                background: 'linear-gradient(135deg, #004170 0%, #0056B3 100%)',
-                backgroundClip: 'text',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                mb: 1,
-              }}
-            >
-              Welcome Back
-            </Typography>
-            <Typography 
-              variant="h6" 
-              color="text.secondary"
-              sx={{ 
-                fontWeight: 400,
-                opacity: 0.8,
-              }}
-            >
-              Sign in to your School Management Account
-            </Typography>
-          </Box>
+        <VidyaHiveLogo size="large" variant="full" color="white" />
 
-          {error && (
-            <Alert severity="error" sx={{ mb: 3 }}>
-              {error}
-            </Alert>
-          )}
+        <Box sx={{ my: 'auto', py: 6 }}>
+          <Typography variant="h3" sx={{ color: '#fff', fontWeight: 700, mb: 1.5, letterSpacing: '-0.02em' }}>
+            The School Operating System
+          </Typography>
+          <Typography variant="body1" sx={{ color: 'rgba(255,255,255,0.82)', mb: 5, maxWidth: 420 }}>
+            Not another ERP of disconnected screens. Vidya Hive runs your school as workflows —
+            and surfaces the decisions that need you.
+          </Typography>
 
-          <form onSubmit={handleSubmit(onSubmit)}>
-            <TextField
-              {...register('email')}
-              fullWidth
-              label="Email Address"
-              type="email"
-              margin="normal"
-              error={!!errors.email}
-              helperText={errors.email?.message}
-              sx={{
-                '& .MuiOutlinedInput-root': {
-                  borderRadius: 2,
-                  transition: 'all 0.3s ease-in-out',
-                  '&:hover': {
-                    '& .MuiOutlinedInput-notchedOutline': {
-                      borderColor: '#004170',
-                      borderWidth: 2,
-                    },
-                  },
-                  '&.Mui-focused': {
-                    '& .MuiOutlinedInput-notchedOutline': {
-                      borderColor: '#004170',
-                      borderWidth: 2,
-                    },
-                  },
-                },
-              }}
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <Email sx={{ color: '#004170' }} />
-                  </InputAdornment>
-                ),
-              }}
-            />
-
-            <TextField
-              {...register('password')}
-              fullWidth
-              label="Password"
-              type={showPassword ? 'text' : 'password'}
-              margin="normal"
-              error={!!errors.password}
-              helperText={errors.password?.message}
-              sx={{
-                '& .MuiOutlinedInput-root': {
-                  borderRadius: 2,
-                  transition: 'all 0.3s ease-in-out',
-                  '&:hover': {
-                    '& .MuiOutlinedInput-notchedOutline': {
-                      borderColor: '#004170',
-                      borderWidth: 2,
-                    },
-                  },
-                  '&.Mui-focused': {
-                    '& .MuiOutlinedInput-notchedOutline': {
-                      borderColor: '#004170',
-                      borderWidth: 2,
-                    },
-                  },
-                },
-              }}
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <Lock sx={{ color: '#004170' }} />
-                  </InputAdornment>
-                ),
-                endAdornment: (
-                  <InputAdornment position="end">
-                    <IconButton
-                      onClick={() => setShowPassword(!showPassword)}
-                      edge="end"
-                      sx={{ color: '#004170' }}
-                    >
-                      {showPassword ? <VisibilityOff /> : <Visibility />}
-                    </IconButton>
-                  </InputAdornment>
-                ),
-              }}
-            />
-
-            <Button
-              type="submit"
-              fullWidth
-              variant="contained"
-              size="large"
-              disabled={loading}
-              sx={{
-                mt: 4,
-                mb: 3,
-                py: 2,
-                fontSize: '1.1rem',
-                fontWeight: 600,
-                borderRadius: 2,
-                background: 'linear-gradient(135deg, #004170 0%, #0056B3 100%)',
-                boxShadow: '0 8px 25px rgba(0, 65, 112, 0.3)',
-                transition: 'all 0.3s ease-in-out',
-                '&:hover': {
-                  background: 'linear-gradient(135deg, #002E4D 0%, #004170 100%)',
-                  boxShadow: '0 12px 35px rgba(0, 65, 112, 0.4)',
-                  transform: 'translateY(-2px)',
-                },
-                '&:active': {
-                  transform: 'translateY(0)',
-                },
-              }}
-            >
-              {loading ? <CircularProgress size={24} /> : 'Sign In'}
-            </Button>
-
-            <Box sx={{ textAlign: 'center', mt: 3 }}>
-              <Link 
-                component={RouterLink} 
-                to="/forgot-password" 
-                variant="body2" 
-                sx={{ 
-                  textDecoration: 'none', 
-                  color: '#004170',
-                  fontWeight: 500,
-                  transition: 'all 0.3s ease-in-out',
-                  '&:hover': {
-                    color: '#002E4D',
-                    textDecoration: 'underline',
-                  },
-                }}
-              >
-                Forgot password?
-              </Link>
-            </Box>
-
-            <Box sx={{ textAlign: 'center', mt: 4 }}>
-              <Typography variant="body2" color="text.secondary">
-                Don't have an account?{' '}
-                <Link 
-                  component={RouterLink} 
-                  to="/onboarding" 
-                  sx={{ 
-                    textDecoration: 'none', 
-                    fontWeight: 600, 
-                    color: '#004170',
-                    transition: 'all 0.3s ease-in-out',
-                    '&:hover': {
-                      color: '#002E4D',
-                      textDecoration: 'underline',
-                    },
+          <Stack spacing={3}>
+            {VALUE_PROPS.map((v) => (
+              <Stack key={v.title} direction="row" spacing={2} alignItems="flex-start">
+                <Box
+                  sx={{
+                    width: 40, height: 40, flexShrink: 0, borderRadius: 2,
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    bgcolor: 'rgba(255,255,255,0.14)', color: '#fff',
                   }}
                 >
-                  Sign up
-                </Link>
-              </Typography>
-            </Box>
-          </form>
+                  {v.icon}
+                </Box>
+                <Box>
+                  <Typography sx={{ color: '#fff', fontWeight: 600 }}>{v.title}</Typography>
+                  <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.75)' }}>{v.body}</Typography>
+                </Box>
+              </Stack>
+            ))}
+          </Stack>
+        </Box>
 
-          <Box sx={{ 
-            mt: 5, 
-            p: 3, 
-            background: 'linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%)',
-            borderRadius: 3,
-            border: '1px solid rgba(0, 65, 112, 0.1)',
-            boxShadow: '0 4px 15px rgba(0, 0, 0, 0.05)',
-          }}>
-            <Typography
-              variant="body2"
-              color="text.secondary"
-              textAlign="center"
-              sx={{
-                fontWeight: 600,
-                color: '#004170',
-                mb: 2,
-              }}
-            >
-              Demo accounts — click a role to sign in
-            </Typography>
-            <Box sx={{
-              display: 'grid',
-              gridTemplateColumns: { xs: '1fr 1fr', sm: 'repeat(2, 1fr)' },
-              gap: 1,
-            }}>
-              {demoAccounts.map((acc) => (
-                <Button
-                  key={acc.email}
-                  size="small"
-                  variant="outlined"
-                  disabled={loading}
-                  onClick={() => quickLogin(acc.email)}
-                  sx={{ justifyContent: 'flex-start', textTransform: 'none' }}
-                >
-                  {acc.role}
-                </Button>
-              ))}
+        <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.6)' }}>
+          Vidya Hive · Prototype
+        </Typography>
+      </Box>
+
+      {/* Sign-in panel */}
+      <Box
+        sx={{
+          flexGrow: 1,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          p: { xs: 2, sm: 4 },
+        }}
+      >
+        <Card sx={{ width: '100%', maxWidth: 440 }}>
+          <CardContent sx={{ p: { xs: 3, sm: 5 } }}>
+            {/* Logo only shows here on small screens (brand panel is hidden there) */}
+            <Box sx={{ display: { xs: 'flex', md: 'none' }, justifyContent: 'center', mb: 3 }}>
+              <VidyaHiveLogo size="large" variant="full" color="primary" />
             </Box>
-          </Box>
-        </CardContent>
-      </Card>
+
+            <Typography variant="h4" component="h1" sx={{ fontWeight: 700, mb: 0.5 }}>
+              Sign in
+            </Typography>
+            <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+              Welcome back to Vidya Hive.
+            </Typography>
+
+            {error && (
+              <Alert severity="error" sx={{ mb: 2 }}>
+                {error}
+              </Alert>
+            )}
+
+            <form onSubmit={handleSubmit(onSubmit)}>
+              <TextField
+                {...register('email')}
+                fullWidth
+                label="Email address"
+                type="email"
+                margin="normal"
+                error={!!errors.email}
+                helperText={errors.email?.message}
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <Email fontSize="small" sx={{ color: 'text.secondary' }} />
+                    </InputAdornment>
+                  ),
+                }}
+              />
+
+              <TextField
+                {...register('password')}
+                fullWidth
+                label="Password"
+                type={showPassword ? 'text' : 'password'}
+                margin="normal"
+                error={!!errors.password}
+                helperText={errors.password?.message}
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <Lock fontSize="small" sx={{ color: 'text.secondary' }} />
+                    </InputAdornment>
+                  ),
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <IconButton onClick={() => setShowPassword(!showPassword)} edge="end" size="small">
+                        {showPassword ? <VisibilityOff fontSize="small" /> : <Visibility fontSize="small" />}
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                }}
+              />
+
+              <Button
+                type="submit"
+                fullWidth
+                variant="contained"
+                size="large"
+                disabled={loading}
+                sx={{ mt: 3, mb: 2, py: 1.25 }}
+              >
+                {loading ? <CircularProgress size={22} color="inherit" /> : 'Sign in'}
+              </Button>
+
+              <Stack direction="row" justifyContent="space-between" alignItems="center">
+                <Link component={RouterLink} to="/forgot-password" variant="body2" color="primary" underline="hover">
+                  Forgot password?
+                </Link>
+                <Typography variant="body2" color="text.secondary">
+                  New here?{' '}
+                  <Link component={RouterLink} to="/onboarding" color="primary" underline="hover" sx={{ fontWeight: 600 }}>
+                    Request access
+                  </Link>
+                </Typography>
+              </Stack>
+            </form>
+
+            {/* Demo affordance — reframed for principals, Principal first. */}
+            <Box sx={{ mt: 4, pt: 3, borderTop: (t) => `1px solid ${t.palette.divider}` }}>
+              <Typography variant="subtitle2" sx={{ mb: 1.5 }}>
+                Explore Vidya Hive as…
+              </Typography>
+              <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 1 }}>
+                {demoAccounts.map((acc) => (
+                  <Button
+                    key={acc.email}
+                    variant="outlined"
+                    disabled={loading}
+                    onClick={() => quickLogin(acc.email)}
+                    sx={{ justifyContent: 'flex-start', textAlign: 'left', px: 1.5, py: 1 }}
+                  >
+                    <Box sx={{ minWidth: 0 }}>
+                      <Typography variant="body2" sx={{ fontWeight: 600, color: 'inherit', lineHeight: 1.3 }}>
+                        {acc.role}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary" noWrap sx={{ display: 'block' }}>
+                        {acc.hint}
+                      </Typography>
+                    </Box>
+                  </Button>
+                ))}
+              </Box>
+            </Box>
+          </CardContent>
+        </Card>
+      </Box>
     </Box>
   );
 };
 
-export default LoginForm; 
+export default LoginForm;

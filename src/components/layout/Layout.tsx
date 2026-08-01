@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Box, CssBaseline, useTheme, useMediaQuery } from '@mui/material';
-import { ThemeProvider } from '@mui/material/styles';
+import { Box, useTheme, useMediaQuery } from '@mui/material';
 import { Toaster } from 'react-hot-toast';
 import Sidebar from './Sidebar';
 import Header from './Header';
@@ -26,7 +25,6 @@ const LayoutContent: React.FC<LayoutProps> = ({ children }) => {
 
   return (
     <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: 'background.default' }}>
-      <CssBaseline />
       <Sidebar
         open={sidebarOpen}
         onToggle={handleSidebarToggle}
@@ -86,10 +84,6 @@ const LayoutContent: React.FC<LayoutProps> = ({ children }) => {
   );
 };
 
-const Layout: React.FC<LayoutProps> = ({ children }) => (
-  <ThemeProvider theme={theme}>
-    <LayoutContent>{children}</LayoutContent>
-  </ThemeProvider>
-);
+const Layout: React.FC<LayoutProps> = ({ children }) => <LayoutContent>{children}</LayoutContent>;
 
 export default Layout;

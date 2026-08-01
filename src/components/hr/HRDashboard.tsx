@@ -98,11 +98,11 @@ const attendanceTrend = [
 ];
 
 const recentLeaveRequests: LeaveRequestRow[] = [
-  { id: '1', employee: 'Sarah Johnson', type: 'Casual Leave', from: '2026-06-20', to: '2026-06-22', status: 'Approved' },
-  { id: '2', employee: 'Michael Chen', type: 'Sick Leave', from: '2026-06-21', to: '2026-06-21', status: 'Pending' },
-  { id: '3', employee: 'Priya Sharma', type: 'Earned Leave', from: '2026-06-18', to: '2026-06-25', status: 'Pending' },
-  { id: '4', employee: 'David Kim', type: 'Casual Leave', from: '2026-06-15', to: '2026-06-16', status: 'Rejected' },
-  { id: '5', employee: 'Emily Rodriguez', type: 'Maternity Leave', from: '2026-06-01', to: '2026-08-30', status: 'Approved' },
+  { id: '1', employee: 'Priya Sharma', type: 'Casual Leave', from: '2026-07-20', to: '2026-07-22', status: 'Approved' },
+  { id: '2', employee: 'Rahul Deshpande', type: 'Sick Leave', from: '2026-07-21', to: '2026-07-21', status: 'Pending' },
+  { id: '3', employee: 'Priya Sharma', type: 'Earned Leave', from: '2026-07-18', to: '2026-07-25', status: 'Pending' },
+  { id: '4', employee: 'Arjun Reddy', type: 'Casual Leave', from: '2026-07-15', to: '2026-07-16', status: 'Rejected' },
+  { id: '5', employee: 'Meera Krishnan', type: 'Maternity Leave', from: '2026-07-01', to: '2026-08-30', status: 'Approved' },
 ];
 
 const statusColor = (status: LeaveRequestRow['status']) => {

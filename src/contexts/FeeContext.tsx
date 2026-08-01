@@ -42,27 +42,27 @@ export interface PaymentRecord {
 const DEMO_PARENT_ID = '3';
 
 const initialFees: FeeRecord[] = [
-  // ── Emma Johnson (child of the demo parent) ──
-  { id: 'f1', studentId: 's1', studentName: 'Emma Johnson', className: 'Grade 10', section: 'A', feeType: 'Tuition', description: 'Tuition Fee – Semester 1', amount: 3000, dueDate: '2026-01-15', status: 'paid', parentId: DEMO_PARENT_ID, parentContact: '+91 98765 43210' },
-  { id: 'f2', studentId: 's1', studentName: 'Emma Johnson', className: 'Grade 10', section: 'A', feeType: 'Transport', description: 'Transport Fee – January', amount: 1000, dueDate: '2026-07-10', status: 'pending', parentId: DEMO_PARENT_ID, parentContact: '+91 98765 43210' },
-  { id: 'f3', studentId: 's1', studentName: 'Emma Johnson', className: 'Grade 10', section: 'A', feeType: 'Library', description: 'Library Fee – December', amount: 500, dueDate: '2026-06-20', status: 'overdue', parentId: DEMO_PARENT_ID, parentContact: '+91 98765 43210' },
-  // ── Michael Johnson (child of the demo parent) ──
-  { id: 'f4', studentId: 's2', studentName: 'Michael Johnson', className: 'Grade 8', section: 'B', feeType: 'Tuition', description: 'Tuition Fee – Semester 1', amount: 2500, dueDate: '2026-01-15', status: 'paid', parentId: DEMO_PARENT_ID, parentContact: '+91 98765 43210' },
-  { id: 'f5', studentId: 's2', studentName: 'Michael Johnson', className: 'Grade 8', section: 'B', feeType: 'Laboratory', description: 'Laboratory Fee – January', amount: 1000, dueDate: '2026-07-20', status: 'pending', parentId: DEMO_PARENT_ID, parentContact: '+91 98765 43210' },
+  // ── Aanya Sharma (child of the demo parent) ──
+  { id: 'f1', studentId: 's1', studentName: 'Aanya Sharma', className: 'Class 8', section: 'A', feeType: 'Tuition', description: 'Tuition Fee – Term 1', amount: 4000, dueDate: '2026-07-15', status: 'paid', parentId: DEMO_PARENT_ID, parentContact: '+91 98765 43210' },
+  { id: 'f2', studentId: 's1', studentName: 'Aanya Sharma', className: 'Class 8', section: 'A', feeType: 'Transport', description: 'Transport Fee – July', amount: 1500, dueDate: '2026-08-10', status: 'pending', parentId: DEMO_PARENT_ID, parentContact: '+91 98765 43210' },
+  { id: 'f3', studentId: 's1', studentName: 'Aanya Sharma', className: 'Class 8', section: 'A', feeType: 'Library', description: 'Library Fee – Term 1', amount: 800, dueDate: '2026-07-20', status: 'overdue', parentId: DEMO_PARENT_ID, parentContact: '+91 98765 43210' },
+  // ── Arjun Sharma (child of the demo parent) ──
+  { id: 'f4', studentId: 's2', studentName: 'Arjun Sharma', className: 'Class 5', section: 'B', feeType: 'Tuition', description: 'Tuition Fee – Term 1', amount: 3500, dueDate: '2026-07-15', status: 'paid', parentId: DEMO_PARENT_ID, parentContact: '+91 98765 43210' },
+  { id: 'f5', studentId: 's2', studentName: 'Arjun Sharma', className: 'Class 5', section: 'B', feeType: 'Laboratory', description: 'Laboratory Fee – July', amount: 1200, dueDate: '2026-08-20', status: 'pending', parentId: DEMO_PARENT_ID, parentContact: '+91 98765 43210' },
   // ── Other families (accountant-wide view only) ──
-  { id: 'f6', studentId: 's3', studentName: 'Liam Smith', className: 'Grade 9', section: 'B', feeType: 'Transport', description: 'Transport Fee – June', amount: 400, dueDate: '2026-06-10', status: 'overdue', parentContact: '+91 91234 56780' },
-  { id: 'f7', studentId: 's4', studentName: 'Olivia Brown', className: 'Grade 11', section: 'A', feeType: 'Lab', description: 'Lab Fee – Term 1', amount: 600, dueDate: '2026-07-12', status: 'pending', parentContact: '+91 87654 32109' },
-  { id: 'f8', studentId: 's5', studentName: 'Noah Davis', className: 'Grade 8', section: 'C', feeType: 'Library', description: 'Library Fee – May', amount: 200, dueDate: '2026-06-01', status: 'paid', parentContact: '+91 76543 21098' },
-  { id: 'f9', studentId: 's6', studentName: 'Ava Wilson', className: 'Grade 12', section: 'A', feeType: 'Tuition', description: 'Tuition Fee – Semester 1', amount: 2000, dueDate: '2026-07-15', status: 'pending', parentContact: '+91 99887 76655' },
-  { id: 'f10', studentId: 's7', studentName: 'Sophia Miller', className: 'Grade 7', section: 'B', feeType: 'Misc', description: 'Miscellaneous', amount: 150, dueDate: '2026-06-08', status: 'overdue', parentContact: '+91 70123 45678' },
-  { id: 'f11', studentId: 's8', studentName: 'Mason Garcia', className: 'Grade 10', section: 'B', feeType: 'Tuition', description: 'Tuition Fee – Semester 1', amount: 1500, dueDate: '2026-05-30', status: 'paid', parentContact: '+91 88990 11223' },
+  { id: 'f6', studentId: 's3', studentName: 'Kabir Malhotra', className: 'Class 9', section: 'B', feeType: 'Transport', description: 'Transport Fee – July', amount: 1500, dueDate: '2026-07-10', status: 'overdue', parentContact: '+91 91234 56780' },
+  { id: 'f7', studentId: 's4', studentName: 'Ananya Reddy', className: 'Class 11', section: 'A', feeType: 'Lab', description: 'Lab Fee – Term 1', amount: 900, dueDate: '2026-07-12', status: 'pending', parentContact: '+91 87654 32109' },
+  { id: 'f8', studentId: 's5', studentName: 'Vivaan Joshi', className: 'Class 8', section: 'C', feeType: 'Library', description: 'Library Fee – Term 1', amount: 800, dueDate: '2026-07-05', status: 'paid', parentContact: '+91 76543 21098' },
+  { id: 'f9', studentId: 's6', studentName: 'Diya Menon', className: 'Class 12', section: 'A', feeType: 'Tuition', description: 'Tuition Fee – Term 1', amount: 4000, dueDate: '2026-07-15', status: 'pending', parentContact: '+91 99887 76655' },
+  { id: 'f10', studentId: 's7', studentName: 'Ishaan Bhatt', className: 'Class 7', section: 'B', feeType: 'Misc', description: 'Miscellaneous', amount: 500, dueDate: '2026-07-08', status: 'overdue', parentContact: '+91 70123 45678' },
+  { id: 'f11', studentId: 's8', studentName: 'Reyansh Gupta', className: 'Class 10', section: 'B', feeType: 'Tuition', description: 'Tuition Fee – Term 1', amount: 3500, dueDate: '2026-07-25', status: 'paid', parentContact: '+91 88990 11223' },
 ];
 
 const initialPayments: PaymentRecord[] = [
-  { id: 'p1', receiptNo: 'RCPT-1001', feeId: 'f1', studentId: 's1', studentName: 'Emma Johnson', amount: 3000, method: 'Card', date: '2026-01-10' },
-  { id: 'p2', receiptNo: 'RCPT-1002', feeId: 'f4', studentId: 's2', studentName: 'Michael Johnson', amount: 2500, method: 'Bank Transfer', date: '2026-01-12' },
-  { id: 'p3', receiptNo: 'RCPT-1003', feeId: 'f8', studentId: 's5', studentName: 'Noah Davis', amount: 200, method: 'Card', date: '2026-06-01' },
-  { id: 'p4', receiptNo: 'RCPT-1004', feeId: 'f11', studentId: 's8', studentName: 'Mason Garcia', amount: 1500, method: 'Bank Transfer', date: '2026-05-30' },
+  { id: 'p1', receiptNo: 'RCPT-1001', feeId: 'f1', studentId: 's1', studentName: 'Aanya Sharma', amount: 4000, method: 'Card', date: '2026-07-10' },
+  { id: 'p2', receiptNo: 'RCPT-1002', feeId: 'f4', studentId: 's2', studentName: 'Arjun Sharma', amount: 3500, method: 'Bank Transfer', date: '2026-07-12' },
+  { id: 'p3', receiptNo: 'RCPT-1003', feeId: 'f8', studentId: 's5', studentName: 'Vivaan Joshi', amount: 800, method: 'Card', date: '2026-07-05' },
+  { id: 'p4', receiptNo: 'RCPT-1004', feeId: 'f11', studentId: 's8', studentName: 'Reyansh Gupta', amount: 3500, method: 'Bank Transfer', date: '2026-07-25' },
 ];
 
 interface PayFeeOptions {

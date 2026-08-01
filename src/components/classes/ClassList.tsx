@@ -100,7 +100,7 @@ const ClassList: React.FC = () => {
       grade: 'Grade 10',
       section: 'A',
       teacherId: 'TCH001',
-      classTeacher: 'Sarah Johnson',
+      classTeacher: 'Priya Sharma',
       room: 'Room 101',
       capacity: 35,
       students: ['STU001', 'STU002', 'STU003'],
@@ -113,7 +113,7 @@ const ClassList: React.FC = () => {
       grade: 'Grade 9',
       section: 'B',
       teacherId: 'TCH002',
-      classTeacher: 'Michael Brown',
+      classTeacher: 'Aarav Sharma',
       room: 'Room 102',
       capacity: 30,
       students: ['STU004', 'STU005', 'STU006'],
@@ -126,7 +126,7 @@ const ClassList: React.FC = () => {
       grade: 'Grade 11',
       section: 'A',
       teacherId: 'TCH003',
-      classTeacher: 'Emma Davis',
+      classTeacher: 'Saanvi Patel',
       room: 'Room 201',
       capacity: 32,
       students: ['STU007', 'STU008', 'STU009', 'STU010'],
@@ -139,7 +139,7 @@ const ClassList: React.FC = () => {
       grade: 'Grade 12',
       section: 'A',
       teacherId: 'TCH006',
-      classTeacher: 'James Wilson',
+      classTeacher: 'Aanya Sharma',
       room: 'Room 202',
       capacity: 28,
       students: ['STU011', 'STU012'],
@@ -152,7 +152,7 @@ const ClassList: React.FC = () => {
       grade: 'Grade 10',
       section: 'B',
       teacherId: 'TCH007',
-      classTeacher: 'Patricia Moore',
+      classTeacher: 'Arjun Sharma',
       room: 'Room 103',
       capacity: 34,
       students: ['STU013', 'STU014', 'STU015'],
@@ -165,7 +165,7 @@ const ClassList: React.FC = () => {
       grade: 'Grade 11',
       section: 'B',
       teacherId: 'TCH008',
-      classTeacher: 'William Taylor',
+      classTeacher: 'Vivaan Reddy',
       room: 'Room 203',
       capacity: 30,
       students: ['STU016', 'STU017', 'STU018', 'STU019'],
@@ -178,7 +178,7 @@ const ClassList: React.FC = () => {
       grade: 'Grade 9',
       section: 'A',
       teacherId: 'TCH005',
-      classTeacher: 'Linda Garcia',
+      classTeacher: 'Diya Menon',
       room: 'Room 104',
       capacity: 30,
       students: ['STU020', 'STU021'],
@@ -191,7 +191,7 @@ const ClassList: React.FC = () => {
       grade: 'Grade 12',
       section: 'B',
       teacherId: 'TCH004',
-      classTeacher: 'Robert Miller',
+      classTeacher: 'Kabir Nair',
       room: 'Room 204',
       capacity: 26,
       students: ['STU022', 'STU023', 'STU024'],
@@ -404,7 +404,7 @@ const ClassList: React.FC = () => {
       </Box>
       <Box sx={{ flex: '1 1 100%', minWidth: 0 }}>
         <TextField
-          label="Subjects (comma-separated)"
+          label="Subjects (separate with commas)"
           fullWidth
           value={form.subjects}
           onChange={(e) => setField('subjects', e.target.value)}

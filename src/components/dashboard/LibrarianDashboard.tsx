@@ -68,12 +68,12 @@ const kpiCards: KpiCard[] = [
 ];
 
 const booksIssuedPerMonth = [
-  { month: 'Jan', issued: 180 },
   { month: 'Feb', issued: 210 },
   { month: 'Mar', issued: 245 },
   { month: 'Apr', issued: 198 },
   { month: 'May', issued: 264 },
-  { month: 'Jun', issued: 139 },
+  { month: 'Jun', issued: 231 },
+  { month: 'Jul', issued: 139 },
 ];
 
 const categoryDistribution = [
@@ -81,15 +81,15 @@ const categoryDistribution = [
   { name: 'Maths', value: 1650, color: COLORS.dark },
   { name: 'Literature', value: 1980, color: COLORS.gold },
   { name: 'History', value: 1490, color: COLORS.green },
-  { name: 'Reference', value: 1200, color: '#60A5FA' },
+  { name: 'Reference', value: 1200, color: BRAND.grey },
 ];
 
 const recentlyIssued: IssuedRecord[] = [
-  { id: '1', book: 'A Brief History of Time', student: 'Emma Johnson', issueDate: '2026-06-18', dueDate: '2026-07-02', status: 'On Time' },
-  { id: '2', book: 'To Kill a Mockingbird', student: 'Alex Wilson', issueDate: '2026-06-15', dueDate: '2026-06-29', status: 'Due Soon' },
-  { id: '3', book: 'Calculus Made Easy', student: 'Mia Chen', issueDate: '2026-05-30', dueDate: '2026-06-13', status: 'Overdue' },
-  { id: '4', book: 'The Great Gatsby', student: 'Liam Brown', issueDate: '2026-06-20', dueDate: '2026-07-04', status: 'On Time' },
-  { id: '5', book: 'Sapiens', student: 'Olivia Davis', issueDate: '2026-06-12', dueDate: '2026-06-26', status: 'Due Soon' },
+  { id: '1', book: 'A Brief History of Time', student: 'Vivaan Reddy', issueDate: '2026-07-22', dueDate: '2026-08-05', status: 'On Time' },
+  { id: '2', book: 'To Kill a Mockingbird', student: 'Diya Menon', issueDate: '2026-07-20', dueDate: '2026-08-02', status: 'Due Soon' },
+  { id: '3', book: 'Calculus Made Easy', student: 'Kabir Nair', issueDate: '2026-07-10', dueDate: '2026-07-24', status: 'Overdue' },
+  { id: '4', book: 'The Great Gatsby', student: 'Ishaan Gupta', issueDate: '2026-07-24', dueDate: '2026-08-07', status: 'On Time' },
+  { id: '5', book: 'Sapiens', student: 'Ananya Iyer', issueDate: '2026-07-19', dueDate: '2026-08-01', status: 'Due Soon' },
 ];
 
 const statusColor = (status: IssuedRecord['status']): 'success' | 'warning' | 'error' => {

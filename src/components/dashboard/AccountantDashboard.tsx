@@ -87,12 +87,12 @@ const kpiCards: KpiCard[] = [
 ];
 
 const monthlyCollection: MonthlyPoint[] = [
-  { month: 'Jan', collected: 340000, pending: 60000 },
   { month: 'Feb', collected: 360000, pending: 55000 },
   { month: 'Mar', collected: 385000, pending: 70000 },
   { month: 'Apr', collected: 355000, pending: 50000 },
   { month: 'May', collected: 372000, pending: 58000 },
-  { month: 'Jun', collected: 398000, pending: 45000 },
+  { month: 'Jun', collected: 388000, pending: 52000 },
+  { month: 'Jul', collected: 398000, pending: 45000 },
 ];
 
 const feeTypeDistribution: FeeTypeSlice[] = [
@@ -104,12 +104,12 @@ const feeTypeDistribution: FeeTypeSlice[] = [
 ];
 
 const recentPayments: RecentPayment[] = [
-  { id: '1', student: 'Emma Johnson', className: 'Grade 10 - A', amount: 1500, method: 'Card', date: '2026-06-20', status: 'paid' },
-  { id: '2', student: 'Liam Smith', className: 'Grade 9 - B', amount: 1200, method: 'Bank Transfer', date: '2026-06-19', status: 'paid' },
-  { id: '3', student: 'Olivia Brown', className: 'Grade 11 - A', amount: 1800, method: 'Cash', date: '2026-06-18', status: 'pending' },
-  { id: '4', student: 'Noah Davis', className: 'Grade 8 - C', amount: 950, method: 'Card', date: '2026-06-17', status: 'overdue' },
-  { id: '5', student: 'Ava Wilson', className: 'Grade 12 - A', amount: 2000, method: 'UPI', date: '2026-06-16', status: 'paid' },
-  { id: '6', student: 'Sophia Miller', className: 'Grade 7 - B', amount: 1100, method: 'Bank Transfer', date: '2026-06-15', status: 'pending' },
+  { id: '1', student: 'Vivaan Reddy', className: 'Grade 10 - A', amount: 18000, method: 'Card', date: '2026-07-29', status: 'paid' },
+  { id: '2', student: 'Diya Menon', className: 'Grade 9 - B', amount: 14500, method: 'Bank Transfer', date: '2026-07-28', status: 'paid' },
+  { id: '3', student: 'Kabir Nair', className: 'Grade 11 - A', amount: 21000, method: 'Cash', date: '2026-07-27', status: 'pending' },
+  { id: '4', student: 'Ishaan Gupta', className: 'Grade 8 - C', amount: 11500, method: 'Card', date: '2026-07-24', status: 'overdue' },
+  { id: '5', student: 'Ananya Iyer', className: 'Grade 12 - A', amount: 24000, method: 'UPI', date: '2026-07-23', status: 'paid' },
+  { id: '6', student: 'Saanvi Patel', className: 'Grade 7 - B', amount: 13500, method: 'Bank Transfer', date: '2026-07-22', status: 'pending' },
 ];
 
 const statusColor = (status: RecentPayment['status']): 'success' | 'warning' | 'error' => {
@@ -181,7 +181,7 @@ const AccountantDashboard: React.FC = () => {
           <Card>
             <CardContent>
               <Typography variant="h6" fontWeight="bold" gutterBottom>
-                Monthly Collection (Jan - Jun)
+                Monthly Collection (Feb - Jul)
               </Typography>
               <ResponsiveContainer width="100%" height={300}>
                 <BarChart data={monthlyCollection}>

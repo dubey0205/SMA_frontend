@@ -119,54 +119,54 @@ const EmptyState: React.FC<{ message: string }> = ({ message }) => (
 );
 
 const initialEmployees: Employee[] = [
-  { id: '1', name: 'Sarah Johnson', employeeId: 'EMP-001', designation: 'Senior Teacher', department: 'Academics', type: 'Teacher', email: 'sarah.johnson@school.com', phone: '+91 98765 43210', status: 'Active' },
-  { id: '2', name: 'Michael Chen', employeeId: 'EMP-002', designation: 'Mathematics Teacher', department: 'Academics', type: 'Teacher', email: 'michael.chen@school.com', phone: '+91 91234 56780', status: 'Active' },
-  { id: '3', name: 'Emily Rodriguez', employeeId: 'EMP-003', designation: 'Science Teacher', department: 'Academics', type: 'Teacher', email: 'emily.rodriguez@school.com', phone: '+91 99887 76651', status: 'Active' },
-  { id: '4', name: 'David Kim', employeeId: 'EMP-004', designation: 'Lab Assistant', department: 'Support Staff', type: 'Staff', email: 'david.kim@school.com', phone: '+91 80012 34567', status: 'Active' },
-  { id: '5', name: 'Priya Sharma', employeeId: 'EMP-005', designation: 'Administrative Officer', department: 'Administration', type: 'Staff', email: 'priya.sharma@school.com', phone: '+91 70654 32198', status: 'Active' },
-  { id: '6', name: 'James Wilson', employeeId: 'EMP-006', designation: 'Physical Ed. Teacher', department: 'Academics', type: 'Teacher', email: 'james.wilson@school.com', phone: '+91 98230 11456', status: 'Inactive' },
-  { id: '7', name: 'Linda Park', employeeId: 'EMP-007', designation: 'Librarian', department: 'Support Staff', type: 'Staff', email: 'linda.park@school.com', phone: '+91 73900 88245', status: 'Active' },
-  { id: '8', name: 'Robert Garcia', employeeId: 'EMP-008', designation: 'Maintenance Supervisor', department: 'Maintenance', type: 'Staff', email: 'robert.garcia@school.com', phone: '+91 96541 23789', status: 'Active' },
+  { id: '1', name: 'Priya Sharma', employeeId: 'EMP-001', designation: 'Senior Teacher', department: 'Academics', type: 'Teacher', email: 'priya.sharma@school.com', phone: '+91 98765 43210', status: 'Active' },
+  { id: '2', name: 'Rahul Deshpande', employeeId: 'EMP-002', designation: 'Mathematics Teacher', department: 'Academics', type: 'Teacher', email: 'rahul.deshpande@school.com', phone: '+91 91234 56780', status: 'Active' },
+  { id: '3', name: 'Meera Krishnan', employeeId: 'EMP-003', designation: 'Science Teacher', department: 'Academics', type: 'Teacher', email: 'meera.krishnan@school.com', phone: '+91 99887 76651', status: 'Active' },
+  { id: '4', name: 'Arjun Reddy', employeeId: 'EMP-004', designation: 'Lab Assistant', department: 'Support Staff', type: 'Staff', email: 'arjun.reddy@school.com', phone: '+91 80012 34567', status: 'Active' },
+  { id: '5', name: 'Kavita Nair', employeeId: 'EMP-005', designation: 'Administrative Officer', department: 'Administration', type: 'Staff', email: 'kavita.nair@school.com', phone: '+91 70654 32198', status: 'Active' },
+  { id: '6', name: 'Imran Sheikh', employeeId: 'EMP-006', designation: 'Physical Ed. Teacher', department: 'Academics', type: 'Teacher', email: 'imran.sheikh@school.com', phone: '+91 98230 11456', status: 'Inactive' },
+  { id: '7', name: 'Fatima Khan', employeeId: 'EMP-007', designation: 'Librarian', department: 'Support Staff', type: 'Staff', email: 'fatima.khan@school.com', phone: '+91 73900 88245', status: 'Active' },
+  { id: '8', name: 'Suresh Rao', employeeId: 'EMP-008', designation: 'Maintenance Supervisor', department: 'Maintenance', type: 'Staff', email: 'suresh.rao@school.com', phone: '+91 96541 23789', status: 'Active' },
 ];
 
 const attendanceData: AttendanceRow[] = [
-  { id: '1', employee: 'Sarah Johnson', present: 21, absent: 1, leaves: 0 },
-  { id: '2', employee: 'Michael Chen', present: 20, absent: 0, leaves: 2 },
-  { id: '3', employee: 'Emily Rodriguez', present: 19, absent: 2, leaves: 1 },
-  { id: '4', employee: 'David Kim', present: 22, absent: 0, leaves: 0 },
-  { id: '5', employee: 'Priya Sharma', present: 18, absent: 1, leaves: 3 },
-  { id: '6', employee: 'Linda Park', present: 21, absent: 0, leaves: 1 },
+  { id: '1', employee: 'Priya Sharma', present: 21, absent: 1, leaves: 0 },
+  { id: '2', employee: 'Rahul Deshpande', present: 20, absent: 0, leaves: 2 },
+  { id: '3', employee: 'Meera Krishnan', present: 19, absent: 2, leaves: 1 },
+  { id: '4', employee: 'Arjun Reddy', present: 22, absent: 0, leaves: 0 },
+  { id: '5', employee: 'Kavita Nair', present: 18, absent: 1, leaves: 3 },
+  { id: '6', employee: 'Fatima Khan', present: 21, absent: 0, leaves: 1 },
 ];
 
 const payrollData: PayrollRow[] = [
-  { id: '1', employee: 'Sarah Johnson', basic: 4200, allowances: 800, deductions: 420 },
-  { id: '2', employee: 'Michael Chen', basic: 3800, allowances: 600, deductions: 380 },
-  { id: '3', employee: 'Emily Rodriguez', basic: 3800, allowances: 600, deductions: 380 },
-  { id: '4', employee: 'David Kim', basic: 2400, allowances: 300, deductions: 180 },
-  { id: '5', employee: 'Priya Sharma', basic: 3000, allowances: 400, deductions: 250 },
-  { id: '6', employee: 'Linda Park', basic: 2600, allowances: 320, deductions: 200 },
+  { id: '1', employee: 'Priya Sharma', basic: 46000, allowances: 12000, deductions: 4600 },
+  { id: '2', employee: 'Rahul Deshpande', basic: 41000, allowances: 10000, deductions: 4100 },
+  { id: '3', employee: 'Meera Krishnan', basic: 41000, allowances: 10000, deductions: 4100 },
+  { id: '4', employee: 'Arjun Reddy', basic: 32000, allowances: 8000, deductions: 3200 },
+  { id: '5', employee: 'Kavita Nair', basic: 35000, allowances: 9000, deductions: 3500 },
+  { id: '6', employee: 'Fatima Khan', basic: 30000, allowances: 7500, deductions: 3000 },
 ];
 
 const initialLeaves: LeaveRow[] = [
-  { id: '1', employee: 'Sarah Johnson', type: 'Casual Leave', from: '2026-06-20', to: '2026-06-22', days: 3, status: 'Approved' },
-  { id: '2', employee: 'Michael Chen', type: 'Sick Leave', from: '2026-06-21', to: '2026-06-21', days: 1, status: 'Pending' },
-  { id: '3', employee: 'Priya Sharma', type: 'Earned Leave', from: '2026-06-18', to: '2026-06-25', days: 7, status: 'Pending' },
-  { id: '4', employee: 'David Kim', type: 'Casual Leave', from: '2026-06-15', to: '2026-06-16', days: 2, status: 'Rejected' },
-  { id: '5', employee: 'Emily Rodriguez', type: 'Sick Leave', from: '2026-06-19', to: '2026-06-19', days: 1, status: 'Pending' },
+  { id: '1', employee: 'Priya Sharma', type: 'Casual Leave', from: '2026-07-20', to: '2026-07-22', days: 3, status: 'Approved' },
+  { id: '2', employee: 'Rahul Deshpande', type: 'Sick Leave', from: '2026-07-21', to: '2026-07-21', days: 1, status: 'Pending' },
+  { id: '3', employee: 'Priya Sharma', type: 'Earned Leave', from: '2026-07-18', to: '2026-07-25', days: 7, status: 'Pending' },
+  { id: '4', employee: 'Arjun Reddy', type: 'Casual Leave', from: '2026-07-15', to: '2026-07-16', days: 2, status: 'Rejected' },
+  { id: '5', employee: 'Meera Krishnan', type: 'Sick Leave', from: '2026-07-19', to: '2026-07-19', days: 1, status: 'Pending' },
 ];
 
 const performanceData: PerformanceRow[] = [
-  { id: '1', employee: 'Sarah Johnson', period: 'Q1 2026', rating: 4.5, reviewer: 'Patricia Principal', notes: 'Excellent classroom engagement and mentoring.' },
-  { id: '2', employee: 'Michael Chen', period: 'Q1 2026', rating: 4.0, reviewer: 'Patricia Principal', notes: 'Strong subject expertise; improve documentation.' },
-  { id: '3', employee: 'David Kim', period: 'Q1 2026', rating: 3.5, reviewer: 'Priya Sharma', notes: 'Reliable support; encourage more initiative.' },
-  { id: '4', employee: 'Linda Park', period: 'Q1 2026', rating: 4.2, reviewer: 'Patricia Principal', notes: 'Well-organized library operations.' },
+  { id: '1', employee: 'Priya Sharma', period: 'Term 1, 2026-27', rating: 4.5, reviewer: 'Meena Iyer', notes: 'Excellent classroom engagement and mentoring.' },
+  { id: '2', employee: 'Rahul Deshpande', period: 'Term 1, 2026-27', rating: 4.0, reviewer: 'Meena Iyer', notes: 'Strong subject expertise; improve documentation.' },
+  { id: '3', employee: 'Arjun Reddy', period: 'Term 1, 2026-27', rating: 3.5, reviewer: 'Priya Sharma', notes: 'Reliable support; encourage more initiative.' },
+  { id: '4', employee: 'Fatima Khan', period: 'Term 1, 2026-27', rating: 4.2, reviewer: 'Meena Iyer', notes: 'Well-organized library operations.' },
 ];
 
 const initialDocuments: DocumentRow[] = [
-  { id: '1', employee: 'Sarah Johnson', document: 'Offer Letter', type: 'Contract', uploadedOn: '2024-01-15' },
-  { id: '2', employee: 'Michael Chen', document: 'Teaching Certificate', type: 'Certification', uploadedOn: '2024-02-01' },
+  { id: '1', employee: 'Priya Sharma', document: 'Offer Letter', type: 'Contract', uploadedOn: '2024-01-15' },
+  { id: '2', employee: 'Rahul Deshpande', document: 'Teaching Certificate', type: 'Certification', uploadedOn: '2024-02-01' },
   { id: '3', employee: 'Priya Sharma', document: 'ID Proof', type: 'Identity', uploadedOn: '2024-03-10' },
-  { id: '4', employee: 'David Kim', document: 'Resume', type: 'Personal', uploadedOn: '2024-04-22' },
+  { id: '4', employee: 'Arjun Reddy', document: 'Resume', type: 'Personal', uploadedOn: '2024-04-22' },
 ];
 
 const months = [

@@ -52,6 +52,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import AnnouncementsCard from '../common/AnnouncementsCard';
 import { CertificateStatus, type Certificate } from '../../types';
 import { formatDate } from '../../utils/format';
+import { BRAND } from '../../config/brandColors';
 
 const StudentDashboard: React.FC = () => {
   const { certificates } = useCertificates();
@@ -62,20 +63,20 @@ const StudentDashboard: React.FC = () => {
 
   // Mock data
   const currentGrades = [
-    { subject: 'Mathematics', grade: 'A+', percentage: 95, color: '#10b981' },
-    { subject: 'Physics', grade: 'A', percentage: 88, color: '#3b82f6' },
-    { subject: 'Chemistry', grade: 'B+', percentage: 82, color: '#3B82F6' },
-    { subject: 'English', grade: 'A-', percentage: 87, color: '#ef4444' },
-    { subject: 'History', grade: 'A', percentage: 89, color: '#8b5cf6' },
+    { subject: 'Mathematics', grade: 'A+', percentage: 95, color: BRAND.green },
+    { subject: 'Physics', grade: 'A', percentage: 88, color: BRAND.blue },
+    { subject: 'Chemistry', grade: 'B+', percentage: 82, color: BRAND.navy },
+    { subject: 'English', grade: 'A-', percentage: 87, color: BRAND.gold },
+    { subject: 'History', grade: 'A', percentage: 89, color: BRAND.grey },
   ];
 
   const attendanceData = [
-    { month: 'Jan', present: 22, absent: 2, late: 1 },
     { month: 'Feb', present: 20, absent: 3, late: 2 },
     { month: 'Mar', present: 23, absent: 1, late: 1 },
     { month: 'Apr', present: 21, absent: 2, late: 2 },
     { month: 'May', present: 22, absent: 1, late: 2 },
-    { month: 'Jun', present: 24, absent: 0, late: 1 },
+    { month: 'Jun', present: 23, absent: 1, late: 1 },
+    { month: 'Jul', present: 24, absent: 0, late: 1 },
   ];
 
   const upcomingAssignments = [
@@ -103,10 +104,10 @@ const StudentDashboard: React.FC = () => {
   ];
 
   const todaySchedule = [
-    { time: '8:00 AM', subject: 'Mathematics', teacher: 'Mr. Johnson', room: '101' },
-    { time: '9:00 AM', subject: 'Physics', teacher: 'Mrs. Smith', room: '205' },
-    { time: '10:00 AM', subject: 'Chemistry', teacher: 'Dr. Brown', room: 'Lab 3' },
-    { time: '11:00 AM', subject: 'English', teacher: 'Ms. Davis', room: '102' },
+    { time: '8:00 AM', subject: 'Mathematics', teacher: 'Ms. Priya Sharma', room: '101' },
+    { time: '9:00 AM', subject: 'Physics', teacher: 'Mr. Rahul Deshpande', room: '205' },
+    { time: '10:00 AM', subject: 'Chemistry', teacher: 'Dr. Anil Mehta', room: 'Lab 3' },
+    { time: '11:00 AM', subject: 'English', teacher: 'Ms. Meera Krishnan', room: '102' },
   ];
 
   const quickStats = [
@@ -114,32 +115,32 @@ const StudentDashboard: React.FC = () => {
       title: 'Current GPA',
       value: '3.8',
       icon: <Grade />,
-      color: '#10b981',
+      color: BRAND.green,
     },
     {
       title: 'Attendance',
       value: '94.2%',
       icon: <Assessment />,
-      color: '#3b82f6',
+      color: BRAND.blue,
     },
     {
       title: 'Pending Assignments',
       value: '3',
       icon: <Assignment />,
-      color: '#f59e0b',
+      color: BRAND.amber,
     },
     {
       title: 'Classes Today',
       value: '4',
       icon: <Schedule />,
-      color: '#ef4444',
+      color: BRAND.navy,
     },
   ];
 
   const attendanceSummary = [
-    { status: 'Present', count: 132, color: '#10b981' },
-    { status: 'Absent', count: 9, color: '#ef4444' },
-    { status: 'Late', count: 9, color: '#3B82F6' },
+    { status: 'Present', count: 132, color: BRAND.green },
+    { status: 'Absent', count: 9, color: BRAND.red },
+    { status: 'Late', count: 9, color: BRAND.amber },
   ];
 
   const studentCertificates = useMemo(() => {
@@ -386,21 +387,21 @@ const StudentDashboard: React.FC = () => {
                 <Line
                   type="monotone"
                   dataKey="present"
-                  stroke="#10b981"
+                  stroke={BRAND.green}
                   strokeWidth={3}
                   name="Present"
                 />
                 <Line
                   type="monotone"
                   dataKey="absent"
-                  stroke="#ef4444"
+                  stroke={BRAND.red}
                   strokeWidth={3}
                   name="Absent"
                 />
                 <Line
                   type="monotone"
                   dataKey="late"
-                  stroke="#3B82F6"
+                  stroke={BRAND.amber}
                   strokeWidth={3}
                   name="Late"
                 />

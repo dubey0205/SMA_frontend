@@ -62,14 +62,14 @@ const sectionFromClassName = (className: string): string => {
 };
 
 const initialSchedule: ScheduleRow[] = [
-  { id: 1, day: 'Monday', timeSlot: '09:00 - 10:00', className: 'Grade 10 - A', section: 'A', subject: 'Mathematics', teacher: 'Sarah Williams', room: 'Room 201' },
-  { id: 2, day: 'Monday', timeSlot: '10:00 - 11:00', className: 'Grade 10 - A', section: 'A', subject: 'Physics', teacher: 'Mike Johnson', room: 'Lab 1' },
-  { id: 3, day: 'Tuesday', timeSlot: '09:00 - 10:00', className: 'Grade 9 - B', section: 'B', subject: 'English', teacher: 'David Lee', room: 'Room 106' },
+  { id: 1, day: 'Monday', timeSlot: '09:00 - 10:00', className: 'Grade 10 - A', section: 'A', subject: 'Mathematics', teacher: 'Anika Rao', room: 'Room 201' },
+  { id: 2, day: 'Monday', timeSlot: '10:00 - 11:00', className: 'Grade 10 - A', section: 'A', subject: 'Physics', teacher: 'Arjun Sharma', room: 'Lab 1' },
+  { id: 3, day: 'Tuesday', timeSlot: '09:00 - 10:00', className: 'Grade 9 - B', section: 'B', subject: 'English', teacher: 'Reyansh Verma', room: 'Room 106' },
   { id: 4, day: 'Tuesday', timeSlot: '11:00 - 12:00', className: 'Grade 9 - A', section: 'A', subject: 'Biology', teacher: 'Priya Sharma', room: 'Lab 2' },
-  { id: 5, day: 'Wednesday', timeSlot: '09:00 - 10:00', className: 'Grade 8 - A', section: 'A', subject: 'History', teacher: 'Robert Brown', room: 'Room 011' },
-  { id: 6, day: 'Wednesday', timeSlot: '10:00 - 11:00', className: 'Grade 10 - B', section: 'B', subject: 'Chemistry', teacher: 'Emily Carter', room: 'Lab 1' },
-  { id: 7, day: 'Thursday', timeSlot: '12:00 - 13:00', className: 'Grade 10 - A', section: 'A', subject: 'Computer Science', teacher: 'James Miller', room: 'Lab 3' },
-  { id: 8, day: 'Friday', timeSlot: '09:00 - 10:00', className: 'Grade 8 - B', section: 'B', subject: 'Geography', teacher: 'Anna Davis', room: 'Room 012' },
+  { id: 5, day: 'Wednesday', timeSlot: '09:00 - 10:00', className: 'Grade 8 - A', section: 'A', subject: 'History', teacher: 'Vihaan Malhotra', room: 'Room 011' },
+  { id: 6, day: 'Wednesday', timeSlot: '10:00 - 11:00', className: 'Grade 10 - B', section: 'B', subject: 'Chemistry', teacher: 'Kiara Joshi', room: 'Lab 1' },
+  { id: 7, day: 'Thursday', timeSlot: '12:00 - 13:00', className: 'Grade 10 - A', section: 'A', subject: 'Computer Science', teacher: 'Kavya Nair', room: 'Lab 3' },
+  { id: 8, day: 'Friday', timeSlot: '09:00 - 10:00', className: 'Grade 8 - B', section: 'B', subject: 'Geography', teacher: 'Rohit Verma', room: 'Room 012' },
 ];
 
 const emptyForm = { day: 'Monday', timeSlot: '', className: '', section: 'A', subject: '', teacher: '', room: '' };

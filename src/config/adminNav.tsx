@@ -66,7 +66,7 @@ export const ADMIN_NAV_CATALOG: AdminNavEntry[] = [
       { title: 'Employees', path: '/hr/employees', icon: <People /> },
     ],
   },
-  { id: 'fees', title: 'Fee Management', path: '/fees', icon: <Receipt /> },
+  { id: 'fees', title: 'Fee Relationships', path: '/fees', icon: <Receipt /> },
   { id: 'library', title: 'Library', path: '/library', icon: <LibraryBooks /> },
   { id: 'pyq', title: 'Question Papers', path: '/pyq', icon: <MenuBook /> },
   { id: 'mocktests', title: 'Mock Tests', path: '/mock-tests', icon: <Quiz /> },

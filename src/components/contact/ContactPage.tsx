@@ -187,7 +187,7 @@ const ContactPageInner: React.FC = () => {
 
                 <Box component="form" onSubmit={handleSubmit(onSubmit)} sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
                   <Controller name="name" control={control} render={({ field, fieldState }) => (
-                    <TextField {...field} fullWidth label="Full Name" placeholder="Jane Doe" error={!!fieldState.error} helperText={fieldState.error?.message} InputProps={adornment(<Person color="action" />)} />
+                    <TextField {...field} fullWidth label="Full Name" placeholder="Rahul Sharma" error={!!fieldState.error} helperText={fieldState.error?.message} InputProps={adornment(<Person color="action" />)} />
                   )} />
                   <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2.5 }}>
                     <Controller name="email" control={control} render={({ field, fieldState }) => (

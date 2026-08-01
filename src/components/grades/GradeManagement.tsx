@@ -35,6 +35,7 @@ import {
 import { useAuth } from '../../contexts/AuthContext';
 import { UserRole } from '../../types';
 import type { Student } from '../../types';
+import { BRAND } from '../../config/brandColors';
 
 interface Grade {
   id: string;
@@ -74,54 +75,54 @@ const GradeManagement: React.FC = () => {
   const students: Student[] = [
     {
       id: '1',
-      email: 'emma.johnson@school.com',
-      firstName: 'Emma',
-      lastName: 'Johnson',
+      email: 'vivaan.reddy@school.com',
+      firstName: 'Vivaan',
+      lastName: 'Reddy',
       role: UserRole.STUDENT,
       isActive: true,
-      createdAt: '2026-01-15T10:00:00Z',
+      createdAt: '2026-07-15T10:00:00Z',
       studentId: 'STU001',
       grade: 'Grade 10',
       section: 'A',
       parentId: 'PAR001',
       dateOfBirth: '2008-05-15',
-      address: '123 Main St, City',
+      address: '12 MG Road, Pune',
       emergencyContact: '+91 98765 43210',
-      avatar: 'EJ',
+      avatar: 'VR',
     },
     {
       id: '2',
-      email: 'mike.smith@school.com',
-      firstName: 'Mike',
-      lastName: 'Smith',
+      email: 'diya.menon@school.com',
+      firstName: 'Diya',
+      lastName: 'Menon',
       role: UserRole.STUDENT,
       isActive: true,
-      createdAt: '2026-01-10T10:00:00Z',
+      createdAt: '2026-07-10T10:00:00Z',
       studentId: 'STU002',
       grade: 'Grade 10',
       section: 'A',
       parentId: 'PAR002',
       dateOfBirth: '2009-03-22',
-      address: '456 Oak Ave, Town',
+      address: '45 Residency Road, Bengaluru',
       emergencyContact: '+91 98341 56456',
-      avatar: 'MS',
+      avatar: 'DM',
     },
     {
       id: '3',
-      email: 'sarah.wilson@school.com',
-      firstName: 'Sarah',
-      lastName: 'Wilson',
+      email: 'kabir.nair@school.com',
+      firstName: 'Kabir',
+      lastName: 'Nair',
       role: UserRole.STUDENT,
       isActive: true,
-      createdAt: '2026-01-20T10:00:00Z',
+      createdAt: '2026-07-20T10:00:00Z',
       studentId: 'STU003',
       grade: 'Grade 10',
       section: 'A',
       parentId: 'PAR003',
       dateOfBirth: '2007-08-10',
-      address: '789 Pine Rd, Village',
+      address: '8 Marine Drive, Kochi',
       emergencyContact: '+91 97412 30789',
-      avatar: 'SW',
+      avatar: 'KN',
     },
   ];
 
@@ -129,87 +130,87 @@ const GradeManagement: React.FC = () => {
     {
       id: '1',
       studentId: '1',
-      studentName: 'Emma Johnson',
+      studentName: 'Vivaan Reddy',
       subject: 'Mathematics',
       assignment: 'Quiz 1',
       grade: 'A',
       percentage: 92,
       maxScore: 100,
       score: 92,
-      date: '2026-01-15',
+      date: '2026-07-15',
     },
     {
       id: '2',
       studentId: '2',
-      studentName: 'Mike Smith',
+      studentName: 'Diya Menon',
       subject: 'Mathematics',
       assignment: 'Quiz 1',
       grade: 'B+',
       percentage: 87,
       maxScore: 100,
       score: 87,
-      date: '2026-01-15',
+      date: '2026-07-15',
     },
     {
       id: '3',
       studentId: '3',
-      studentName: 'Sarah Wilson',
+      studentName: 'Kabir Nair',
       subject: 'Mathematics',
       assignment: 'Quiz 1',
       grade: 'A-',
       percentage: 89,
       maxScore: 100,
       score: 89,
-      date: '2026-01-15',
+      date: '2026-07-15',
     },
-    // Grades for Emma Student (student@school.com)
+    // Grades for Aanya Student (student@school.com)
     {
       id: '4',
       studentId: '4',
-      studentName: 'Emma Student',
+      studentName: 'Aanya Student',
       subject: 'Mathematics',
       assignment: 'Quiz 1',
       grade: 'A+',
       percentage: 95,
       maxScore: 100,
       score: 95,
-      date: '2026-01-15',
+      date: '2026-07-15',
     },
     {
       id: '5',
       studentId: '4',
-      studentName: 'Emma Student',
+      studentName: 'Aanya Student',
       subject: 'Physics',
       assignment: 'Midterm Exam',
       grade: 'A',
       percentage: 88,
       maxScore: 100,
       score: 88,
-      date: '2026-01-10',
+      date: '2026-07-10',
     },
     {
       id: '6',
       studentId: '4',
-      studentName: 'Emma Student',
+      studentName: 'Aanya Student',
       subject: 'English',
       assignment: 'Essay Assignment',
       grade: 'A-',
       percentage: 85,
       maxScore: 100,
       score: 85,
-      date: '2026-01-12',
+      date: '2026-07-12',
     },
     {
       id: '7',
       studentId: '4',
-      studentName: 'Emma Student',
+      studentName: 'Aanya Student',
       subject: 'Chemistry',
       assignment: 'Lab Report',
       grade: 'B+',
       percentage: 82,
       maxScore: 100,
       score: 82,
-      date: '2026-01-08',
+      date: '2026-07-08',
     },
   ]);
 
@@ -232,18 +233,18 @@ const GradeManagement: React.FC = () => {
     switch (grade) {
       case 'A+':
       case 'A':
-        return '#10b981';
+        return BRAND.green;
       case 'A-':
       case 'B+':
-        return '#3b82f6';
+        return BRAND.blue;
       case 'B':
       case 'B-':
-        return '#3B82F6';
+        return BRAND.blue;
       case 'C+':
       case 'C':
-        return '#ef4444';
+        return BRAND.red;
       default:
-        return '#6b7280';
+        return BRAND.grey;
     }
   };
 

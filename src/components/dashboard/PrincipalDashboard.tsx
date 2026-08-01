@@ -21,7 +21,6 @@ import {
   School,
   EventAvailable,
   WorkspacePremium,
-  TrendingUp,
 } from '@mui/icons-material';
 import { alpha } from '@mui/material/styles';
 import {
@@ -54,32 +53,31 @@ const PALETTE = {
 };
 
 // ----- Synchronous mock data (no backend) -----
+// NOTE: this section is illustrative sample data, shown clearly under a
+// "School at a glance" heading so it never competes with the live attention
+// surface above it. No fabricated growth deltas — just the current picture.
 const kpiCards = [
   {
     title: 'Total Students',
     value: SCHOOL_STATS.students.toLocaleString(),
-    change: '+12%',
     icon: <People />,
     color: PALETTE.primary,
   },
   {
     title: 'Total Teachers',
     value: SCHOOL_STATS.teachers.toLocaleString(),
-    change: '+5%',
     icon: <School />,
     color: PALETTE.navy,
   },
   {
     title: 'Avg Attendance',
     value: `${SCHOOL_STATS.attendanceRate}%`,
-    change: '+2.1%',
     icon: <EventAvailable />,
     color: PALETTE.green,
   },
   {
     title: 'Pass Rate',
     value: '96.4%',
-    change: '+1.4%',
     icon: <WorkspacePremium />,
     color: PALETTE.gold,
   },
@@ -94,24 +92,26 @@ const academicTrend = [
   { term: 'Final', average: 89, attendance: 95 },
 ];
 
-// Both breakdowns sum to SCHOOL_STATS.students (1,248) so the headline and the
-// two charts reconcile.
-const gradeDistribution = [
-  { name: 'A+', value: 312, color: PALETTE.green },
-  { name: 'A', value: 445, color: PALETTE.primary },
-  { name: 'B+', value: 248, color: '#3B82F6' },
-  { name: 'B', value: 180, color: PALETTE.gold },
-  { name: 'C', value: 63, color: PALETTE.grey },
+// One canonical roll-up drives BOTH the enrollment bar chart and the
+// "Students by grade" list, so the two can never disagree. Sums to
+// SCHOOL_STATS.students (1,248), reconciling with the headline KPI.
+const gradeRollup = [
+  { grade: 'Grade 6', students: 210, attendance: 95 },
+  { grade: 'Grade 7', students: 200, attendance: 94 },
+  { grade: 'Grade 8', students: 192, attendance: 93 },
+  { grade: 'Grade 9', students: 186, attendance: 94 },
+  { grade: 'Grade 10', students: 180, attendance: 95 },
+  { grade: 'Grade 11', students: 152, attendance: 92 },
+  { grade: 'Grade 12', students: 128, attendance: 96 },
 ];
 
-const enrollmentByGrade = [
-  { grade: 'Grade 6', students: 210 },
-  { grade: 'Grade 7', students: 200 },
-  { grade: 'Grade 8', students: 192 },
-  { grade: 'Grade 9', students: 186 },
-  { grade: 'Grade 10', students: 180 },
-  { grade: 'Grade 11', students: 152 },
-  { grade: 'Grade 12', students: 128 },
+// Result grades (A+…C). Distinct colours — no two adjacent blues. Sums to 1,248.
+const resultDistribution = [
+  { name: 'A+', value: 312, color: PALETTE.green },
+  { name: 'A', value: 445, color: PALETTE.primary },
+  { name: 'B+', value: 248, color: PALETTE.navy },
+  { name: 'B', value: 180, color: PALETTE.gold },
+  { name: 'C', value: 63, color: PALETTE.grey },
 ];
 
 interface StaffRow {
@@ -124,12 +124,12 @@ interface StaffRow {
 }
 
 const staffOverview: StaffRow[] = [
-  { id: 's1', teacher: 'Sarah Johnson', department: 'Mathematics', classes: 5, attendance: 98, status: 'Active' },
-  { id: 's2', teacher: 'Michael Chen', department: 'Science', classes: 4, attendance: 96, status: 'Active' },
-  { id: 's3', teacher: 'Emily Rodriguez', department: 'English', classes: 6, attendance: 92, status: 'Active' },
-  { id: 's4', teacher: 'David Kim', department: 'History', classes: 3, attendance: 88, status: 'On Leave' },
-  { id: 's5', teacher: 'Priya Sharma', department: 'Computer Science', classes: 5, attendance: 99, status: 'Active' },
-  { id: 's6', teacher: 'James Wilson', department: 'Physical Education', classes: 4, attendance: 90, status: 'Active' },
+  { id: 's1', teacher: 'Priya Sharma', department: 'Mathematics', classes: 5, attendance: 98, status: 'Active' },
+  { id: 's2', teacher: 'Rahul Deshpande', department: 'Science', classes: 4, attendance: 96, status: 'Active' },
+  { id: 's3', teacher: 'Meera Krishnan', department: 'English', classes: 6, attendance: 92, status: 'Active' },
+  { id: 's4', teacher: 'Arjun Reddy', department: 'History', classes: 3, attendance: 88, status: 'On Leave' },
+  { id: 's5', teacher: 'Sneha Kulkarni', department: 'Computer Science', classes: 5, attendance: 99, status: 'Active' },
+  { id: 's6', teacher: 'Imran Sheikh', department: 'Physical Education', classes: 4, attendance: 90, status: 'Active' },
 ];
 
 interface TopPerformer {
@@ -141,40 +141,45 @@ interface TopPerformer {
 
 const topPerformers: TopPerformer[] = [
   { id: 'p1', name: 'Aarav Patel', grade: 'Grade 12', average: 98.4 },
-  { id: 'p2', name: 'Sophia Martinez', grade: 'Grade 11', average: 97.8 },
-  { id: 'p3', name: 'Liam Anderson', grade: 'Grade 10', average: 97.1 },
-  { id: 'p4', name: 'Mia Thompson', grade: 'Grade 12', average: 96.5 },
-  { id: 'p5', name: 'Noah Williams', grade: 'Grade 9', average: 96.0 },
+  { id: 'p2', name: 'Ananya Iyer', grade: 'Grade 11', average: 97.8 },
+  { id: 'p3', name: 'Vivaan Sharma', grade: 'Grade 10', average: 97.1 },
+  { id: 'p4', name: 'Diya Menon', grade: 'Grade 12', average: 96.5 },
+  { id: 'p5', name: 'Kabir Nair', grade: 'Grade 9', average: 96.0 },
 ];
 
-const studentsByGrade = [
-  { grade: 'Grade 6', students: 196, attendance: 95 },
-  { grade: 'Grade 7', students: 184, attendance: 94 },
-  { grade: 'Grade 8', students: 178, attendance: 93 },
-  { grade: 'Grade 9', students: 172, attendance: 94 },
-  { grade: 'Grade 10', students: 168, attendance: 95 },
-  { grade: 'Grade 11', students: 88, attendance: 92 },
-  { grade: 'Grade 12', students: 48, attendance: 96 },
-];
+const greetingFor = (name: string) => {
+  const hour = new Date().getHours();
+  const partOfDay = hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening';
+  return `Good ${partOfDay}, ${name}`;
+};
 
 const PrincipalDashboard: React.FC = () => {
   const { user } = useAuth();
-  const principalName = user ? `${user.firstName} ${user.lastName}` : 'Principal';
+  const firstName = user?.firstName || 'Principal';
 
   return (
     <Box sx={{ p: { xs: 2, sm: 3 } }}>
-      {/* Header */}
-      <Box sx={{ mb: 4 }}>
+      {/* Decision-first header — lead with the day, not a module title. */}
+      <Box sx={{ mb: 3 }}>
         <Typography variant="h4" component="h1" gutterBottom>
-          Principal Dashboard
+          {greetingFor(firstName)}
         </Typography>
         <Typography variant="body1" color="text.secondary">
-          Welcome back, {principalName}. Here is the academic and staff overview for your school.
+          Here’s what needs you today — then your school at a glance.
         </Typography>
       </Box>
 
-      {/* Operational attention — live from the admission workflow engine. */}
+      {/* THE HERO: operational attention — live from the admission workflow engine. */}
       <PrincipalAttention />
+
+      {/* Everything below is illustrative sample data, clearly framed as such. */}
+      <Divider sx={{ mb: 3 }} />
+      <Box sx={{ mb: 2.5 }}>
+        <Typography variant="h5" component="h2">School at a glance</Typography>
+        <Typography variant="body2" color="text.secondary">
+          Illustrative figures for this prototype.
+        </Typography>
+      </Box>
 
       {/* KPI Cards */}
       <Box
@@ -188,38 +193,20 @@ const PrincipalDashboard: React.FC = () => {
         {kpiCards.map((card) => (
           <Card key={card.title} sx={{ height: '100%' }}>
             <CardContent>
-              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2 }}>
-                <Box
-                  sx={{
-                    width: 44,
-                    height: 44,
-                    borderRadius: 2.5,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    bgcolor: alpha(card.color, 0.12),
-                    color: card.color,
-                  }}
-                >
-                  {card.icon}
-                </Box>
-                <Box
-                  sx={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 0.5,
-                    px: 1,
-                    py: 0.25,
-                    borderRadius: 1.5,
-                    bgcolor: alpha(PALETTE.green, 0.1),
-                    color: 'success.main',
-                  }}
-                >
-                  <TrendingUp sx={{ fontSize: 15 }} />
-                  <Typography variant="caption" sx={{ fontWeight: 700, color: 'inherit' }}>
-                    {card.change}
-                  </Typography>
-                </Box>
+              <Box
+                sx={{
+                  width: 44,
+                  height: 44,
+                  borderRadius: 2.5,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  bgcolor: alpha(card.color, 0.12),
+                  color: card.color,
+                  mb: 2,
+                }}
+              >
+                {card.icon}
               </Box>
               <Typography variant="h4" component="div" sx={{ mb: 0.25 }}>
                 {card.value}
@@ -288,16 +275,16 @@ const PrincipalDashboard: React.FC = () => {
           </CardContent>
         </Card>
 
-        {/* Grade distribution donut */}
+        {/* Results distribution donut */}
         <Card>
           <CardContent>
             <Typography variant="h6" fontWeight="bold" gutterBottom>
-              Grade Distribution
+              Results Distribution
             </Typography>
             <ResponsiveContainer width="100%" height={260}>
               <PieChart>
                 <Pie
-                  data={gradeDistribution}
+                  data={resultDistribution}
                   cx="50%"
                   cy="50%"
                   innerRadius={60}
@@ -305,7 +292,7 @@ const PrincipalDashboard: React.FC = () => {
                   paddingAngle={5}
                   dataKey="value"
                 >
-                  {gradeDistribution.map((entry) => (
+                  {resultDistribution.map((entry) => (
                     <Cell key={entry.name} fill={entry.color} />
                   ))}
                 </Pie>
@@ -313,7 +300,7 @@ const PrincipalDashboard: React.FC = () => {
               </PieChart>
             </ResponsiveContainer>
             <Box sx={{ mt: 2 }}>
-              {gradeDistribution.map((grade) => (
+              {resultDistribution.map((grade) => (
                 <Box
                   key={grade.name}
                   sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}
@@ -322,7 +309,7 @@ const PrincipalDashboard: React.FC = () => {
                     <Box
                       sx={{ width: 12, height: 12, borderRadius: '50%', bgcolor: grade.color, mr: 1 }}
                     />
-                    <Typography variant="body2">Grade {grade.name}</Typography>
+                    <Typography variant="body2">{grade.name} grade</Typography>
                   </Box>
                   <Typography variant="body2" fontWeight="bold">
                     {grade.value}
@@ -342,7 +329,7 @@ const PrincipalDashboard: React.FC = () => {
               Enrollment by Grade
             </Typography>
             <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={enrollmentByGrade}>
+              <BarChart data={gradeRollup}>
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="grade" />
                 <YAxis />
@@ -473,7 +460,7 @@ const PrincipalDashboard: React.FC = () => {
                 Students by Grade
               </Typography>
               <Stack spacing={1.5} sx={{ mt: 1 }}>
-                {studentsByGrade.map((row) => (
+                {gradeRollup.map((row) => (
                   <Box key={row.grade}>
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.5 }}>
                       <Typography variant="body2">{row.grade}</Typography>
@@ -483,7 +470,7 @@ const PrincipalDashboard: React.FC = () => {
                     </Box>
                     <LinearProgress
                       variant="determinate"
-                      value={Math.min(100, (row.students / 200) * 100)}
+                      value={Math.min(100, (row.students / 220) * 100)}
                       sx={{
                         height: 6,
                         borderRadius: 3,

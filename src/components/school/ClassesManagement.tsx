@@ -54,12 +54,12 @@ interface GradeGroup {
 }
 
 const initialClasses: ClassRow[] = [
-  { id: 1, name: 'Grade 10 - A', grade: 'Grade 10', section: 'A', teacher: 'Sarah Williams', students: 32, room: 'Room 201' },
-  { id: 2, name: 'Grade 10 - B', grade: 'Grade 10', section: 'B', teacher: 'Mike Johnson', students: 30, room: 'Room 202' },
-  { id: 3, name: 'Grade 9 - A', grade: 'Grade 9', section: 'A', teacher: 'Emily Carter', students: 28, room: 'Room 105' },
-  { id: 4, name: 'Grade 9 - B', grade: 'Grade 9', section: 'B', teacher: 'David Lee', students: 29, room: 'Room 106' },
+  { id: 1, name: 'Grade 10 - A', grade: 'Grade 10', section: 'A', teacher: 'Anika Rao', students: 32, room: 'Room 201' },
+  { id: 2, name: 'Grade 10 - B', grade: 'Grade 10', section: 'B', teacher: 'Arjun Sharma', students: 30, room: 'Room 202' },
+  { id: 3, name: 'Grade 9 - A', grade: 'Grade 9', section: 'A', teacher: 'Kiara Joshi', students: 28, room: 'Room 105' },
+  { id: 4, name: 'Grade 9 - B', grade: 'Grade 9', section: 'B', teacher: 'Reyansh Verma', students: 29, room: 'Room 106' },
   { id: 5, name: 'Grade 8 - A', grade: 'Grade 8', section: 'A', teacher: 'Priya Sharma', students: 31, room: 'Room 011' },
-  { id: 6, name: 'Grade 8 - B', grade: 'Grade 8', section: 'B', teacher: 'Robert Brown', students: 27, room: 'Room 012' },
+  { id: 6, name: 'Grade 8 - B', grade: 'Grade 8', section: 'B', teacher: 'Vihaan Malhotra', students: 27, room: 'Room 012' },
 ];
 
 const emptyForm = { name: '', grade: '', section: '', teacher: '', students: '', room: '' };

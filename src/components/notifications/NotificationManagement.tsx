@@ -50,10 +50,10 @@ const AUDIENCE_OPTIONS: AudienceGroup[] = ['Students', 'Parents', 'Teachers'];
 const CLASS_OPTIONS = ['Grade 6', 'Grade 7', 'Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'];
 
 const TEACHERS = [
-  { id: 'tch-1', name: 'Sarah Johnson' },
-  { id: 'tch-2', name: 'Michael Chen' },
-  { id: 'tch-3', name: 'Emily Rodriguez' },
-  { id: 'tch-4', name: 'David Kim' },
+  { id: 'tch-1', name: 'Priya Sharma' },
+  { id: 'tch-2', name: 'Rahul Deshpande' },
+  { id: 'tch-3', name: 'Meera Krishnan' },
+  { id: 'tch-4', name: 'Arjun Reddy' },
   { id: 'tch-5', name: 'Priya Sharma' },
 ];
 const TEACHER_NAME_BY_ID = TEACHERS.reduce<Record<string, string>>((acc, t) => {

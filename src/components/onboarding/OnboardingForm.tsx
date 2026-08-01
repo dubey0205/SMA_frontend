@@ -214,7 +214,7 @@ const OnboardingFormInner: React.FC = () => {
   const renderSchoolForm = () => (
     <Box component="form" onSubmit={schoolForm.handleSubmit(handleNext)} sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
       <Controller name="schoolName" control={schoolForm.control} render={({ field, fieldState }) => (
-        <TextField {...field} fullWidth label="School Name" placeholder="Greenwood High School" error={!!fieldState.error} helperText={fieldState.error?.message} InputProps={adornment(<School color="action" />)} />
+        <TextField {...field} fullWidth label="School Name" placeholder="Sunrise Public School School" error={!!fieldState.error} helperText={fieldState.error?.message} InputProps={adornment(<School color="action" />)} />
       )} />
       <Controller name="address" control={schoolForm.control} render={({ field, fieldState }) => (
         <TextField {...field} fullWidth label="Address" placeholder="Street, city, state, postal code" multiline rows={2} error={!!fieldState.error} helperText={fieldState.error?.message} InputProps={adornment(<LocationOn color="action" />)} />

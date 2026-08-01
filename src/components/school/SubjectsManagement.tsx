@@ -45,14 +45,14 @@ interface SubjectRow {
 }
 
 const initialSubjects: SubjectRow[] = [
-  { id: 1, name: 'Mathematics', teacher: 'Sarah Williams', gradeLevel: 'Grade 10', classSections: ['Grade 10 - A', 'Grade 10 - B'] },
-  { id: 2, name: 'Physics', teacher: 'Mike Johnson', gradeLevel: 'Grade 10', classSections: ['Grade 10 - A'] },
-  { id: 3, name: 'Chemistry', teacher: 'Emily Carter', gradeLevel: 'Grade 10', classSections: ['Grade 10 - A', 'Grade 10 - B', 'Grade 10 - C'] },
-  { id: 4, name: 'English', teacher: 'David Lee', gradeLevel: 'Grade 9', classSections: ['Grade 9 - A', 'Grade 9 - B'] },
+  { id: 1, name: 'Mathematics', teacher: 'Anika Rao', gradeLevel: 'Grade 10', classSections: ['Grade 10 - A', 'Grade 10 - B'] },
+  { id: 2, name: 'Physics', teacher: 'Arjun Sharma', gradeLevel: 'Grade 10', classSections: ['Grade 10 - A'] },
+  { id: 3, name: 'Chemistry', teacher: 'Kiara Joshi', gradeLevel: 'Grade 10', classSections: ['Grade 10 - A', 'Grade 10 - B', 'Grade 10 - C'] },
+  { id: 4, name: 'English', teacher: 'Reyansh Verma', gradeLevel: 'Grade 9', classSections: ['Grade 9 - A', 'Grade 9 - B'] },
   { id: 5, name: 'Biology', teacher: 'Priya Sharma', gradeLevel: 'Grade 9', classSections: ['Grade 9 - A'] },
-  { id: 6, name: 'History', teacher: 'Robert Brown', gradeLevel: 'Grade 8', classSections: ['Grade 8 - A', 'Grade 8 - B'] },
-  { id: 7, name: 'Geography', teacher: 'Anna Davis', gradeLevel: 'Grade 8', classSections: ['Grade 8 - A'] },
-  { id: 8, name: 'Computer Science', teacher: 'James Miller', gradeLevel: 'Grade 10', classSections: ['Grade 10 - A', 'Grade 10 - B'] },
+  { id: 6, name: 'History', teacher: 'Vihaan Malhotra', gradeLevel: 'Grade 8', classSections: ['Grade 8 - A', 'Grade 8 - B'] },
+  { id: 7, name: 'Geography', teacher: 'Rohit Verma', gradeLevel: 'Grade 8', classSections: ['Grade 8 - A'] },
+  { id: 8, name: 'Computer Science', teacher: 'Kavya Nair', gradeLevel: 'Grade 10', classSections: ['Grade 10 - A', 'Grade 10 - B'] },
 ];
 
 const emptyForm = { name: '', teacher: '', gradeLevel: '', classSections: '' };

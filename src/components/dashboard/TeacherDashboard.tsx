@@ -36,6 +36,7 @@ import {
 import { useNavigate } from 'react-router-dom';
 import TeacherCertificates from '../teachers/TeacherCertificates';
 import AnnouncementsCard from '../common/AnnouncementsCard';
+import { BRAND } from '../../config/brandColors';
 
 const TeacherDashboard: React.FC = () => {
   const navigate = useNavigate();
@@ -75,10 +76,10 @@ const TeacherDashboard: React.FC = () => {
   // and the performance chart (previously the pick only moved a highlight).
   const attendanceByClass: Record<string, Array<{ student: string; status: string; time: string }>> = {
     '1': [
-      { student: 'Emma Johnson', status: 'present', time: '9:00 AM' },
-      { student: 'Mike Smith', status: 'late', time: '9:05 AM' },
-      { student: 'Sarah Wilson', status: 'present', time: '9:00 AM' },
-      { student: 'John Davis', status: 'absent', time: '-' },
+      { student: 'Vivaan Reddy', status: 'present', time: '9:00 AM' },
+      { student: 'Ishaan Gupta', status: 'late', time: '9:05 AM' },
+      { student: 'Diya Menon', status: 'present', time: '9:00 AM' },
+      { student: 'Kabir Nair', status: 'absent', time: '-' },
     ],
     '2': [
       { student: 'Aditya Rao', status: 'present', time: '10:00 AM' },
@@ -116,28 +117,28 @@ const TeacherDashboard: React.FC = () => {
 
   const performanceByClass: Record<string, Array<{ month: string; average: number; attendance: number }>> = {
     '1': [
-      { month: 'Jan', average: 85, attendance: 92 },
-      { month: 'Feb', average: 87, attendance: 89 },
-      { month: 'Mar', average: 83, attendance: 94 },
-      { month: 'Apr', average: 89, attendance: 91 },
-      { month: 'May', average: 86, attendance: 93 },
-      { month: 'Jun', average: 88, attendance: 94 },
+      { month: 'Feb', average: 85, attendance: 92 },
+      { month: 'Mar', average: 87, attendance: 89 },
+      { month: 'Apr', average: 83, attendance: 94 },
+      { month: 'May', average: 89, attendance: 91 },
+      { month: 'Jun', average: 86, attendance: 93 },
+      { month: 'Jul', average: 88, attendance: 94 },
     ],
     '2': [
-      { month: 'Jan', average: 78, attendance: 86 },
-      { month: 'Feb', average: 80, attendance: 88 },
-      { month: 'Mar', average: 79, attendance: 85 },
-      { month: 'Apr', average: 82, attendance: 90 },
-      { month: 'May', average: 81, attendance: 88 },
-      { month: 'Jun', average: 83, attendance: 89 },
+      { month: 'Feb', average: 78, attendance: 86 },
+      { month: 'Mar', average: 80, attendance: 88 },
+      { month: 'Apr', average: 79, attendance: 85 },
+      { month: 'May', average: 82, attendance: 90 },
+      { month: 'Jun', average: 81, attendance: 88 },
+      { month: 'Jul', average: 83, attendance: 89 },
     ],
     '3': [
-      { month: 'Jan', average: 90, attendance: 95 },
-      { month: 'Feb', average: 91, attendance: 96 },
-      { month: 'Mar', average: 89, attendance: 94 },
-      { month: 'Apr', average: 92, attendance: 97 },
-      { month: 'May', average: 91, attendance: 95 },
-      { month: 'Jun', average: 93, attendance: 96 },
+      { month: 'Feb', average: 90, attendance: 95 },
+      { month: 'Mar', average: 91, attendance: 96 },
+      { month: 'Apr', average: 89, attendance: 94 },
+      { month: 'May', average: 92, attendance: 97 },
+      { month: 'Jun', average: 91, attendance: 95 },
+      { month: 'Jul', average: 93, attendance: 96 },
     ],
   };
   const studentPerformance = performanceByClass[selectedClass] ?? performanceByClass['1'];
@@ -147,25 +148,25 @@ const TeacherDashboard: React.FC = () => {
       title: 'Total Classes',
       value: '6',
       icon: <Class />,
-      color: '#3b82f6',
+      color: BRAND.blue,
     },
     {
       title: `Students · ${activeClass.name}`,
       value: activeClass.students.toString(),
       icon: <People />,
-      color: '#10b981',
+      color: BRAND.green,
     },
     {
       title: `Attendance · ${activeClass.name}`,
       value: `${activeClass.attendance}%`,
       icon: <Assessment />,
-      color: '#3B82F6',
+      color: BRAND.navy,
     },
     {
       title: 'Pending Assignments',
       value: '8',
       icon: <Assignment />,
-      color: '#ef4444',
+      color: BRAND.amber,
     },
   ];
 
@@ -335,14 +336,14 @@ const TeacherDashboard: React.FC = () => {
                 <Line
                   type="monotone"
                   dataKey="average"
-                  stroke="#3b82f6"
+                  stroke={BRAND.blue}
                   strokeWidth={3}
                   name="Average Grade"
                 />
                 <Line
                   type="monotone"
                   dataKey="attendance"
-                  stroke="#10b981"
+                  stroke={BRAND.green}
                   strokeWidth={3}
                   name="Attendance %"
                 />

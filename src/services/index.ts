@@ -22,6 +22,20 @@ export type {
 } from './admission.service';
 export { admissionErrorMessage, fieldErrors, ApiError } from './admission.errors';
 
+// Daily Attendance (Workflow 2) — served by the real backend, not mocks.
+export { attendanceService, ATTENDANCE_STATUS_LABEL } from './attendance.service';
+export type {
+  AttendanceStatus, AttendanceMark, AttendanceSession, SessionState,
+  TodaySessionRow, TodayView, MarkInput,
+} from './attendance.service';
+
+// Fee Relationship (Workflow 3) — relationship-first, served by the real backend.
+export { feeService, POSTURE_LABEL } from './fee.service';
+export type {
+  RelationshipState, ConcessionType, FeeRelationship, FeePayment,
+  Worklist, ProposeConcessionInput,
+} from './fee.service';
+
 // Attention dashboard — backend-computed, frontend only renders.
 export { attentionService } from './attention.service';
 export type { AttentionView, AttentionCard, AttentionItem, AttentionActivity, Urgency } from './attention.service';

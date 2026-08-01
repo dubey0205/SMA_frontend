@@ -22,3 +22,12 @@ export const formatINRCompact = (amount: number): string => {
   if (amount >= 1e3) return `₹${Math.round(amount / 1e3)} K`;
   return `₹${amount}`;
 };
+
+/**
+ * UI terminology: schools say "Parent". "Guardian" is an internal domain term
+ * only (FD-001) and must never surface in the interface — so any backend-supplied
+ * display string is passed through this before rendering.
+ */
+export const toParentTerm = (text?: string): string =>
+  (text ?? '').replace(/Guardians?/g, (m) => (m.endsWith('s') ? 'Parents' : 'Parent'))
+    .replace(/guardians?/g, (m) => (m.endsWith('s') ? 'parents' : 'parent'));

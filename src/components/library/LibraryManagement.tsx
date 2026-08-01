@@ -79,14 +79,14 @@ const initialBooks: Book[] = [
 ];
 
 const initialIssued: IssuedBook[] = [
-  { id: 'i1', bookId: '1', bookTitle: 'A Brief History of Time', student: 'Emma Johnson', issueDate: '2026-06-18', dueDate: '2026-07-02', status: 'Issued' },
-  { id: 'i2', bookId: '3', bookTitle: 'Calculus Made Easy', student: 'Mia Chen', issueDate: '2026-05-30', dueDate: '2026-06-13', status: 'Issued' },
+  { id: 'i1', bookId: '1', bookTitle: 'A Brief History of Time', student: 'Vivaan Reddy', issueDate: '2026-07-02', dueDate: '2026-07-16', status: 'Issued' },
+  { id: 'i2', bookId: '3', bookTitle: 'Calculus Made Easy', student: 'Diya Menon', issueDate: '2026-07-07', dueDate: '2026-07-21', status: 'Issued' },
 ];
 
 const initialFines: Fine[] = [
-  { id: 'f1', student: 'Mia Chen', book: 'Calculus Made Easy', daysOverdue: 9, amount: 4.5, status: 'Unpaid' },
-  { id: 'f2', student: 'Noah Smith', book: 'The Hobbit', daysOverdue: 3, amount: 1.5, status: 'Unpaid' },
-  { id: 'f3', student: 'Ava Lee', book: 'Physics Vol. 1', daysOverdue: 12, amount: 6.0, status: 'Paid' },
+  { id: 'f1', student: 'Diya Menon', book: 'Calculus Made Easy', daysOverdue: 9, amount: 45, status: 'Unpaid' },
+  { id: 'f2', student: 'Vivaan Reddy', book: 'A Brief History of Time', daysOverdue: 14, amount: 70, status: 'Unpaid' },
+  { id: 'f3', student: 'Kabir Nair', book: 'The Hobbit', daysOverdue: 3, amount: 15, status: 'Paid' },
 ];
 
 const emptyForm = {
@@ -478,7 +478,7 @@ const LibraryManagement: React.FC = () => {
                 Fines
               </Typography>
               <Chip
-                label={`Total Outstanding: ₹${totalOutstanding.toFixed(2)}`}
+                label={`Total Outstanding: ₹${totalOutstanding}`}
                 sx={{ bgcolor: COLORS.gold, color: '#fff', fontWeight: 700 }}
               />
             </Box>
@@ -506,7 +506,7 @@ const LibraryManagement: React.FC = () => {
                         <TableCell>{fine.student}</TableCell>
                         <TableCell>{fine.book}</TableCell>
                         <TableCell align="center">{fine.daysOverdue}</TableCell>
-                        <TableCell align="right">₹{fine.amount.toFixed(2)}</TableCell>
+                        <TableCell align="right">₹{fine.amount}</TableCell>
                         <TableCell>
                           <Chip
                             label={fine.status}

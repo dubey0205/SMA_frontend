@@ -61,30 +61,30 @@ const ChildrenManagement: React.FC = () => {
         const mockChildren: ChildInfo[] = [
           {
             id: '1',
-            name: 'Emma Johnson',
-            grade: '10',
+            name: 'Aanya Sharma',
+            grade: '8',
             section: 'A',
             studentId: 'STU001',
             attendance: 94,
-            averageGrade: 'A-',
+            averageGrade: 'A',
             recentAssignments: 3,
             contactInfo: {
-              phone: '+91 98765 43890',
-              email: 'emma.johnson@school.com',
+              phone: '+91 98765 43210',
+              email: 'aanya.sharma@school.com',
             },
           },
           {
             id: '2',
-            name: 'Michael Johnson',
-            grade: '8',
+            name: 'Arjun Sharma',
+            grade: '5',
             section: 'B',
             studentId: 'STU002',
-            attendance: 88,
+            attendance: 91,
             averageGrade: 'B+',
-            recentAssignments: 5,
+            recentAssignments: 4,
             contactInfo: {
-              phone: '+91 98765 43891',
-              email: 'michael.johnson@school.com',
+              phone: '+91 98765 43210',
+              email: 'arjun.sharma@school.com',
             },
           },
         ];
@@ -188,7 +188,7 @@ const ChildrenManagement: React.FC = () => {
                         Student ID: {child.studentId}
                       </Typography>
                       <Typography variant="body2" color="text.secondary">
-                        Grade {child.grade} - Section {child.section}
+                        Class {child.grade} - Section {child.section}
                       </Typography>
                     </Box>
                   </Box>

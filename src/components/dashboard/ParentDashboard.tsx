@@ -51,20 +51,20 @@ const ParentDashboard: React.FC = () => {
   const children = [
     {
       id: '1',
-      name: 'Emma Johnson',
-      grade: 'Grade 10',
-      age: 15,
-      avatar: 'EJ',
+      name: 'Aanya Sharma',
+      grade: 'Class 8',
+      age: 13,
+      avatar: 'AS',
       gpa: 3.8,
       attendance: 94,
     },
     {
       id: '2',
-      name: 'Mike Johnson',
-      grade: 'Grade 8',
-      age: 13,
-      avatar: 'MJ',
-      gpa: 3.6,
+      name: 'Arjun Sharma',
+      grade: 'Class 5',
+      age: 10,
+      avatar: 'AS',
+      gpa: 3.4,
       attendance: 91,
     },
   ];
@@ -75,31 +75,25 @@ const ParentDashboard: React.FC = () => {
   // charts and grades below (previously the selection only moved a highlight).
   const performanceByChild: Record<string, Array<{ month: string; gpa: number; attendance: number }>> = {
     '1': [
-      { month: 'Jan', gpa: 3.7, attendance: 92 },
-      { month: 'Feb', gpa: 3.8, attendance: 89 },
-      { month: 'Mar', gpa: 3.6, attendance: 94 },
-      { month: 'Apr', gpa: 3.9, attendance: 91 },
-      { month: 'May', gpa: 3.8, attendance: 93 },
-      { month: 'Jun', gpa: 3.8, attendance: 94 },
+      { month: 'Apr', gpa: 3.7, attendance: 92 },
+      { month: 'May', gpa: 3.9, attendance: 95 },
+      { month: 'Jun', gpa: 3.6, attendance: 90 },
+      { month: 'Jul', gpa: 3.8, attendance: 94 },
     ],
     '2': [
-      { month: 'Jan', gpa: 3.5, attendance: 88 },
-      { month: 'Feb', gpa: 3.6, attendance: 90 },
-      { month: 'Mar', gpa: 3.5, attendance: 87 },
-      { month: 'Apr', gpa: 3.7, attendance: 92 },
-      { month: 'May', gpa: 3.6, attendance: 91 },
-      { month: 'Jun', gpa: 3.6, attendance: 91 },
+      { month: 'Apr', gpa: 3.3, attendance: 89 },
+      { month: 'May', gpa: 3.5, attendance: 93 },
+      { month: 'Jun', gpa: 3.2, attendance: 88 },
+      { month: 'Jul', gpa: 3.4, attendance: 91 },
     ],
   };
   const academicPerformance = performanceByChild[selectedChild] ?? performanceByChild['1'];
 
   const feePayments = [
-    { month: 'Jan', paid: 500, pending: 0 },
-    { month: 'Feb', paid: 500, pending: 0 },
-    { month: 'Mar', paid: 500, pending: 0 },
-    { month: 'Apr', paid: 500, pending: 0 },
-    { month: 'May', paid: 500, pending: 0 },
-    { month: 'Jun', paid: 500, pending: 100 },
+    { month: 'Apr', paid: 4000, pending: 0 },
+    { month: 'May', paid: 4000, pending: 0 },
+    { month: 'Jun', paid: 4000, pending: 0 },
+    { month: 'Jul', paid: 3000, pending: 1500 },
   ];
 
   const gradesByChild: Record<string, Array<{ subject: string; grade: string; percentage: number; date: string }>> = {
@@ -139,24 +133,24 @@ const ParentDashboard: React.FC = () => {
     {
       id: '1',
       type: 'Tuition Fee',
-      amount: 500,
-      dueDate: '2026-01-15',
+      amount: 4000,
+      dueDate: '2026-07-15',
       status: 'paid',
-      paymentDate: '2026-01-10',
+      paymentDate: '2026-07-10',
     },
     {
       id: '2',
       type: 'Transport Fee',
-      amount: 200,
-      dueDate: '2026-02-15',
+      amount: 1500,
+      dueDate: '2026-07-20',
       status: 'paid',
-      paymentDate: '2026-02-12',
+      paymentDate: '2026-07-18',
     },
     {
       id: '3',
       type: 'Tuition Fee',
-      amount: 500,
-      dueDate: '2026-03-15',
+      amount: 4000,
+      dueDate: '2026-08-15',
       status: 'pending',
       paymentDate: null,
     },
@@ -183,7 +177,7 @@ const ParentDashboard: React.FC = () => {
     },
     {
       title: 'Pending Fees',
-      value: '₹500',
+      value: '₹4,000',
       icon: <Payment />,
       color: '#ef4444',
     },

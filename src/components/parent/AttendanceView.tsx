@@ -66,7 +66,7 @@ interface AttendanceSummary {
 const AttendanceView: React.FC = () => {
   const [selectedChild, setSelectedChild] = useState('all');
   // Default to the month the mock records live in so the table isn't empty on load.
-  const [selectedMonth, setSelectedMonth] = useState('2026-01');
+  const [selectedMonth, setSelectedMonth] = useState('2026-07');
   const [openDetailDialog, setOpenDetailDialog] = useState(false);
   const [selectedRecord, setSelectedRecord] = useState<ChildAttendance | null>(null);
 
@@ -74,17 +74,17 @@ const AttendanceView: React.FC = () => {
   const children = [
     {
       id: '1',
-      name: 'Emma Johnson',
-      avatar: 'EJ',
-      grade: 'Grade 10',
+      name: 'Aanya Sharma',
+      avatar: 'AS',
+      grade: 'Class 8',
       section: 'A',
       studentId: 'STU001',
     },
     {
       id: '2',
-      name: 'Michael Johnson',
-      avatar: 'MJ',
-      grade: 'Grade 8',
+      name: 'Arjun Sharma',
+      avatar: 'AS',
+      grade: 'Class 5',
       section: 'B',
       studentId: 'STU002',
     },
@@ -95,76 +95,76 @@ const AttendanceView: React.FC = () => {
     {
       id: '1',
       childId: '1',
-      childName: 'Emma Johnson',
-      childAvatar: 'EJ',
-      grade: 'Grade 10',
+      childName: 'Aanya Sharma',
+      childAvatar: 'AS',
+      grade: 'Class 8',
       section: 'A',
-      date: '2026-01-15',
+      date: '2026-07-28',
       status: AttendanceStatus.PRESENT,
       subject: 'Mathematics',
-      teacher: 'Sarah Johnson',
+      teacher: 'Priya Sharma',
     },
     {
       id: '2',
       childId: '1',
-      childName: 'Emma Johnson',
-      childAvatar: 'EJ',
-      grade: 'Grade 10',
+      childName: 'Aanya Sharma',
+      childAvatar: 'AS',
+      grade: 'Class 8',
       section: 'A',
-      date: '2026-01-14',
+      date: '2026-07-27',
       status: AttendanceStatus.PRESENT,
-      subject: 'Physics',
-      teacher: 'Michael Brown',
+      subject: 'Science',
+      teacher: 'Rahul Deshpande',
     },
     {
       id: '3',
       childId: '1',
-      childName: 'Emma Johnson',
-      childAvatar: 'EJ',
-      grade: 'Grade 10',
+      childName: 'Aanya Sharma',
+      childAvatar: 'AS',
+      grade: 'Class 8',
       section: 'A',
-      date: '2026-01-13',
+      date: '2026-07-25',
       status: AttendanceStatus.LATE,
-      subject: 'Chemistry',
-      teacher: 'Emma Davis',
+      subject: 'English',
+      teacher: 'Meera Krishnan',
       remarks: 'Arrived 15 minutes late',
     },
     {
       id: '4',
       childId: '2',
-      childName: 'Michael Johnson',
-      childAvatar: 'MJ',
-      grade: 'Grade 8',
+      childName: 'Arjun Sharma',
+      childAvatar: 'AS',
+      grade: 'Class 5',
       section: 'B',
-      date: '2026-01-15',
+      date: '2026-07-28',
       status: AttendanceStatus.PRESENT,
       subject: 'English',
-      teacher: 'Lisa Wilson',
+      teacher: 'Meera Krishnan',
     },
     {
       id: '5',
       childId: '2',
-      childName: 'Michael Johnson',
-      childAvatar: 'MJ',
-      grade: 'Grade 8',
+      childName: 'Arjun Sharma',
+      childAvatar: 'AS',
+      grade: 'Class 5',
       section: 'B',
-      date: '2026-01-14',
+      date: '2026-07-27',
       status: AttendanceStatus.ABSENT,
       subject: 'Mathematics',
-      teacher: 'David Chen',
+      teacher: 'Priya Sharma',
       remarks: 'Sick leave',
     },
     {
       id: '6',
       childId: '2',
-      childName: 'Michael Johnson',
-      childAvatar: 'MJ',
-      grade: 'Grade 8',
+      childName: 'Arjun Sharma',
+      childAvatar: 'AS',
+      grade: 'Class 5',
       section: 'B',
-      date: '2026-01-13',
+      date: '2026-07-25',
       status: AttendanceStatus.PRESENT,
       subject: 'Science',
-      teacher: 'Alex Garcia',
+      teacher: 'Rahul Deshpande',
     },
   ];
 
@@ -258,9 +258,9 @@ const AttendanceView: React.FC = () => {
                 label="Select Month"
                 onChange={(e) => setSelectedMonth(e.target.value)}
               >
-                <MenuItem value="2026-01">January 2026</MenuItem>
-                <MenuItem value="2025-12">December 2025</MenuItem>
-                <MenuItem value="2025-11">November 2025</MenuItem>
+                <MenuItem value="2026-07">July 2026</MenuItem>
+                <MenuItem value="2026-06">June 2026</MenuItem>
+                <MenuItem value="2026-05">May 2026</MenuItem>
               </Select>
             </FormControl>
           </Box>

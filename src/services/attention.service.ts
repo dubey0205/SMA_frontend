@@ -18,6 +18,11 @@ export interface AttentionItem {
   applicantId?: string;
   applicantName?: string;
   grade?: string;
+  section?: string;
+  percent?: number;
+  consecutive?: number;
+  outstanding?: number;
+  note?: string;
   state?: string;
   waitingSince?: string | null;
   waitingDays?: number;

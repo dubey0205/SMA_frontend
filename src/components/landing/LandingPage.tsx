@@ -131,9 +131,9 @@ const stats = [
 ];
 
 const testimonials = [
-  { name: 'Sarah Johnson', title: 'Principal, Greenwood High', avatar: 'SJ', quote: 'VidyaHive has revolutionized how we manage our school. The analytics help us make better decisions, and parents love the communication features.' },
-  { name: 'Michael Chen', title: 'Math Teacher, Lincoln Academy', avatar: 'MC', quote: 'The grade book and assignment tracking save me hours every week. I can focus more on teaching and less on paperwork.' },
-  { name: 'Emily Rodriguez', title: 'Administrator, Oak Valley School', avatar: 'ER', quote: 'The finance module streamlined our fee collection. We have reduced administrative overhead by 40%.' },
+  { name: 'Priya Sharma', title: 'Principal, Sunrise Public School', avatar: 'PS', quote: 'VidyaHive has revolutionized how we manage our school. The analytics help us make better decisions, and parents love the communication features.' },
+  { name: 'Rahul Deshpande', title: 'Math Teacher, Green Valley International School', avatar: 'RD', quote: 'The grade book and assignment tracking save me hours every week. I can focus more on teaching and less on paperwork.' },
+  { name: 'Meera Krishnan', title: 'Administrator, Vidya Mandir Senior Secondary', avatar: 'MK', quote: 'The finance module streamlined our fee collection. We have reduced administrative overhead by 40%.' },
 ];
 
 const footerLinks = {
@@ -356,8 +356,8 @@ const LandingPageInner: React.FC = () => {
                   <Verified sx={{ fontSize: 20 }} />
                 </Box>
                 <Box>
-                  <Typography variant="caption" sx={{ display: 'block', color: 'text.secondary', lineHeight: 1.1 }}>Fees collected</Typography>
-                  <Typography sx={{ fontWeight: 800, fontSize: '0.95rem', color: 'text.primary' }}>+12% this term</Typography>
+                  <Typography variant="caption" sx={{ display: 'block', color: 'text.secondary', lineHeight: 1.1 }}>Fees collected this term</Typography>
+                  <Typography sx={{ fontWeight: 800, fontSize: '0.95rem', color: 'text.primary' }}>₹2.75 L</Typography>
                 </Box>
               </Card>
             </Box>

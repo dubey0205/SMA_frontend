@@ -24,8 +24,8 @@ export interface StudentDTO {
 }
 
 const MOCK_STUDENTS: StudentDTO[] = [
-  { id: 'stu-0001', firstName: 'Emma', lastName: 'Student', email: 'emma@demo.school', studentId: 'S-0001', grade: '5', section: 'A', status: 'active' },
-  { id: 'stu-0002', firstName: 'Liam', lastName: 'Kumar', email: 'liam@demo.school', studentId: 'S-0002', grade: '5', section: 'B', status: 'active' },
+  { id: 'stu-0001', firstName: 'Aanya', lastName: 'Sharma', email: 'aanya@demo.school', studentId: 'S-0001', grade: '8', section: 'A', status: 'active' },
+  { id: 'stu-0002', firstName: 'Arjun', lastName: 'Sharma', email: 'arjun@demo.school', studentId: 'S-0002', grade: '5', section: 'B', status: 'active' },
 ];
 
 class StudentService extends BaseService {

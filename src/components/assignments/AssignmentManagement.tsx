@@ -36,6 +36,7 @@ import {
 } from '@mui/icons-material';
 import { useAuth } from '../../contexts/AuthContext';
 import { UserRole } from '../../types';
+import { BRAND } from '../../config/brandColors';
 
 interface Assignment {
   id: string;
@@ -85,12 +86,12 @@ const AssignmentManagement: React.FC = () => {
       subject: 'Mathematics',
       classId: '1',
       className: 'Grade 10A',
-      dueDate: '2026-02-15',
+      dueDate: '2026-08-15',
       maxScore: 100,
       totalStudents: 32,
       submittedCount: 28,
       status: 'active',
-      createdAt: '2026-01-15',
+      createdAt: '2026-07-15',
     },
     {
       id: '2',
@@ -99,12 +100,12 @@ const AssignmentManagement: React.FC = () => {
       subject: 'Physics',
       classId: '2',
       className: 'Grade 9B',
-      dueDate: '2026-02-20',
+      dueDate: '2026-08-20',
       maxScore: 50,
       totalStudents: 28,
       submittedCount: 15,
       status: 'active',
-      createdAt: '2026-01-20',
+      createdAt: '2026-07-20',
     },
     {
       id: '3',
@@ -113,14 +114,14 @@ const AssignmentManagement: React.FC = () => {
       subject: 'Chemistry',
       classId: '3',
       className: 'Grade 11C',
-      dueDate: '2026-02-10',
+      dueDate: '2026-07-24',
       maxScore: 100,
       totalStudents: 25,
       submittedCount: 25,
       status: 'completed',
-      createdAt: '2026-01-10',
+      createdAt: '2026-07-08',
     },
-    // Emma Student's assignments
+    // Aanya Student's assignments
     {
       id: '4',
       title: 'Mathematics Assignment',
@@ -128,12 +129,12 @@ const AssignmentManagement: React.FC = () => {
       subject: 'Mathematics',
       classId: '1',
       className: 'Grade 10A',
-      dueDate: '2026-02-18',
+      dueDate: '2026-08-18',
       maxScore: 50,
       totalStudents: 1,
       submittedCount: 0,
       status: 'active',
-      createdAt: '2026-01-25',
+      createdAt: '2026-07-25',
     },
     {
       id: '5',
@@ -142,12 +143,12 @@ const AssignmentManagement: React.FC = () => {
       subject: 'English',
       classId: '1',
       className: 'Grade 10A',
-      dueDate: '2026-02-22',
+      dueDate: '2026-07-26',
       maxScore: 75,
       totalStudents: 1,
       submittedCount: 1,
       status: 'completed',
-      createdAt: '2026-01-28',
+      createdAt: '2026-07-14',
     },
     {
       id: '6',
@@ -156,12 +157,12 @@ const AssignmentManagement: React.FC = () => {
       subject: 'Physics',
       classId: '1',
       className: 'Grade 10A',
-      dueDate: '2026-02-25',
+      dueDate: '2026-08-25',
       maxScore: 100,
       totalStudents: 1,
       submittedCount: 0,
       status: 'active',
-      createdAt: '2026-01-30',
+      createdAt: '2026-07-28',
     },
   ];
 
@@ -182,13 +183,13 @@ const AssignmentManagement: React.FC = () => {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'active':
-        return '#3b82f6';
+        return BRAND.blue;
       case 'completed':
-        return '#10b981';
+        return BRAND.green;
       case 'draft':
-        return '#6b7280';
+        return BRAND.grey;
       default:
-        return '#6b7280';
+        return BRAND.grey;
     }
   };
 
@@ -496,7 +497,7 @@ const AssignmentManagement: React.FC = () => {
                           label={assignment.submittedCount > 0 ? 'Submitted' : 'Not Submitted'}
                           size="small"
                           sx={{
-                            bgcolor: assignment.submittedCount > 0 ? '#10b981' : '#f59e0b',
+                            bgcolor: assignment.submittedCount > 0 ? BRAND.green : BRAND.amber,
                             color: 'white',
                             fontWeight: 'bold',
                           }}
@@ -686,8 +687,8 @@ const AssignmentManagement: React.FC = () => {
       <Dialog open={openUploadDialog} onClose={handleUploadDialogClose} maxWidth="sm" fullWidth>
         <DialogTitle>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-            <Upload sx={{ color: '#004170' }} />
-            <Typography variant="h6" sx={{ color: '#004170' }}>
+            <Upload sx={{ color: BRAND.navy }} />
+            <Typography variant="h6" sx={{ color: BRAND.navy }}>
               Upload Assignment
             </Typography>
           </Box>

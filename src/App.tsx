@@ -1,6 +1,8 @@
 import React, { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { Box, CircularProgress } from '@mui/material';
+import { Box, CircularProgress, CssBaseline } from '@mui/material';
+import { ThemeProvider } from '@mui/material/styles';
+import { theme } from './theme/theme';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { CertificateProvider } from './contexts/CertificateContext';
 import { QuickActionsProvider } from './contexts/QuickActionsContext';
@@ -21,7 +23,7 @@ const OnboardingForm = lazy(() => import('./components/onboarding/OnboardingForm
 const ContactPage = lazy(() => import('./components/contact/ContactPage'));
 const UserManagement = lazy(() => import('./components/users/UserManagement'));
 const ProfileManagement = lazy(() => import('./components/profile/ProfileManagement'));
-const FeeManagement = lazy(() => import('./components/accountant/FeeManagement'));
+const FeeRelationships = lazy(() => import('./components/fees/FeeRelationships'));
 const LibraryManagement = lazy(() => import('./components/library/LibraryManagement'));
 const PermissionMatrix = lazy(() => import('./components/admin/PermissionMatrix'));
 const HRDashboard = lazy(() => import('./components/hr/HRDashboard'));
@@ -39,12 +41,12 @@ const SchoolManagement = lazy(() => import('./components/school/SchoolManagement
 const ClassesManagement = lazy(() => import('./components/school/ClassesManagement'));
 const SubjectsManagement = lazy(() => import('./components/school/SubjectsManagement'));
 const ScheduleManagement = lazy(() => import('./components/school/ScheduleManagement'));
-const AttendanceManagement = lazy(() => import('./components/attendance/AttendanceManagement'));
+const AttendanceWorkspace = lazy(() => import('./components/attendance/AttendanceWorkspace'));
 const ClassList = lazy(() => import('./components/classes/ClassList'));
 const GradeManagement = lazy(() => import('./components/grades/GradeManagement'));
 const AssignmentManagement = lazy(() => import('./components/assignments/AssignmentManagement'));
 const ChildrenManagement = lazy(() => import('./components/parent/ChildrenManagement'));
-const PaymentManagement = lazy(() => import('./components/parent/PaymentManagement'));
+const GuardianFees = lazy(() => import('./components/parent/GuardianFees'));
 const AcademicProgress = lazy(() => import('./components/parent/AcademicProgress'));
 const Communication = lazy(() => import('./components/parent/Communication'));
 const AttendanceView = lazy(() => import('./components/parent/AttendanceView'));
@@ -55,15 +57,16 @@ const RouteFallback: React.FC = () => (
   </Box>
 );
 
-// Conditional Attendance Component
+// Attendance: teachers/admins take the register (real workflow); parents and
+// students see the read-only view.
 const AttendanceRoute: React.FC = () => {
   const { user } = useAuth();
 
-  if (user?.role === UserRole.PARENT) {
+  if (user?.role === UserRole.PARENT || user?.role === UserRole.STUDENT) {
     return <AttendanceView />;
   }
 
-  return <AttendanceManagement />;
+  return <AttendanceWorkspace />;
 };
 
 // Mock tests: students take tests; admin/teacher manage them.
@@ -77,30 +80,18 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode; roles?: UserRole[] }
   const { isAuthenticated, loading, user } = useAuth();
 
   if (loading) {
-  return (
-      <div style={{
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        height: '100vh',
-        background: 'linear-gradient(135deg, #1e40af 0%, #3b82f6 100%)'
-      }}>
-        <div style={{
-          background: 'white',
-          padding: '2rem',
-          borderRadius: '12px',
-          boxShadow: '0 20px 40px rgba(0,0,0,0.1)'
-        }}>
-          <div style={{
-            width: '40px',
-            height: '40px',
-            border: '4px solid #e2e8f0',
-            borderTop: '4px solid #1e40af',
-            borderRadius: '50%',
-            animation: 'spin 1s linear infinite'
-          }}></div>
-      </div>
-      </div>
+    return (
+      <Box
+        sx={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          height: '100vh',
+          bgcolor: 'background.default',
+        }}
+      >
+        <CircularProgress />
+      </Box>
     );
   }
 
@@ -204,9 +195,9 @@ const AppContent: React.FC = () => {
         <Route
           path="/fees"
           element={
-            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.ACCOUNTANT]}>
+            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.ACCOUNTANT, UserRole.PRINCIPAL]}>
               <Layout>
-                <FeeManagement />
+                <FeeRelationships />
               </Layout>
             </ProtectedRoute>
           }
@@ -388,11 +379,11 @@ const AppContent: React.FC = () => {
           }
         />
 
-        {/* Attendance — teacher, parent (view) and student */}
+        {/* Attendance — teacher/admin take the register; parent & student view */}
         <Route
           path="/attendance"
           element={
-            <ProtectedRoute roles={[UserRole.TEACHER, UserRole.PARENT, UserRole.STUDENT]}>
+            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.TEACHER, UserRole.PARENT, UserRole.STUDENT]}>
               <Layout>
                 <AttendanceRoute />
               </Layout>
@@ -416,7 +407,7 @@ const AppContent: React.FC = () => {
           element={
             <ProtectedRoute roles={[UserRole.PARENT]}>
               <Layout>
-                <PaymentManagement />
+                <GuardianFees />
               </Layout>
             </ProtectedRoute>
           }
@@ -442,10 +433,10 @@ const AppContent: React.FC = () => {
           }
         />
         
-        {/* Catch all route */}
-        <Route 
-          path="*" 
-          element={<Navigate to="/" replace />} 
+        {/* Catch-all: signed-in users go to their dashboard, not the marketing site. */}
+        <Route
+          path="*"
+          element={<Navigate to={isAuthenticated ? '/dashboard' : '/'} replace />}
         />
       </Routes>
       </Suspense>
@@ -457,8 +448,10 @@ const AppContent: React.FC = () => {
 const App: React.FC = () => {
   return (
     <ErrorBoundary>
-      <Box sx={{ width: '100%', overflow: 'hidden' }}>
-        <AuthProvider>
+      <ThemeProvider theme={theme}>
+        <CssBaseline />
+        <Box sx={{ width: '100%', overflow: 'hidden' }}>
+          <AuthProvider>
           <CertificateProvider>
             <QuickActionsProvider>
               <AdminNavProvider>
@@ -472,8 +465,9 @@ const App: React.FC = () => {
               </AdminNavProvider>
             </QuickActionsProvider>
           </CertificateProvider>
-        </AuthProvider>
-      </Box>
+          </AuthProvider>
+        </Box>
+      </ThemeProvider>
     </ErrorBoundary>
   );
 };

@@ -57,7 +57,7 @@ const TEACHER_BULK_COLUMNS: BulkColumn[] = [
 ];
 
 const TEACHER_SAMPLE_ROWS: Record<string, string>[] = [
-  { Name: 'Robert Lang', 'Employee ID': 'TCH1001', Subject: 'Mathematics', Department: 'Science', 'Contact Number': '+91 98201 70170', Email: 'robert.lang@example.com' },
+  { Name: 'Ishaan Gupta', 'Employee ID': 'TCH1001', Subject: 'Mathematics', Department: 'Science', 'Contact Number': '+91 98201 70170', Email: 'robert.lang@example.com' },
   { Name: 'Aisha Khan', 'Employee ID': 'TCH1002', Subject: 'English Literature', Department: 'Humanities', 'Contact Number': '+91 99301 80171', Email: 'aisha.khan@example.com' },
 ];
 
@@ -112,9 +112,9 @@ const TeacherList: React.FC = () => {
   const [teachers, setTeachers] = useState<Teacher[]>([
     {
       id: '1',
-      email: 'sarah.johnson@school.com',
-      firstName: 'Sarah',
-      lastName: 'Johnson',
+      email: 'priya.sharma@school.com',
+      firstName: 'Priya',
+      lastName: 'Sharma',
       role: UserRole.TEACHER,
       isActive: true,
       createdAt: '2023-08-15T10:00:00Z',
@@ -123,13 +123,13 @@ const TeacherList: React.FC = () => {
       classes: ['Grade 10A', 'Grade 11B'],
       qualification: 'M.Sc. Mathematics',
       experience: 8,
-      avatar: 'SJ',
+      avatar: 'PS',
     },
     {
       id: '2',
-      email: 'michael.brown@school.com',
-      firstName: 'Michael',
-      lastName: 'Brown',
+      email: 'arjun.nair@school.com',
+      firstName: 'Arjun',
+      lastName: 'Nair',
       role: UserRole.TEACHER,
       isActive: true,
       createdAt: '2023-09-10T10:00:00Z',
@@ -138,13 +138,13 @@ const TeacherList: React.FC = () => {
       classes: ['Grade 9A', 'Grade 10B'],
       qualification: 'Ph.D. Chemistry',
       experience: 12,
-      avatar: 'MB',
+      avatar: 'AN',
     },
     {
       id: '3',
-      email: 'emma.davis@school.com',
-      firstName: 'Emma',
-      lastName: 'Davis',
+      email: 'aanya.menon@school.com',
+      firstName: 'Aanya',
+      lastName: 'Menon',
       role: UserRole.TEACHER,
       isActive: true,
       createdAt: '2023-07-20T10:00:00Z',
@@ -153,13 +153,13 @@ const TeacherList: React.FC = () => {
       classes: ['Grade 11A', 'Grade 12B'],
       qualification: 'M.A. English Literature',
       experience: 6,
-      avatar: 'ED',
+      avatar: 'AM',
     },
     {
       id: '4',
-      email: 'robert.miller@school.com',
-      firstName: 'Robert',
-      lastName: 'Miller',
+      email: 'kabir.nair@school.com',
+      firstName: 'Suresh',
+      lastName: 'Gupta',
       role: UserRole.TEACHER,
       isActive: true,
       createdAt: '2023-06-12T10:00:00Z',
@@ -168,13 +168,13 @@ const TeacherList: React.FC = () => {
       classes: ['Grade 11A', 'Grade 12A'],
       qualification: 'M.Tech. Computer Science',
       experience: 4,
-      avatar: 'RM',
+      avatar: 'SG',
     },
     {
       id: '5',
-      email: 'linda.garcia@school.com',
-      firstName: 'Linda',
-      lastName: 'Garcia',
+      email: 'diya.menon@school.com',
+      firstName: 'Deepa',
+      lastName: 'Rao',
       role: UserRole.TEACHER,
       isActive: false,
       createdAt: '2023-05-18T10:00:00Z',
@@ -183,13 +183,13 @@ const TeacherList: React.FC = () => {
       classes: ['Grade 9B'],
       qualification: 'M.A. Geography',
       experience: 2,
-      avatar: 'LG',
+      avatar: 'DR',
     },
     {
       id: '6',
-      email: 'james.wilson@school.com',
-      firstName: 'James',
-      lastName: 'Wilson',
+      email: 'aanya.sharma@school.com',
+      firstName: 'Imran',
+      lastName: 'Reddy',
       role: UserRole.TEACHER,
       isActive: true,
       createdAt: '2023-04-22T10:00:00Z',
@@ -198,13 +198,13 @@ const TeacherList: React.FC = () => {
       classes: ['Grade 12A'],
       qualification: 'Ph.D. Physics',
       experience: 15,
-      avatar: 'JW',
+      avatar: 'IR',
     },
     {
       id: '7',
-      email: 'patricia.moore@school.com',
-      firstName: 'Patricia',
-      lastName: 'Moore',
+      email: 'arjun.sharma@school.com',
+      firstName: 'Meena',
+      lastName: 'Kulkarni',
       role: UserRole.TEACHER,
       isActive: true,
       createdAt: '2023-03-30T10:00:00Z',
@@ -213,13 +213,13 @@ const TeacherList: React.FC = () => {
       classes: ['Grade 10A', 'Grade 10B'],
       qualification: 'M.Sc. Biology',
       experience: 9,
-      avatar: 'PM',
+      avatar: 'MK',
     },
     {
       id: '8',
-      email: 'william.taylor@school.com',
-      firstName: 'William',
-      lastName: 'Taylor',
+      email: 'vivaan.reddy@school.com',
+      firstName: 'Karan',
+      lastName: 'Deshmukh',
       role: UserRole.TEACHER,
       isActive: true,
       createdAt: '2023-02-14T10:00:00Z',
@@ -228,7 +228,7 @@ const TeacherList: React.FC = () => {
       classes: ['Grade 11B'],
       qualification: 'M.A. History',
       experience: 1,
-      avatar: 'WT',
+      avatar: 'KD',
     },
   ]);
 
@@ -440,7 +440,7 @@ const TeacherList: React.FC = () => {
       </Box>
       <Box sx={{ flex: '1 1 100%', minWidth: 0 }}>
         <TextField
-          label="Subjects (comma-separated)"
+          label="Subjects (separate with commas)"
           fullWidth
           required
           value={form.subjects}
@@ -451,7 +451,7 @@ const TeacherList: React.FC = () => {
       </Box>
       <Box sx={{ flex: '1 1 100%', minWidth: 0 }}>
         <TextField
-          label="Classes (comma-separated)"
+          label="Classes (separate with commas)"
           fullWidth
           value={form.classes}
           onChange={(e) => setField('classes', e.target.value)}
