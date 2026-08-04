@@ -4,9 +4,6 @@ import { Box, CircularProgress, CssBaseline } from '@mui/material';
 import { ThemeProvider } from '@mui/material/styles';
 import { theme } from './theme/theme';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
-import { CertificateProvider } from './contexts/CertificateContext';
-import { QuickActionsProvider } from './contexts/QuickActionsContext';
-import { MockTestProvider } from './contexts/MockTestContext';
 import { NotificationProvider } from './contexts/NotificationContext';
 import { AdminNavProvider } from './contexts/AdminNavContext';
 import { FeeProvider } from './contexts/FeeContext';
@@ -24,32 +21,14 @@ const ContactPage = lazy(() => import('./components/contact/ContactPage'));
 const UserManagement = lazy(() => import('./components/users/UserManagement'));
 const ProfileManagement = lazy(() => import('./components/profile/ProfileManagement'));
 const FeeRelationships = lazy(() => import('./components/fees/FeeRelationships'));
-const LibraryManagement = lazy(() => import('./components/library/LibraryManagement'));
 const PermissionMatrix = lazy(() => import('./components/admin/PermissionMatrix'));
-const HRDashboard = lazy(() => import('./components/hr/HRDashboard'));
-const EmployeeManagement = lazy(() => import('./components/hr/EmployeeManagement'));
-const PYQManagement = lazy(() => import('./components/pyq/PYQManagement'));
-const MockTestManagement = lazy(() => import('./components/mocktest/MockTestManagement'));
-const StudentMockTests = lazy(() => import('./components/mocktest/StudentMockTests'));
 const NotificationManagement = lazy(() => import('./components/notifications/NotificationManagement'));
 const StudentList = lazy(() => import('./components/students/StudentList'));
 const AdmissionWorkflow = lazy(() => import('./components/admission/AdmissionWorkflow'));
-const TeacherList = lazy(() => import('./components/teachers/TeacherList'));
-const Analytics = lazy(() => import('./components/analytics/Analytics'));
 const Settings = lazy(() => import('./components/settings/Settings'));
-const SchoolManagement = lazy(() => import('./components/school/SchoolManagement'));
-const ClassesManagement = lazy(() => import('./components/school/ClassesManagement'));
-const SubjectsManagement = lazy(() => import('./components/school/SubjectsManagement'));
-const ScheduleManagement = lazy(() => import('./components/school/ScheduleManagement'));
 const AttendanceWorkspace = lazy(() => import('./components/attendance/AttendanceWorkspace'));
-const ClassList = lazy(() => import('./components/classes/ClassList'));
-const GradeManagement = lazy(() => import('./components/grades/GradeManagement'));
-const AssignmentManagement = lazy(() => import('./components/assignments/AssignmentManagement'));
-const ChildrenManagement = lazy(() => import('./components/parent/ChildrenManagement'));
 const GuardianFees = lazy(() => import('./components/parent/GuardianFees'));
 const StudentDevelopment = lazy(() => import('./components/development/StudentDevelopment'));
-const AcademicProgress = lazy(() => import('./components/parent/AcademicProgress'));
-const Communication = lazy(() => import('./components/parent/Communication'));
 const AttendanceView = lazy(() => import('./components/parent/AttendanceView'));
 
 const RouteFallback: React.FC = () => (
@@ -68,12 +47,6 @@ const AttendanceRoute: React.FC = () => {
   }
 
   return <AttendanceWorkspace />;
-};
-
-// Mock tests: students take tests; admin/teacher manage them.
-const MockTestRoute: React.FC = () => {
-  const { user } = useAuth();
-  return user?.role === UserRole.STUDENT ? <StudentMockTests /> : <MockTestManagement />;
 };
 
 // Protected Route Component — requires auth, and optionally a specific role.
@@ -122,11 +95,11 @@ const AppContent: React.FC = () => {
         <Route path="/landing" element={<LandingPage />} />
         <Route path="/onboarding" element={<OnboardingForm />} />
         <Route path="/contact" element={<ContactPage />} />
-        <Route 
-          path="/login" 
-          element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <LoginForm />} 
+        <Route
+          path="/login"
+          element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <LoginForm />}
         />
-        
+
         {/* Protected Routes — any authenticated role */}
         {['/dashboard', '/admin-dashboard', '/teacher-dashboard', '/parent-dashboard', '/student-dashboard'].map((path) => (
           <Route
@@ -152,168 +125,6 @@ const AppContent: React.FC = () => {
           }
         />
 
-        {/* Admin-only routes */}
-        <Route
-          path="/users"
-          element={
-            <ProtectedRoute roles={[UserRole.ADMIN]}>
-              <Layout>
-                <UserManagement />
-              </Layout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/teachers"
-          element={
-            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.PRINCIPAL]}>
-              <Layout>
-                <TeacherList />
-              </Layout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/analytics"
-          element={
-            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.PRINCIPAL]}>
-              <Layout>
-                <Analytics />
-              </Layout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/permissions"
-          element={
-            <ProtectedRoute roles={[UserRole.ADMIN]}>
-              <Layout>
-                <PermissionMatrix />
-              </Layout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/fees"
-          element={
-            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.ACCOUNTANT, UserRole.PRINCIPAL]}>
-              <Layout>
-                <FeeRelationships />
-              </Layout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/library"
-          element={
-            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.LIBRARIAN]}>
-              <Layout>
-                <LibraryManagement />
-              </Layout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/hr"
-          element={
-            <ProtectedRoute roles={[UserRole.ADMIN]}>
-              <Layout>
-                <HRDashboard />
-              </Layout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/hr/employees"
-          element={
-            <ProtectedRoute roles={[UserRole.ADMIN]}>
-              <Layout>
-                <EmployeeManagement />
-              </Layout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/pyq"
-          element={
-            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.PRINCIPAL, UserRole.TEACHER, UserRole.STUDENT, UserRole.ACCOUNTANT, UserRole.LIBRARIAN]}>
-              <Layout>
-                <PYQManagement />
-              </Layout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/mock-tests"
-          element={
-            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.TEACHER, UserRole.STUDENT]}>
-              <Layout>
-                <MockTestRoute />
-              </Layout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/notifications"
-          element={
-            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.ACCOUNTANT, UserRole.LIBRARIAN]}>
-              <Layout>
-                <NotificationManagement />
-              </Layout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/settings"
-          element={
-            <ProtectedRoute roles={[UserRole.ADMIN]}>
-              <Layout>
-                <Settings />
-              </Layout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/school"
-          element={
-            <ProtectedRoute roles={[UserRole.ADMIN]}>
-              <Layout>
-                <SchoolManagement />
-              </Layout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/school/classes"
-          element={
-            <ProtectedRoute roles={[UserRole.ADMIN]}>
-              <Layout>
-                <ClassesManagement />
-              </Layout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/school/subjects"
-          element={
-            <ProtectedRoute roles={[UserRole.ADMIN]}>
-              <Layout>
-                <SubjectsManagement />
-              </Layout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/school/schedule"
-          element={
-            <ProtectedRoute roles={[UserRole.ADMIN]}>
-              <Layout>
-                <ScheduleManagement />
-              </Layout>
-            </ProtectedRoute>
-          }
-        />
-
         {/* Admission workflow (Workflow 1) — backend-driven */}
         <Route
           path="/admission"
@@ -326,55 +137,35 @@ const AppContent: React.FC = () => {
           }
         />
 
-        {/* Admin + Teacher + Principal */}
+        {/* Daily Attendance (Workflow 2) — teacher/admin take the register; parent & student view */}
         <Route
-          path="/students"
+          path="/attendance"
           element={
-            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.TEACHER, UserRole.PRINCIPAL, UserRole.ACCOUNTANT, UserRole.LIBRARIAN]}>
+            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.TEACHER, UserRole.PARENT, UserRole.STUDENT]}>
               <Layout>
-                <StudentList />
+                <AttendanceRoute />
               </Layout>
             </ProtectedRoute>
           }
         />
 
-        {/* Teacher + Student routes */}
+        {/* Fee Relationship (Workflow 3) */}
         <Route
-          path="/classes"
+          path="/fees"
           element={
-            <ProtectedRoute roles={[UserRole.TEACHER, UserRole.STUDENT]}>
+            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.ACCOUNTANT, UserRole.PRINCIPAL]}>
               <Layout>
-                <ClassList />
+                <FeeRelationships />
               </Layout>
             </ProtectedRoute>
           }
         />
         <Route
-          path="/grades"
+          path="/payments"
           element={
-            <ProtectedRoute roles={[UserRole.TEACHER, UserRole.STUDENT]}>
+            <ProtectedRoute roles={[UserRole.PARENT]}>
               <Layout>
-                <GradeManagement />
-              </Layout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/assignments"
-          element={
-            <ProtectedRoute roles={[UserRole.TEACHER, UserRole.STUDENT]}>
-              <Layout>
-                <AssignmentManagement />
-              </Layout>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/schedule"
-          element={
-            <ProtectedRoute roles={[UserRole.TEACHER, UserRole.STUDENT]}>
-              <Layout>
-                <ScheduleManagement />
+                <GuardianFees />
               </Layout>
             </ProtectedRoute>
           }
@@ -392,60 +183,62 @@ const AppContent: React.FC = () => {
           }
         />
 
-        {/* Attendance — teacher/admin take the register; parent & student view */}
+        {/* Student directory — supporting context for every workflow */}
         <Route
-          path="/attendance"
+          path="/students"
           element={
-            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.TEACHER, UserRole.PARENT, UserRole.STUDENT]}>
+            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.TEACHER, UserRole.PRINCIPAL, UserRole.ACCOUNTANT, UserRole.LIBRARIAN]}>
               <Layout>
-                <AttendanceRoute />
+                <StudentList />
               </Layout>
             </ProtectedRoute>
           }
         />
 
-        {/* Parent routes */}
+        {/* Platform administration (Admin only) */}
         <Route
-          path="/children"
+          path="/users"
           element={
-            <ProtectedRoute roles={[UserRole.PARENT]}>
+            <ProtectedRoute roles={[UserRole.ADMIN]}>
               <Layout>
-                <ChildrenManagement />
+                <UserManagement />
               </Layout>
             </ProtectedRoute>
           }
         />
         <Route
-          path="/payments"
+          path="/permissions"
           element={
-            <ProtectedRoute roles={[UserRole.PARENT]}>
+            <ProtectedRoute roles={[UserRole.ADMIN]}>
               <Layout>
-                <GuardianFees />
+                <PermissionMatrix />
               </Layout>
             </ProtectedRoute>
           }
         />
         <Route
-          path="/progress"
+          path="/settings"
           element={
-            <ProtectedRoute roles={[UserRole.PARENT]}>
+            <ProtectedRoute roles={[UserRole.ADMIN]}>
               <Layout>
-                <AcademicProgress />
+                <Settings />
               </Layout>
             </ProtectedRoute>
           }
         />
+
+        {/* Notifications (platform — notification-as-event) */}
         <Route
-          path="/communication"
+          path="/notifications"
           element={
-            <ProtectedRoute roles={[UserRole.TEACHER, UserRole.PARENT]}>
+            <ProtectedRoute roles={[UserRole.ADMIN, UserRole.ACCOUNTANT, UserRole.LIBRARIAN]}>
               <Layout>
-                <Communication />
+                <NotificationManagement />
               </Layout>
             </ProtectedRoute>
           }
         />
-        
+
         {/* Catch-all: signed-in users go to their dashboard, not the marketing site. */}
         <Route
           path="*"
@@ -465,19 +258,13 @@ const App: React.FC = () => {
         <CssBaseline />
         <Box sx={{ width: '100%', overflow: 'hidden' }}>
           <AuthProvider>
-          <CertificateProvider>
-            <QuickActionsProvider>
-              <AdminNavProvider>
-                <MockTestProvider>
-                  <NotificationProvider>
-                    <FeeProvider>
-                      <AppContent />
-                    </FeeProvider>
-                  </NotificationProvider>
-                </MockTestProvider>
-              </AdminNavProvider>
-            </QuickActionsProvider>
-          </CertificateProvider>
+            <AdminNavProvider>
+              <NotificationProvider>
+                <FeeProvider>
+                  <AppContent />
+                </FeeProvider>
+              </NotificationProvider>
+            </AdminNavProvider>
           </AuthProvider>
         </Box>
       </ThemeProvider>

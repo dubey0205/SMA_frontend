@@ -22,12 +22,10 @@ import {
   Shield,
   PhoneIphone as Smartphone,
   SupportAgent as Headset,
-  Forum as Message,
   School as GraduationCap,
   AttachMoney as DollarSign,
   AssignmentTurnedIn as ClipboardCheck,
   Description as FileText,
-  InsightsOutlined as BarChart3,
   CalendarMonth as CalendarToday,
   AccountBalance,
   SupervisorAccount,
@@ -107,14 +105,12 @@ const HexPattern: React.FC<{ opacity?: number }> = ({ opacity = 0.07 }) => (
 );
 
 const features = [
-  { icon: <GraduationCap />, title: 'Student Portal', description: 'Profiles, enrollment, grades and progress tracking in one unified record.' },
-  { icon: <Group />, title: 'Staff Management', description: 'Teacher and staff administration with role-based access and permissions.' },
-  { icon: <CalendarToday />, title: 'Attendance', description: 'Digital attendance with real-time notifications and automated reports.' },
-  { icon: <DollarSign />, title: 'Finance & Fees', description: 'Fee collection, invoicing and expense tracking with clear reconciliation.' },
-  { icon: <FileText />, title: 'Academics', description: 'Curriculum planning, timetables and academic scheduling made simple.' },
-  { icon: <ClipboardCheck />, title: 'Examinations', description: 'Create and schedule exams with automated grading and result processing.' },
-  { icon: <Message />, title: 'Communication', description: 'Integrated messaging that keeps staff, students and parents in sync.' },
-  { icon: <BarChart3 />, title: 'Analytics', description: 'Live dashboards and reports that turn school data into decisions.' },
+  { icon: <GraduationCap />, title: 'Admissions', description: 'Guide every enquiry from first conversation to confirmed seat — the whole journey on one timeline.' },
+  { icon: <CalendarToday />, title: 'Daily Attendance', description: 'One register a day. The moment a child’s attendance slips, the right teacher is nudged to act.' },
+  { icon: <DollarSign />, title: 'Fee Relationships', description: 'Not a collections ledger — a healthy financial conversation with every family, reminder to resolution.' },
+  { icon: <Group />, title: 'Student Development', description: 'Spot the children who need support, agree a plan, and track real growth — never just marks.' },
+  { icon: <ClipboardCheck />, title: 'Attention Center', description: 'Leadership by decision, not navigation: the Principal opens to exactly what needs them today.' },
+  { icon: <FileText />, title: 'One Workflow Engine', description: 'Every action runs through a single auditable workflow — nothing silent, nothing lost.' },
 ];
 
 const benefits = [
@@ -124,20 +120,20 @@ const benefits = [
 ];
 
 const stats = [
-  { icon: <AccountBalance />, value: '2,000+', label: 'Schools' },
-  { icon: <People />, value: '500K+', label: 'Students' },
-  { icon: <TrendingUp />, value: '40%', label: 'Less admin work' },
-  { icon: <Verified />, value: '99.9%', label: 'Uptime' },
+  { icon: <AccountBalance />, value: 'One', label: 'Operating System' },
+  { icon: <People />, value: '4', label: 'Live workflows' },
+  { icon: <TrendingUp />, value: '7', label: 'Roles, one platform' },
+  { icon: <Verified />, value: '100%', label: 'Audited actions' },
 ];
 
 const testimonials = [
-  { name: 'Priya Sharma', title: 'Principal, Sunrise Public School', avatar: 'PS', quote: 'VidyaHive has revolutionized how we manage our school. The analytics help us make better decisions, and parents love the communication features.' },
-  { name: 'Rahul Deshpande', title: 'Math Teacher, Green Valley International School', avatar: 'RD', quote: 'The grade book and assignment tracking save me hours every week. I can focus more on teaching and less on paperwork.' },
-  { name: 'Meera Krishnan', title: 'Administrator, Vidya Mandir Senior Secondary', avatar: 'MK', quote: 'The finance module streamlined our fee collection. We have reduced administrative overhead by 40%.' },
+  { name: 'Priya Sharma', title: 'Principal, Sunrise Public School', avatar: 'PS', quote: 'My mornings changed. I open Vidya Hive and it shows me exactly what needs a decision today — admissions, escalated fees, students who need support. Nothing slips.' },
+  { name: 'Rahul Deshpande', title: 'Class Teacher, Green Valley International School', avatar: 'RD', quote: 'Attendance takes a minute, and when a child starts slipping the system flags it before I would have noticed. It feels like the school is watching out for every student.' },
+  { name: 'Meera Krishnan', title: 'Administrator, Vidya Mandir Senior Secondary', avatar: 'MK', quote: 'Fees stopped being awkward. We reach families with the right nudge at the right time — reminder, follow-up, concession — as a relationship, not a demand.' },
 ];
 
 const footerLinks = {
-  Platform: ['Student Management', 'Staff Management', 'Academics', 'Attendance', 'Finance & Fees', 'Examinations'],
+  Platform: ['Admissions', 'Daily Attendance', 'Fee Relationships', 'Student Development', 'Attention Center'],
   Support: ['Help Center', 'Documentation', 'Video Tutorials', 'Community Forum', 'Contact Support', 'System Status'],
 };
 
@@ -283,10 +279,10 @@ const LandingPageInner: React.FC = () => {
                 sx={{ fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.1, color: '#fff', fontSize: { xs: '2.4rem', sm: '3rem', md: '3.6rem' }, mb: 2.5 }}
               >
                 Run your school on{' '}
-                <Box component="span" sx={{ color: GOLD }}>one platform</Box>
+                <Box component="span" sx={{ color: GOLD }}>workflows, not paperwork</Box>
               </Typography>
               <Typography sx={{ color: 'rgba(255,255,255,0.85)', fontSize: { xs: '1.05rem', md: '1.2rem' }, lineHeight: 1.6, maxWidth: 520, mb: 4 }}>
-                VidyaHive brings admissions, attendance, academics, finance and communication together — so your team spends less time on admin and more on teaching.
+                Vidya Hive turns admissions, attendance, fees and student growth into guided workflows — and every day it shows each person exactly what needs them next.
               </Typography>
               <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
                 <Button
@@ -467,7 +463,7 @@ const LandingPageInner: React.FC = () => {
             <Box>
               <VidyaHiveLogo size="medium" variant="full" color="white" />
               <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.6)', my: 3, lineHeight: 1.7, maxWidth: 280 }}>
-                The all-in-one school management platform built to streamline administration and improve learning outcomes.
+                The School Growth Operating System — guided workflows that help every child, every family and every teacher move forward.
               </Typography>
               <Stack direction="row" spacing={1}>
                 {[<Facebook />, <Twitter />, <LinkedIn />, <Instagram />].map((icon, i) => (

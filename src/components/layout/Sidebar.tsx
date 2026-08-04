@@ -17,24 +17,13 @@ import {
 } from '@mui/material';
 import {
   Dashboard,
-  People,
-  School,
-  Assessment,
-  Payment,
   ChevronLeft,
   ExpandLess,
   ExpandMore,
   Person,
-  Class,
-  Book,
   CalendarToday,
-  Message,
-  Analytics,
   Logout,
-  LibraryBooks,
   Receipt,
-  MenuBook,
-  Quiz,
   NotificationsActive,
   Tune,
   HowToReg,
@@ -101,10 +90,7 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle, variant = 'persistent
         { title: 'Admission', path: '/admission', icon: <HowToReg /> },
         { title: 'Student Development', path: '/development', icon: <Insights /> },
         { title: 'Fees', path: '/fees', icon: <Receipt /> },
-        { title: 'Analytics', path: '/analytics', icon: <Analytics /> },
         { title: 'Students', path: '/students', icon: <Person /> },
-        { title: 'Teachers', path: '/teachers', icon: <School /> },
-        { title: 'Question Papers', path: '/pyq', icon: <MenuBook /> },
       ];
     }
 
@@ -113,7 +99,6 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle, variant = 'persistent
         ...baseItems,
         { title: 'Fee Relationships', path: '/fees', icon: <Receipt /> },
         { title: 'Students', path: '/students', icon: <Person /> },
-        { title: 'Question Papers', path: '/pyq', icon: <MenuBook /> },
         { title: 'Notifications', path: '/notifications', icon: <NotificationsActive /> },
       ];
     }
@@ -121,8 +106,6 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle, variant = 'persistent
     if (user?.role === UserRole.LIBRARIAN) {
       return [
         ...baseItems,
-        { title: 'Library', path: '/library', icon: <LibraryBooks /> },
-        { title: 'Question Papers', path: '/pyq', icon: <MenuBook /> },
         { title: 'Students', path: '/students', icon: <Person /> },
         { title: 'Notifications', path: '/notifications', icon: <NotificationsActive /> },
       ];
@@ -131,38 +114,24 @@ const Sidebar: React.FC<SidebarProps> = ({ open, onToggle, variant = 'persistent
     if (user?.role === UserRole.TEACHER) {
       return [
         ...baseItems,
-        { title: 'Classes', path: '/classes', icon: <Class /> },
-        { title: 'Attendance', path: '/attendance', icon: <Assessment /> },
+        { title: 'Attendance', path: '/attendance', icon: <CalendarToday /> },
         { title: 'Student Development', path: '/development', icon: <Insights /> },
-        { title: 'Grades', path: '/grades', icon: <Assessment /> },
-        { title: 'Students', path: '/students', icon: <People /> },
-        { title: 'Assignments', path: '/assignments', icon: <Book /> },
-        { title: 'Question Papers', path: '/pyq', icon: <MenuBook /> },
-        { title: 'Mock Tests', path: '/mock-tests', icon: <Quiz /> },
+        { title: 'Students', path: '/students', icon: <Person /> },
       ];
     }
 
     if (user?.role === UserRole.PARENT) {
       return [
         ...baseItems,
-        { title: 'Children', path: '/children', icon: <People /> },
-        { title: 'Academic Progress', path: '/progress', icon: <Assessment /> },
-        { title: 'Payments', path: '/payments', icon: <Payment /> },
+        { title: 'Fees', path: '/payments', icon: <Receipt /> },
         { title: 'Attendance', path: '/attendance', icon: <CalendarToday /> },
-        { title: 'Communication', path: '/communication', icon: <Message /> },
       ];
     }
 
     if (user?.role === UserRole.STUDENT) {
       return [
         ...baseItems,
-        { title: 'My Classes', path: '/classes', icon: <Class /> },
-        { title: 'My Grades', path: '/grades', icon: <Assessment /> },
         { title: 'My Attendance', path: '/attendance', icon: <CalendarToday /> },
-        { title: 'Assignments', path: '/assignments', icon: <Book /> },
-        { title: 'Schedule', path: '/schedule', icon: <CalendarToday /> },
-        { title: 'Question Papers', path: '/pyq', icon: <MenuBook /> },
-        { title: 'Mock Tests', path: '/mock-tests', icon: <Quiz /> },
       ];
     }
 

@@ -1,14 +1,16 @@
 import React from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { UserRole } from '../../types';
-import AdminDashboard from './AdminDashboard';
-import TeacherDashboard from './TeacherDashboard';
-import StudentDashboard from './StudentDashboard';
-import ParentDashboard from './ParentDashboard';
 import PrincipalDashboard from './PrincipalDashboard';
-import AccountantDashboard from './AccountantDashboard';
-import LibrarianDashboard from './LibrarianDashboard';
+import RoleHome from './RoleHome';
 
+/**
+ * Dashboard router.
+ *
+ * The Principal lands on the Attention Center (leadership is driven by
+ * decisions, not navigation). Every other role gets a lightweight, honest
+ * Role Home built from real workflow data — never a decorative dashboard.
+ */
 const Dashboard: React.FC = () => {
   const { user } = useAuth();
 
@@ -16,24 +18,11 @@ const Dashboard: React.FC = () => {
     return null;
   }
 
-  switch (user.role) {
-    case UserRole.ADMIN:
-      return <AdminDashboard />;
-    case UserRole.PRINCIPAL:
-      return <PrincipalDashboard />;
-    case UserRole.TEACHER:
-      return <TeacherDashboard />;
-    case UserRole.ACCOUNTANT:
-      return <AccountantDashboard />;
-    case UserRole.LIBRARIAN:
-      return <LibrarianDashboard />;
-    case UserRole.STUDENT:
-      return <StudentDashboard />;
-    case UserRole.PARENT:
-      return <ParentDashboard />;
-    default:
-      return <AdminDashboard />;
+  if (user.role === UserRole.PRINCIPAL) {
+    return <PrincipalDashboard />;
   }
+
+  return <RoleHome />;
 };
 
-export default Dashboard; 
+export default Dashboard;
